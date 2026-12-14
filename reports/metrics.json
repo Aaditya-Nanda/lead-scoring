@@ -1,0 +1,290 @@
+{
+  "model_version": "1.0.0",
+  "trained_at": "2026-12-14T13:39:42+00:00",
+  "data": {
+    "rows": 2000,
+    "train_rows": 1600,
+    "test_rows": 400,
+    "join_rate": 0.228
+  },
+  "cross_validation_roc_auc": {
+    "logistic_regression": 0.793,
+    "gradient_boosting": 0.767
+  },
+  "test": {
+    "logistic_regression": {
+      "threshold_score": 27.4,
+      "accuracy": 0.718,
+      "precision": 0.419,
+      "recall": 0.626,
+      "f1": 0.502,
+      "roc_auc": 0.776,
+      "brier": 0.142,
+      "precision_top_10pct": 0.675,
+      "precision_top_20pct": 0.55,
+      "confusion_matrix": {
+        "tp": 57,
+        "fp": 79,
+        "fn": 34,
+        "tn": 230
+      }
+    },
+    "gradient_boosting": {
+      "threshold_score": 27.4,
+      "accuracy": 0.718,
+      "precision": 0.418,
+      "recall": 0.615,
+      "f1": 0.498,
+      "roc_auc": 0.776,
+      "brier": 0.142,
+      "precision_top_10pct": 0.675,
+      "precision_top_20pct": 0.525,
+      "confusion_matrix": {
+        "tp": 56,
+        "fp": 78,
+        "fn": 35,
+        "tn": 231
+      }
+    },
+    "baseline_random_order_precision": 0.228
+  },
+  "score_bands_test": [
+    {
+      "band": "High",
+      "score_range": "60-100",
+      "n": 27,
+      "actual_join_rate": 0.778
+    },
+    {
+      "band": "Medium",
+      "score_range": "30-60",
+      "n": 96,
+      "actual_join_rate": 0.354
+    },
+    {
+      "band": "Low",
+      "score_range": "0-30",
+      "n": 277,
+      "actual_join_rate": 0.13
+    }
+  ],
+  "calibration_deciles_test": [
+    {
+      "score_min": 1,
+      "score_max": 4,
+      "n": 40,
+      "mean_predicted": 0.028,
+      "actual_join_rate": 0.025
+    },
+    {
+      "score_min": 4,
+      "score_max": 6,
+      "n": 40,
+      "mean_predicted": 0.047,
+      "actual_join_rate": 0.075
+    },
+    {
+      "score_min": 6,
+      "score_max": 9,
+      "n": 40,
+      "mean_predicted": 0.078,
+      "actual_join_rate": 0.1
+    },
+    {
+      "score_min": 9,
+      "score_max": 13,
+      "n": 40,
+      "mean_predicted": 0.111,
+      "actual_join_rate": 0.1
+    },
+    {
+      "score_min": 13,
+      "score_max": 17,
+      "n": 40,
+      "mean_predicted": 0.148,
+      "actual_join_rate": 0.15
+    },
+    {
+      "score_min": 17,
+      "score_max": 22,
+      "n": 40,
+      "mean_predicted": 0.199,
+      "actual_join_rate": 0.2
+    },
+    {
+      "score_min": 22,
+      "score_max": 30,
+      "n": 40,
+      "mean_predicted": 0.266,
+      "actual_join_rate": 0.275
+    },
+    {
+      "score_min": 30,
+      "score_max": 41,
+      "n": 40,
+      "mean_predicted": 0.347,
+      "actual_join_rate": 0.25
+    },
+    {
+      "score_min": 42,
+      "score_max": 51,
+      "n": 40,
+      "mean_predicted": 0.452,
+      "actual_join_rate": 0.425
+    },
+    {
+      "score_min": 51,
+      "score_max": 87,
+      "n": 40,
+      "mean_predicted": 0.666,
+      "actual_join_rate": 0.675
+    }
+  ],
+  "largest_coefficient_by_field": {
+    "source": 1.131317737952171,
+    "attended_demo": 0.9446805481437194,
+    "asked_about_fees": 0.896026233861781,
+    "location": 0.770699214938276,
+    "course": 0.5031538364297339,
+    "follow_up_bucket": 0.2491263313832261,
+    "log_response_time": 0.22050900848262917
+  },
+  "coefficients": [
+    {
+      "field": "Source",
+      "value": "Walk-in",
+      "weight": 1.131
+    },
+    {
+      "field": "Attended demo",
+      "value": "yes",
+      "weight": 0.945
+    },
+    {
+      "field": "Asked about fees",
+      "value": "yes",
+      "weight": 0.896
+    },
+    {
+      "field": "Location",
+      "value": "Same city (5-20 km)",
+      "weight": 0.613
+    },
+    {
+      "field": "Location",
+      "value": "Local (<5 km)",
+      "weight": 0.555
+    },
+    {
+      "field": "Source",
+      "value": "Referral",
+      "weight": 0.547
+    },
+    {
+      "field": "Course",
+      "value": "Foundation (Class 8-10)",
+      "weight": 0.389
+    },
+    {
+      "field": "Follow-ups",
+      "value": "1",
+      "weight": 0.249
+    },
+    {
+      "field": "Course",
+      "value": "JEE",
+      "weight": 0.23
+    },
+    {
+      "field": "Course",
+      "value": "NEET",
+      "weight": 0.173
+    },
+    {
+      "field": "Course",
+      "value": "Board Exams (Class 11-12)",
+      "weight": 0.164
+    },
+    {
+      "field": "Follow-ups",
+      "value": "2-3",
+      "weight": 0.155
+    },
+    {
+      "field": "Source",
+      "value": "Phone Call",
+      "weight": 0.133
+    },
+    {
+      "field": "Source",
+      "value": "Education Fair",
+      "weight": -0.026
+    },
+    {
+      "field": "Follow-ups",
+      "value": "4-5",
+      "weight": -0.048
+    },
+    {
+      "field": "Course",
+      "value": "IELTS",
+      "weight": -0.067
+    },
+    {
+      "field": "Follow-ups",
+      "value": "6+",
+      "weight": -0.15
+    },
+    {
+      "field": "Source",
+      "value": "Website Form",
+      "weight": -0.165
+    },
+    {
+      "field": "Follow-ups",
+      "value": "0",
+      "weight": -0.219
+    },
+    {
+      "field": "Response time",
+      "value": "slower reply",
+      "weight": -0.221
+    },
+    {
+      "field": "Source",
+      "value": "Google Ads",
+      "weight": -0.279
+    },
+    {
+      "field": "Course",
+      "value": "UPSC",
+      "weight": -0.401
+    },
+    {
+      "field": "Location",
+      "value": "Outskirts (20-50 km)",
+      "weight": -0.412
+    },
+    {
+      "field": "Source",
+      "value": "Instagram",
+      "weight": -0.498
+    },
+    {
+      "field": "Course",
+      "value": "CA Foundation",
+      "weight": -0.503
+    },
+    {
+      "field": "Location",
+      "value": "Other city (>50 km)",
+      "weight": -0.771
+    },
+    {
+      "field": "Source",
+      "value": "Facebook",
+      "weight": -0.856
+    }
+  ],
+  "chosen_model": "logistic_regression"
+}

@@ -1,0 +1,10 @@
+.venv/
+.venv-test/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.DS_Store
+Thumbs.db
+Lead_Scoring_Project_Guide.pdf
+*4ARKS*.pdf

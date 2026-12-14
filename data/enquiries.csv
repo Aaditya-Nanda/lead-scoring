@@ -1,0 +1,2001 @@
+enquiry_id,enquiry_date,course,source,response_time_hours,num_follow_ups,location,attended_demo,asked_about_fees,joined
+ENQ-00001,2026-06-23,CA Foundation,Google Ads,13.9,0,Other city (>50 km),False,False,0
+ENQ-00002,2026-02-16,NEET,Phone Call,0.6,1,Same city (5-20 km),False,True,0
+ENQ-00003,2026-11-05,Board Exams (Class 11-12),Website Form,4.2,2,Other city (>50 km),True,True,0
+ENQ-00004,2026-09-07,NEET,Website Form,17.1,1,Same city (5-20 km),False,False,0
+ENQ-00005,2026-09-24,Board Exams (Class 11-12),Website Form,6.4,2,Outskirts (20-50 km),True,True,0
+ENQ-00006,2026-09-21,Board Exams (Class 11-12),Facebook,2.5,1,Same city (5-20 km),False,False,0
+ENQ-00007,2026-11-28,Board Exams (Class 11-12),Instagram,11.9,0,Same city (5-20 km),False,True,0
+ENQ-00008,2026-10-13,JEE,Website Form,10.6,4,Local (<5 km),True,True,0
+ENQ-00009,2026-04-28,Foundation (Class 8-10),Referral,8.4,3,Same city (5-20 km),False,False,0
+ENQ-00010,2026-02-12,UPSC,Instagram,20.7,3,Same city (5-20 km),True,False,0
+ENQ-00011,2026-09-21,NEET,Instagram,1.0,4,Local (<5 km),False,True,0
+ENQ-00012,2026-01-18,NEET,Referral,1.3,2,Local (<5 km),True,True,0
+ENQ-00013,2026-04-08,Foundation (Class 8-10),Facebook,44.5,4,Local (<5 km),False,False,0
+ENQ-00014,2026-01-12,UPSC,Referral,0.8,3,Same city (5-20 km),False,True,1
+ENQ-00015,2026-03-05,JEE,Instagram,2.0,3,Same city (5-20 km),False,True,1
+ENQ-00016,2026-02-28,NEET,Phone Call,2.1,4,Outskirts (20-50 km),False,False,0
+ENQ-00017,2026-04-07,NEET,Phone Call,0.2,2,Local (<5 km),False,False,0
+ENQ-00018,2026-04-17,IELTS,Google Ads,7.2,1,Local (<5 km),False,True,0
+ENQ-00019,2026-11-22,Foundation (Class 8-10),Referral,13.6,1,Outskirts (20-50 km),True,False,0
+ENQ-00020,2026-04-14,Board Exams (Class 11-12),Phone Call,2.1,0,Local (<5 km),False,False,0
+ENQ-00021,2026-06-06,NEET,Phone Call,2.1,3,Same city (5-20 km),True,False,0
+ENQ-00022,2026-03-22,Foundation (Class 8-10),Education Fair,2.8,2,Same city (5-20 km),False,False,1
+ENQ-00023,2026-11-03,Board Exams (Class 11-12),Facebook,1.4,1,Local (<5 km),False,False,0
+ENQ-00024,2026-11-04,NEET,Referral,3.8,0,Local (<5 km),True,True,1
+ENQ-00025,2026-08-05,NEET,Website Form,5.0,1,Same city (5-20 km),False,True,1
+ENQ-00026,2026-07-12,JEE,Website Form,1.5,1,Same city (5-20 km),False,True,0
+ENQ-00027,2026-10-07,IELTS,Facebook,5.2,1,Outskirts (20-50 km),False,False,0
+ENQ-00028,2026-06-06,Board Exams (Class 11-12),Website Form,0.7,1,Local (<5 km),False,False,0
+ENQ-00029,2026-07-06,Board Exams (Class 11-12),Website Form,9.4,2,Other city (>50 km),False,False,0
+ENQ-00030,2026-06-29,NEET,Facebook,11.7,2,Local (<5 km),True,False,0
+ENQ-00031,2026-02-16,JEE,Phone Call,1.8,4,Outskirts (20-50 km),True,False,0
+ENQ-00032,2026-07-10,Foundation (Class 8-10),Google Ads,7.8,3,Outskirts (20-50 km),True,True,0
+ENQ-00033,2026-02-02,CA Foundation,Instagram,6.4,2,Same city (5-20 km),False,True,0
+ENQ-00034,2026-11-09,NEET,Instagram,2.0,4,Same city (5-20 km),False,True,0
+ENQ-00035,2026-06-24,JEE,Instagram,5.6,2,Outskirts (20-50 km),False,False,0
+ENQ-00036,2026-11-04,JEE,Phone Call,0.6,1,Outskirts (20-50 km),False,False,1
+ENQ-00037,2026-01-06,UPSC,Walk-in,0.0,2,Local (<5 km),False,False,1
+ENQ-00038,2026-01-06,Foundation (Class 8-10),Facebook,0.4,0,Local (<5 km),False,False,0
+ENQ-00039,2026-06-02,CA Foundation,Walk-in,0.0,1,Local (<5 km),False,False,0
+ENQ-00040,2026-02-25,JEE,Website Form,32.9,1,Same city (5-20 km),False,True,0
+ENQ-00041,2026-07-01,JEE,Walk-in,0.0,5,Local (<5 km),False,False,0
+ENQ-00042,2026-08-23,IELTS,Referral,7.3,1,Same city (5-20 km),True,True,1
+ENQ-00043,2026-02-22,Foundation (Class 8-10),Instagram,2.0,2,Same city (5-20 km),True,True,1
+ENQ-00044,2026-03-20,Foundation (Class 8-10),Instagram,6.1,3,Outskirts (20-50 km),False,False,0
+ENQ-00045,2026-10-03,UPSC,Phone Call,1.1,3,Same city (5-20 km),True,True,1
+ENQ-00046,2026-01-23,NEET,Referral,0.7,0,Local (<5 km),False,False,1
+ENQ-00047,2026-09-11,Foundation (Class 8-10),Walk-in,0.0,6,Local (<5 km),False,True,1
+ENQ-00048,2026-06-27,JEE,Education Fair,1.7,3,Other city (>50 km),False,True,0
+ENQ-00049,2026-11-29,Foundation (Class 8-10),Referral,3.0,0,Local (<5 km),True,True,1
+ENQ-00050,2026-07-17,JEE,Referral,6.5,3,Outskirts (20-50 km),True,True,0
+ENQ-00051,2026-11-30,Foundation (Class 8-10),Facebook,4.5,4,Other city (>50 km),False,True,0
+ENQ-00052,2026-11-03,JEE,Website Form,4.2,3,Local (<5 km),True,True,0
+ENQ-00053,2026-11-18,IELTS,Instagram,3.8,5,Same city (5-20 km),False,False,0
+ENQ-00054,2026-08-08,IELTS,Website Form,0.8,0,Outskirts (20-50 km),False,False,0
+ENQ-00055,2026-11-08,IELTS,Google Ads,20.1,4,Outskirts (20-50 km),False,True,0
+ENQ-00056,2026-08-15,CA Foundation,Education Fair,10.9,0,Outskirts (20-50 km),False,False,1
+ENQ-00057,2026-06-02,Foundation (Class 8-10),Instagram,2.8,4,Local (<5 km),False,True,0
+ENQ-00058,2026-05-15,UPSC,Referral,8.8,4,Local (<5 km),True,True,0
+ENQ-00059,2026-11-18,UPSC,Google Ads,31.0,0,Local (<5 km),True,True,0
+ENQ-00060,2026-08-02,NEET,Phone Call,2.1,2,Outskirts (20-50 km),False,False,0
+ENQ-00061,2026-03-28,Foundation (Class 8-10),Instagram,1.2,1,Same city (5-20 km),False,True,0
+ENQ-00062,2026-09-23,NEET,Google Ads,2.8,3,Other city (>50 km),False,True,0
+ENQ-00063,2026-11-25,Foundation (Class 8-10),Google Ads,0.4,0,Local (<5 km),True,True,0
+ENQ-00064,2026-06-04,NEET,Walk-in,0.0,1,Local (<5 km),False,True,1
+ENQ-00065,2026-05-20,NEET,Walk-in,0.0,1,Local (<5 km),False,False,0
+ENQ-00066,2026-05-27,CA Foundation,Website Form,0.4,2,Local (<5 km),False,False,0
+ENQ-00067,2026-08-26,Board Exams (Class 11-12),Referral,4.0,1,Local (<5 km),True,True,1
+ENQ-00068,2026-07-28,Foundation (Class 8-10),Instagram,5.5,2,Other city (>50 km),False,False,0
+ENQ-00069,2026-10-16,NEET,Instagram,17.3,4,Other city (>50 km),False,False,0
+ENQ-00070,2026-01-14,JEE,Referral,31.5,4,Same city (5-20 km),True,False,0
+ENQ-00071,2026-02-28,IELTS,Walk-in,0.0,2,Local (<5 km),False,False,1
+ENQ-00072,2026-07-29,JEE,Instagram,7.6,1,Same city (5-20 km),False,True,0
+ENQ-00073,2026-05-26,Foundation (Class 8-10),Instagram,7.5,5,Same city (5-20 km),True,False,1
+ENQ-00074,2026-05-19,UPSC,Website Form,6.7,2,Same city (5-20 km),False,False,0
+ENQ-00075,2026-06-19,Board Exams (Class 11-12),Education Fair,4.4,4,Same city (5-20 km),False,False,0
+ENQ-00076,2026-02-06,Board Exams (Class 11-12),Walk-in,0.0,3,Outskirts (20-50 km),True,False,1
+ENQ-00077,2026-01-12,Foundation (Class 8-10),Phone Call,0.3,2,Same city (5-20 km),True,False,1
+ENQ-00078,2026-11-16,JEE,Facebook,2.3,1,Other city (>50 km),False,False,0
+ENQ-00079,2026-04-14,Foundation (Class 8-10),Phone Call,0.6,0,Same city (5-20 km),False,True,0
+ENQ-00080,2026-10-21,IELTS,Phone Call,0.2,1,Other city (>50 km),False,True,0
+ENQ-00081,2026-01-14,Foundation (Class 8-10),Referral,3.5,3,Local (<5 km),True,True,1
+ENQ-00082,2026-09-16,IELTS,Walk-in,0.0,0,Same city (5-20 km),True,False,0
+ENQ-00083,2026-01-29,NEET,Referral,17.7,3,Same city (5-20 km),True,True,0
+ENQ-00084,2026-10-25,Foundation (Class 8-10),Google Ads,7.8,1,Same city (5-20 km),True,False,0
+ENQ-00085,2026-11-03,JEE,Instagram,4.5,0,Local (<5 km),True,False,0
+ENQ-00086,2026-07-24,NEET,Instagram,0.2,3,Local (<5 km),False,False,0
+ENQ-00087,2026-04-07,CA Foundation,Instagram,7.8,2,Outskirts (20-50 km),False,True,0
+ENQ-00088,2026-04-07,NEET,Walk-in,0.0,3,Local (<5 km),False,False,0
+ENQ-00089,2026-09-09,Foundation (Class 8-10),Phone Call,0.4,2,Local (<5 km),False,False,0
+ENQ-00090,2026-08-10,IELTS,Website Form,4.4,4,Outskirts (20-50 km),False,False,0
+ENQ-00091,2026-11-11,JEE,Walk-in,0.0,2,Same city (5-20 km),True,True,1
+ENQ-00092,2026-10-16,Board Exams (Class 11-12),Walk-in,0.0,1,Local (<5 km),False,False,0
+ENQ-00093,2026-08-24,Board Exams (Class 11-12),Phone Call,0.4,3,Same city (5-20 km),False,True,0
+ENQ-00094,2026-10-20,NEET,Phone Call,1.2,3,Outskirts (20-50 km),False,False,0
+ENQ-00095,2026-06-06,IELTS,Facebook,5.6,2,Outskirts (20-50 km),False,True,0
+ENQ-00096,2026-07-17,JEE,Facebook,2.4,0,Other city (>50 km),False,False,0
+ENQ-00097,2026-04-10,CA Foundation,Walk-in,0.0,2,Local (<5 km),True,False,1
+ENQ-00098,2026-11-24,JEE,Facebook,5.6,1,Same city (5-20 km),False,True,0
+ENQ-00099,2026-04-13,Foundation (Class 8-10),Instagram,2.4,2,Outskirts (20-50 km),False,False,0
+ENQ-00100,2026-06-06,JEE,Instagram,10.7,3,Same city (5-20 km),False,False,0
+ENQ-00101,2026-10-12,JEE,Education Fair,3.3,1,Local (<5 km),True,True,1
+ENQ-00102,2026-09-17,Board Exams (Class 11-12),Facebook,3.8,4,Local (<5 km),False,False,0
+ENQ-00103,2026-04-26,Foundation (Class 8-10),Facebook,0.4,1,Same city (5-20 km),False,True,1
+ENQ-00104,2026-03-04,CA Foundation,Website Form,6.7,3,Other city (>50 km),False,False,0
+ENQ-00105,2026-07-28,Board Exams (Class 11-12),Website Form,1.7,3,Outskirts (20-50 km),True,False,0
+ENQ-00106,2026-03-31,Board Exams (Class 11-12),Facebook,5.8,2,Same city (5-20 km),False,False,1
+ENQ-00107,2026-04-14,JEE,Education Fair,9.7,4,Same city (5-20 km),False,False,0
+ENQ-00108,2026-08-17,JEE,Referral,7.9,2,Same city (5-20 km),True,True,1
+ENQ-00109,2026-05-19,Foundation (Class 8-10),Referral,2.3,0,Outskirts (20-50 km),True,True,0
+ENQ-00110,2026-02-14,Board Exams (Class 11-12),Facebook,11.7,0,Same city (5-20 km),False,False,0
+ENQ-00111,2026-03-17,CA Foundation,Referral,1.3,3,Other city (>50 km),False,True,1
+ENQ-00112,2026-03-09,UPSC,Instagram,2.8,4,Same city (5-20 km),False,False,0
+ENQ-00113,2026-10-16,Board Exams (Class 11-12),Instagram,11.6,1,Same city (5-20 km),True,False,0
+ENQ-00114,2026-03-16,Board Exams (Class 11-12),Referral,10.3,2,Outskirts (20-50 km),False,False,0
+ENQ-00115,2026-03-13,JEE,Walk-in,0.0,1,Same city (5-20 km),False,False,1
+ENQ-00116,2026-06-07,CA Foundation,Website Form,44.9,2,Outskirts (20-50 km),False,False,0
+ENQ-00117,2026-08-03,IELTS,Education Fair,1.7,2,Local (<5 km),False,False,0
+ENQ-00118,2026-11-25,NEET,Website Form,1.4,3,Same city (5-20 km),False,True,0
+ENQ-00119,2026-06-01,Board Exams (Class 11-12),Referral,4.8,1,Same city (5-20 km),False,False,0
+ENQ-00120,2026-02-20,NEET,Walk-in,0.0,3,Outskirts (20-50 km),False,False,0
+ENQ-00121,2026-05-13,NEET,Walk-in,0.0,2,Local (<5 km),False,False,0
+ENQ-00122,2026-01-19,CA Foundation,Walk-in,0.0,2,Local (<5 km),False,False,0
+ENQ-00123,2026-02-15,JEE,Phone Call,0.2,2,Local (<5 km),False,False,0
+ENQ-00124,2026-11-23,IELTS,Walk-in,0.0,5,Same city (5-20 km),False,False,0
+ENQ-00125,2026-10-02,JEE,Walk-in,0.0,3,Same city (5-20 km),True,True,1
+ENQ-00126,2026-03-18,IELTS,Phone Call,0.0,1,Local (<5 km),True,True,1
+ENQ-00127,2026-10-12,Board Exams (Class 11-12),Referral,57.6,3,Outskirts (20-50 km),True,True,0
+ENQ-00128,2026-05-09,Foundation (Class 8-10),Referral,6.0,2,Local (<5 km),False,True,1
+ENQ-00129,2026-03-25,JEE,Google Ads,4.5,3,Same city (5-20 km),False,True,0
+ENQ-00130,2026-03-21,JEE,Phone Call,6.5,1,Same city (5-20 km),False,False,0
+ENQ-00131,2026-06-15,Board Exams (Class 11-12),Education Fair,35.3,4,Same city (5-20 km),False,False,0
+ENQ-00132,2026-06-05,Board Exams (Class 11-12),Walk-in,0.0,4,Local (<5 km),False,True,1
+ENQ-00133,2026-03-27,Foundation (Class 8-10),Education Fair,11.7,1,Outskirts (20-50 km),False,True,0
+ENQ-00134,2026-04-16,Foundation (Class 8-10),Instagram,1.5,5,Local (<5 km),False,True,0
+ENQ-00135,2026-07-01,NEET,Facebook,5.7,1,Same city (5-20 km),False,False,0
+ENQ-00136,2026-09-13,Foundation (Class 8-10),Instagram,1.2,5,Other city (>50 km),True,True,0
+ENQ-00137,2026-07-31,Foundation (Class 8-10),Instagram,45.1,6,Outskirts (20-50 km),False,True,0
+ENQ-00138,2026-11-10,Foundation (Class 8-10),Website Form,0.9,0,Local (<5 km),False,False,0
+ENQ-00139,2026-04-27,JEE,Referral,4.2,2,Outskirts (20-50 km),False,True,0
+ENQ-00140,2026-11-19,NEET,Google Ads,3.9,3,Same city (5-20 km),True,True,1
+ENQ-00141,2026-05-28,JEE,Google Ads,2.3,2,Outskirts (20-50 km),False,True,0
+ENQ-00142,2026-06-12,Board Exams (Class 11-12),Instagram,8.1,2,Other city (>50 km),False,False,0
+ENQ-00143,2026-06-23,JEE,Referral,8.7,4,Same city (5-20 km),True,True,1
+ENQ-00144,2026-05-17,CA Foundation,Website Form,9.3,2,Local (<5 km),False,False,0
+ENQ-00145,2026-11-22,JEE,Education Fair,2.0,1,Local (<5 km),False,False,0
+ENQ-00146,2026-05-30,Foundation (Class 8-10),Facebook,0.3,1,Outskirts (20-50 km),False,False,0
+ENQ-00147,2026-09-30,CA Foundation,Phone Call,1.9,2,Local (<5 km),False,False,0
+ENQ-00148,2026-11-03,NEET,Instagram,18.4,0,Same city (5-20 km),False,False,0
+ENQ-00149,2026-11-03,NEET,Phone Call,1.3,3,Outskirts (20-50 km),False,True,0
+ENQ-00150,2026-08-27,Foundation (Class 8-10),Walk-in,0.0,1,Local (<5 km),True,False,0
+ENQ-00151,2026-04-27,NEET,Education Fair,6.0,2,Outskirts (20-50 km),False,True,0
+ENQ-00152,2026-11-17,Board Exams (Class 11-12),Facebook,40.2,2,Same city (5-20 km),False,False,0
+ENQ-00153,2026-05-10,JEE,Phone Call,1.1,1,Outskirts (20-50 km),False,True,0
+ENQ-00154,2026-01-28,JEE,Walk-in,0.0,5,Same city (5-20 km),False,False,0
+ENQ-00155,2026-10-22,JEE,Facebook,3.2,2,Same city (5-20 km),False,False,0
+ENQ-00156,2026-09-14,JEE,Instagram,2.4,2,Other city (>50 km),False,False,0
+ENQ-00157,2026-09-16,Board Exams (Class 11-12),Instagram,1.5,2,Outskirts (20-50 km),False,False,0
+ENQ-00158,2026-03-24,Foundation (Class 8-10),Facebook,32.4,4,Same city (5-20 km),False,True,0
+ENQ-00159,2026-08-06,IELTS,Google Ads,16.8,1,Same city (5-20 km),False,True,0
+ENQ-00160,2026-05-27,Board Exams (Class 11-12),Walk-in,0.0,2,Local (<5 km),False,False,1
+ENQ-00161,2026-09-09,Board Exams (Class 11-12),Referral,4.9,4,Outskirts (20-50 km),True,True,0
+ENQ-00162,2026-11-28,Foundation (Class 8-10),Instagram,11.5,1,Other city (>50 km),False,False,0
+ENQ-00163,2026-08-16,IELTS,Phone Call,0.7,2,Outskirts (20-50 km),False,False,0
+ENQ-00164,2026-09-09,NEET,Walk-in,0.0,2,Local (<5 km),False,False,1
+ENQ-00165,2026-02-07,JEE,Instagram,10.4,0,Same city (5-20 km),False,True,0
+ENQ-00166,2026-02-25,NEET,Google Ads,15.3,1,Local (<5 km),True,False,1
+ENQ-00167,2026-02-08,JEE,Instagram,1.3,3,Outskirts (20-50 km),False,True,0
+ENQ-00168,2026-05-01,JEE,Google Ads,1.5,3,Outskirts (20-50 km),False,False,0
+ENQ-00169,2026-10-20,JEE,Google Ads,3.0,4,Same city (5-20 km),False,False,0
+ENQ-00170,2026-09-13,UPSC,Phone Call,0.2,4,Same city (5-20 km),True,False,0
+ENQ-00171,2026-06-25,CA Foundation,Google Ads,1.3,3,Same city (5-20 km),False,False,0
+ENQ-00172,2026-09-04,UPSC,Website Form,2.4,3,Outskirts (20-50 km),False,True,0
+ENQ-00173,2026-01-16,NEET,Walk-in,0.0,2,Local (<5 km),False,False,0
+ENQ-00174,2026-06-01,Board Exams (Class 11-12),Walk-in,0.0,1,Same city (5-20 km),True,False,1
+ENQ-00175,2026-09-12,JEE,Google Ads,3.8,1,Same city (5-20 km),False,False,1
+ENQ-00176,2026-02-09,NEET,Google Ads,2.7,3,Same city (5-20 km),False,False,0
+ENQ-00177,2026-05-05,CA Foundation,Phone Call,2.6,3,Local (<5 km),False,False,0
+ENQ-00178,2026-05-31,JEE,Website Form,4.5,3,Other city (>50 km),False,False,0
+ENQ-00179,2026-05-21,NEET,Google Ads,9.4,4,Local (<5 km),False,False,0
+ENQ-00180,2026-10-14,Foundation (Class 8-10),Phone Call,1.4,0,Local (<5 km),False,True,1
+ENQ-00181,2026-05-26,Board Exams (Class 11-12),Website Form,10.2,3,Same city (5-20 km),False,True,1
+ENQ-00182,2026-04-28,Foundation (Class 8-10),Walk-in,0.0,1,Local (<5 km),False,False,0
+ENQ-00183,2026-07-23,Board Exams (Class 11-12),Phone Call,0.2,2,Local (<5 km),False,True,1
+ENQ-00184,2026-04-02,JEE,Referral,5.3,1,Local (<5 km),True,True,1
+ENQ-00185,2026-06-12,JEE,Referral,15.3,3,Outskirts (20-50 km),False,False,0
+ENQ-00186,2026-10-27,CA Foundation,Facebook,2.0,0,Same city (5-20 km),False,False,0
+ENQ-00187,2026-08-10,JEE,Facebook,23.1,1,Outskirts (20-50 km),False,False,0
+ENQ-00188,2026-06-01,NEET,Google Ads,5.6,3,Other city (>50 km),False,True,0
+ENQ-00189,2026-04-15,NEET,Instagram,16.0,5,Same city (5-20 km),False,True,0
+ENQ-00190,2026-07-16,IELTS,Walk-in,0.0,1,Local (<5 km),False,False,0
+ENQ-00191,2026-06-09,NEET,Instagram,1.5,2,Local (<5 km),False,False,0
+ENQ-00192,2026-02-25,IELTS,Google Ads,9.9,1,Other city (>50 km),False,False,0
+ENQ-00193,2026-07-18,NEET,Google Ads,1.3,3,Same city (5-20 km),True,False,1
+ENQ-00194,2026-08-09,IELTS,Facebook,4.3,2,Other city (>50 km),False,True,0
+ENQ-00195,2026-04-02,NEET,Referral,5.0,2,Local (<5 km),False,False,0
+ENQ-00196,2026-11-19,UPSC,Facebook,3.1,3,Local (<5 km),False,True,0
+ENQ-00197,2026-09-09,Board Exams (Class 11-12),Education Fair,2.1,3,Same city (5-20 km),False,True,1
+ENQ-00198,2026-08-06,JEE,Website Form,1.8,0,Same city (5-20 km),False,False,0
+ENQ-00199,2026-11-16,IELTS,Instagram,14.0,1,Same city (5-20 km),False,True,0
+ENQ-00200,2026-09-02,Board Exams (Class 11-12),Google Ads,15.4,2,Same city (5-20 km),False,False,0
+ENQ-00201,2026-01-13,NEET,Referral,11.8,2,Same city (5-20 km),False,True,1
+ENQ-00202,2026-05-18,NEET,Phone Call,0.4,3,Local (<5 km),False,True,0
+ENQ-00203,2026-01-05,UPSC,Website Form,0.9,1,Same city (5-20 km),False,True,0
+ENQ-00204,2026-01-26,CA Foundation,Walk-in,0.0,0,Local (<5 km),False,True,0
+ENQ-00205,2026-11-04,CA Foundation,Google Ads,20.5,2,Same city (5-20 km),False,False,0
+ENQ-00206,2026-08-19,NEET,Website Form,7.9,1,Same city (5-20 km),False,False,0
+ENQ-00207,2026-03-04,Foundation (Class 8-10),Walk-in,0.0,2,Same city (5-20 km),True,True,1
+ENQ-00208,2026-11-26,Board Exams (Class 11-12),Walk-in,0.0,2,Local (<5 km),False,False,1
+ENQ-00209,2026-07-02,JEE,Instagram,9.8,4,Same city (5-20 km),False,False,0
+ENQ-00210,2026-08-18,NEET,Instagram,25.2,2,Same city (5-20 km),False,True,0
+ENQ-00211,2026-03-08,JEE,Phone Call,0.1,6,Same city (5-20 km),False,False,0
+ENQ-00212,2026-08-12,Board Exams (Class 11-12),Phone Call,2.0,3,Local (<5 km),False,False,0
+ENQ-00213,2026-07-07,Board Exams (Class 11-12),Instagram,1.9,0,Outskirts (20-50 km),False,False,0
+ENQ-00214,2026-08-17,Foundation (Class 8-10),Referral,16.8,3,Outskirts (20-50 km),False,False,0
+ENQ-00215,2026-10-08,JEE,Referral,50.3,3,Local (<5 km),True,False,0
+ENQ-00216,2026-09-16,JEE,Instagram,6.7,0,Other city (>50 km),False,False,0
+ENQ-00217,2026-09-19,JEE,Facebook,3.3,4,Same city (5-20 km),False,False,0
+ENQ-00218,2026-08-04,NEET,Walk-in,0.0,2,Local (<5 km),True,True,1
+ENQ-00219,2026-06-23,Foundation (Class 8-10),Website Form,3.0,3,Same city (5-20 km),False,False,1
+ENQ-00220,2026-08-20,IELTS,Instagram,4.8,0,Outskirts (20-50 km),False,False,0
+ENQ-00221,2026-02-09,NEET,Google Ads,12.1,1,Same city (5-20 km),False,False,0
+ENQ-00222,2026-08-05,NEET,Instagram,6.5,1,Local (<5 km),False,False,0
+ENQ-00223,2026-05-07,Foundation (Class 8-10),Website Form,32.4,2,Local (<5 km),False,False,0
+ENQ-00224,2026-07-03,Board Exams (Class 11-12),Education Fair,9.0,0,Local (<5 km),False,True,1
+ENQ-00225,2026-05-07,NEET,Website Form,17.5,4,Local (<5 km),False,False,0
+ENQ-00226,2026-05-19,IELTS,Google Ads,11.8,1,Outskirts (20-50 km),True,False,0
+ENQ-00227,2026-11-02,NEET,Education Fair,0.5,2,Outskirts (20-50 km),False,False,0
+ENQ-00228,2026-10-29,IELTS,Referral,1.8,2,Other city (>50 km),False,True,0
+ENQ-00229,2026-10-04,UPSC,Instagram,2.0,1,Same city (5-20 km),False,True,0
+ENQ-00230,2026-09-12,UPSC,Website Form,23.4,7,Outskirts (20-50 km),False,False,0
+ENQ-00231,2026-05-13,JEE,Education Fair,6.2,2,Same city (5-20 km),False,True,0
+ENQ-00232,2026-06-08,NEET,Website Form,2.3,4,Same city (5-20 km),False,False,0
+ENQ-00233,2026-07-03,NEET,Facebook,2.0,3,Local (<5 km),False,False,0
+ENQ-00234,2026-01-15,UPSC,Instagram,4.5,4,Same city (5-20 km),True,False,1
+ENQ-00235,2026-03-29,NEET,Walk-in,0.0,3,Same city (5-20 km),False,False,1
+ENQ-00236,2026-05-02,JEE,Facebook,5.6,2,Outskirts (20-50 km),False,False,0
+ENQ-00237,2026-10-16,Foundation (Class 8-10),Referral,27.7,1,Same city (5-20 km),False,True,0
+ENQ-00238,2026-05-03,JEE,Referral,3.8,3,Same city (5-20 km),False,False,0
+ENQ-00239,2026-06-20,Board Exams (Class 11-12),Google Ads,1.9,0,Outskirts (20-50 km),False,True,0
+ENQ-00240,2026-05-31,CA Foundation,Phone Call,0.7,1,Local (<5 km),False,False,0
+ENQ-00241,2026-09-13,NEET,Walk-in,0.0,0,Local (<5 km),False,False,0
+ENQ-00242,2026-08-21,Foundation (Class 8-10),Phone Call,0.7,0,Same city (5-20 km),False,False,0
+ENQ-00243,2026-08-04,Board Exams (Class 11-12),Website Form,3.8,2,Same city (5-20 km),False,True,0
+ENQ-00244,2026-04-23,JEE,Referral,11.3,0,Local (<5 km),True,True,0
+ENQ-00245,2026-01-23,NEET,Phone Call,1.2,0,Local (<5 km),False,False,0
+ENQ-00246,2026-06-07,CA Foundation,Facebook,12.3,4,Local (<5 km),True,True,0
+ENQ-00247,2026-04-06,NEET,Google Ads,2.4,2,Local (<5 km),False,False,0
+ENQ-00248,2026-05-27,NEET,Facebook,2.8,3,Other city (>50 km),False,False,0
+ENQ-00249,2026-05-27,JEE,Google Ads,1.9,0,Same city (5-20 km),False,False,0
+ENQ-00250,2026-03-28,JEE,Website Form,2.8,0,Same city (5-20 km),True,True,1
+ENQ-00251,2026-07-11,Foundation (Class 8-10),Referral,10.4,0,Local (<5 km),True,True,1
+ENQ-00252,2026-07-27,IELTS,Walk-in,0.0,2,Outskirts (20-50 km),False,False,0
+ENQ-00253,2026-04-23,NEET,Instagram,9.4,3,Other city (>50 km),False,False,0
+ENQ-00254,2026-02-25,UPSC,Walk-in,0.0,1,Same city (5-20 km),True,False,0
+ENQ-00255,2026-09-05,Board Exams (Class 11-12),Instagram,1.5,2,Same city (5-20 km),False,False,0
+ENQ-00256,2026-04-21,NEET,Walk-in,0.0,2,Outskirts (20-50 km),True,True,1
+ENQ-00257,2026-04-22,IELTS,Education Fair,8.7,2,Local (<5 km),False,True,0
+ENQ-00258,2026-03-27,CA Foundation,Phone Call,2.6,2,Local (<5 km),False,False,0
+ENQ-00259,2026-03-09,Board Exams (Class 11-12),Walk-in,0.0,6,Outskirts (20-50 km),True,True,1
+ENQ-00260,2026-01-26,JEE,Instagram,1.2,3,Local (<5 km),False,False,0
+ENQ-00261,2026-06-30,IELTS,Walk-in,0.0,2,Same city (5-20 km),True,False,1
+ENQ-00262,2026-02-10,Board Exams (Class 11-12),Website Form,6.4,4,Outskirts (20-50 km),False,True,0
+ENQ-00263,2026-05-11,Foundation (Class 8-10),Instagram,5.6,3,Same city (5-20 km),False,True,0
+ENQ-00264,2026-03-21,Board Exams (Class 11-12),Instagram,15.3,4,Local (<5 km),False,False,0
+ENQ-00265,2026-03-22,UPSC,Referral,27.1,4,Outskirts (20-50 km),True,True,0
+ENQ-00266,2026-07-21,NEET,Education Fair,2.9,1,Same city (5-20 km),False,False,0
+ENQ-00267,2026-04-14,CA Foundation,Instagram,3.7,3,Other city (>50 km),False,True,0
+ENQ-00268,2026-09-19,NEET,Referral,15.8,6,Same city (5-20 km),True,True,0
+ENQ-00269,2026-05-08,JEE,Phone Call,2.1,3,Outskirts (20-50 km),False,False,0
+ENQ-00270,2026-08-27,NEET,Instagram,2.9,1,Local (<5 km),True,True,1
+ENQ-00271,2026-07-12,JEE,Referral,4.6,4,Same city (5-20 km),True,False,1
+ENQ-00272,2026-10-10,CA Foundation,Website Form,8.0,1,Local (<5 km),False,False,0
+ENQ-00273,2026-10-13,UPSC,Referral,0.7,1,Local (<5 km),True,True,0
+ENQ-00274,2026-01-23,NEET,Phone Call,0.4,3,Other city (>50 km),False,True,0
+ENQ-00275,2026-01-17,Board Exams (Class 11-12),Instagram,1.6,0,Other city (>50 km),False,False,0
+ENQ-00276,2026-06-21,NEET,Google Ads,6.4,0,Local (<5 km),False,False,0
+ENQ-00277,2026-07-01,JEE,Walk-in,0.0,3,Local (<5 km),True,True,0
+ENQ-00278,2026-09-13,UPSC,Instagram,2.4,0,Other city (>50 km),True,True,0
+ENQ-00279,2026-07-01,Board Exams (Class 11-12),Facebook,4.0,2,Same city (5-20 km),False,False,0
+ENQ-00280,2026-09-29,Board Exams (Class 11-12),Walk-in,0.0,2,Same city (5-20 km),False,False,1
+ENQ-00281,2026-08-28,JEE,Referral,9.0,1,Local (<5 km),True,False,1
+ENQ-00282,2026-11-04,JEE,Instagram,14.5,4,Same city (5-20 km),False,True,0
+ENQ-00283,2026-06-18,NEET,Instagram,1.1,1,Local (<5 km),False,False,0
+ENQ-00284,2026-03-08,IELTS,Referral,1.2,5,Other city (>50 km),False,True,1
+ENQ-00285,2026-09-02,NEET,Walk-in,0.0,3,Local (<5 km),True,True,1
+ENQ-00286,2026-07-15,Foundation (Class 8-10),Phone Call,1.8,1,Outskirts (20-50 km),False,False,0
+ENQ-00287,2026-09-27,Board Exams (Class 11-12),Walk-in,0.0,0,Local (<5 km),False,True,1
+ENQ-00288,2026-11-10,Foundation (Class 8-10),Website Form,1.4,0,Local (<5 km),True,True,1
+ENQ-00289,2026-01-31,Board Exams (Class 11-12),Facebook,12.9,3,Same city (5-20 km),False,True,0
+ENQ-00290,2026-03-26,NEET,Google Ads,1.5,3,Other city (>50 km),False,False,0
+ENQ-00291,2026-07-10,Foundation (Class 8-10),Facebook,3.3,1,Same city (5-20 km),False,False,0
+ENQ-00292,2026-07-08,Board Exams (Class 11-12),Instagram,2.2,2,Same city (5-20 km),False,False,0
+ENQ-00293,2026-06-27,NEET,Education Fair,9.8,1,Local (<5 km),False,True,0
+ENQ-00294,2026-06-04,NEET,Education Fair,8.4,2,Other city (>50 km),False,False,0
+ENQ-00295,2026-10-12,Board Exams (Class 11-12),Phone Call,2.4,1,Local (<5 km),True,False,0
+ENQ-00296,2026-01-27,Foundation (Class 8-10),Phone Call,1.7,2,Outskirts (20-50 km),True,False,0
+ENQ-00297,2026-04-05,JEE,Website Form,0.8,1,Local (<5 km),False,False,0
+ENQ-00298,2026-08-10,JEE,Google Ads,5.3,5,Local (<5 km),True,True,0
+ENQ-00299,2026-01-11,JEE,Instagram,1.8,0,Same city (5-20 km),False,False,0
+ENQ-00300,2026-08-17,NEET,Facebook,2.6,0,Outskirts (20-50 km),True,False,0
+ENQ-00301,2026-01-28,UPSC,Walk-in,0.0,2,Same city (5-20 km),True,False,1
+ENQ-00302,2026-07-28,NEET,Phone Call,1.0,3,Same city (5-20 km),False,False,0
+ENQ-00303,2026-11-16,NEET,Instagram,1.3,4,Outskirts (20-50 km),False,False,0
+ENQ-00304,2026-10-14,JEE,Facebook,5.3,3,Outskirts (20-50 km),True,False,0
+ENQ-00305,2026-07-25,Foundation (Class 8-10),Facebook,8.8,7,Outskirts (20-50 km),False,False,0
+ENQ-00306,2026-10-18,NEET,Google Ads,16.7,2,Same city (5-20 km),True,True,1
+ENQ-00307,2026-06-01,Board Exams (Class 11-12),Facebook,2.0,1,Local (<5 km),False,False,0
+ENQ-00308,2026-03-20,Foundation (Class 8-10),Google Ads,22.2,4,Other city (>50 km),False,False,0
+ENQ-00309,2026-11-30,Board Exams (Class 11-12),Google Ads,5.1,5,Outskirts (20-50 km),False,False,0
+ENQ-00310,2026-02-20,NEET,Website Form,24.2,2,Same city (5-20 km),False,False,0
+ENQ-00311,2026-06-10,UPSC,Facebook,30.4,3,Same city (5-20 km),False,True,0
+ENQ-00312,2026-11-30,UPSC,Phone Call,1.3,1,Same city (5-20 km),False,False,0
+ENQ-00313,2026-10-09,NEET,Referral,7.6,3,Local (<5 km),False,False,0
+ENQ-00314,2026-04-20,Board Exams (Class 11-12),Website Form,2.0,5,Same city (5-20 km),True,False,0
+ENQ-00315,2026-08-10,Foundation (Class 8-10),Walk-in,0.0,2,Same city (5-20 km),True,True,1
+ENQ-00316,2026-03-04,Board Exams (Class 11-12),Website Form,22.6,2,Same city (5-20 km),False,True,1
+ENQ-00317,2026-11-20,JEE,Google Ads,2.5,4,Other city (>50 km),False,True,0
+ENQ-00318,2026-05-10,NEET,Instagram,2.1,4,Same city (5-20 km),True,False,0
+ENQ-00319,2026-03-24,Foundation (Class 8-10),Referral,70.8,3,Local (<5 km),False,True,0
+ENQ-00320,2026-09-10,NEET,Walk-in,0.0,2,Local (<5 km),False,False,1
+ENQ-00321,2026-02-23,NEET,Instagram,1.9,9,Same city (5-20 km),False,False,0
+ENQ-00322,2026-05-27,CA Foundation,Phone Call,2.2,5,Local (<5 km),False,True,0
+ENQ-00323,2026-09-13,NEET,Referral,7.3,1,Local (<5 km),False,True,1
+ENQ-00324,2026-04-17,JEE,Google Ads,5.0,2,Same city (5-20 km),False,False,0
+ENQ-00325,2026-03-19,NEET,Walk-in,0.0,0,Local (<5 km),False,False,0
+ENQ-00326,2026-08-11,IELTS,Phone Call,7.0,3,Same city (5-20 km),False,False,0
+ENQ-00327,2026-01-08,IELTS,Referral,1.5,2,Same city (5-20 km),False,True,1
+ENQ-00328,2026-01-12,Foundation (Class 8-10),Instagram,8.3,2,Outskirts (20-50 km),False,False,1
+ENQ-00329,2026-04-17,JEE,Instagram,10.7,2,Outskirts (20-50 km),False,True,0
+ENQ-00330,2026-05-13,NEET,Instagram,3.3,2,Other city (>50 km),False,False,0
+ENQ-00331,2026-09-13,IELTS,Instagram,107.7,2,Same city (5-20 km),False,False,0
+ENQ-00332,2026-09-24,Board Exams (Class 11-12),Instagram,4.0,3,Outskirts (20-50 km),False,True,0
+ENQ-00333,2026-01-07,Foundation (Class 8-10),Referral,13.7,1,Outskirts (20-50 km),False,True,0
+ENQ-00334,2026-04-28,NEET,Instagram,0.6,2,Same city (5-20 km),True,True,0
+ENQ-00335,2026-05-24,JEE,Phone Call,0.9,5,Local (<5 km),False,False,1
+ENQ-00336,2026-03-30,Board Exams (Class 11-12),Google Ads,14.6,2,Same city (5-20 km),True,True,0
+ENQ-00337,2026-03-04,Board Exams (Class 11-12),Instagram,3.1,5,Same city (5-20 km),False,False,0
+ENQ-00338,2026-04-15,Foundation (Class 8-10),Instagram,1.4,3,Same city (5-20 km),False,False,1
+ENQ-00339,2026-04-10,UPSC,Instagram,4.5,0,Same city (5-20 km),False,True,0
+ENQ-00340,2026-08-07,JEE,Walk-in,0.0,2,Local (<5 km),False,True,0
+ENQ-00341,2026-08-13,NEET,Google Ads,10.9,1,Other city (>50 km),False,False,0
+ENQ-00342,2026-02-08,NEET,Walk-in,0.0,1,Same city (5-20 km),True,True,1
+ENQ-00343,2026-08-19,JEE,Phone Call,5.4,1,Local (<5 km),True,True,0
+ENQ-00344,2026-06-16,JEE,Google Ads,1.0,1,Same city (5-20 km),False,False,0
+ENQ-00345,2026-02-17,IELTS,Google Ads,10.3,1,Local (<5 km),True,True,0
+ENQ-00346,2026-03-05,NEET,Education Fair,2.9,1,Local (<5 km),True,True,1
+ENQ-00347,2026-11-24,JEE,Phone Call,1.3,2,Local (<5 km),True,False,1
+ENQ-00348,2026-03-09,UPSC,Facebook,7.7,4,Other city (>50 km),False,False,0
+ENQ-00349,2026-08-11,CA Foundation,Website Form,0.6,1,Outskirts (20-50 km),False,False,0
+ENQ-00350,2026-03-25,NEET,Instagram,14.6,4,Other city (>50 km),False,False,0
+ENQ-00351,2026-11-30,Board Exams (Class 11-12),Referral,0.9,4,Same city (5-20 km),False,False,1
+ENQ-00352,2026-03-03,NEET,Instagram,2.0,2,Same city (5-20 km),False,False,0
+ENQ-00353,2026-02-23,Foundation (Class 8-10),Instagram,2.3,0,Local (<5 km),False,False,0
+ENQ-00354,2026-03-18,Foundation (Class 8-10),Instagram,3.5,2,Outskirts (20-50 km),False,False,0
+ENQ-00355,2026-06-26,Board Exams (Class 11-12),Phone Call,0.6,4,Same city (5-20 km),False,False,0
+ENQ-00356,2026-06-13,CA Foundation,Education Fair,1.3,1,Same city (5-20 km),False,False,0
+ENQ-00357,2026-03-02,Board Exams (Class 11-12),Google Ads,5.5,0,Same city (5-20 km),False,False,0
+ENQ-00358,2026-09-24,Foundation (Class 8-10),Walk-in,0.0,2,Local (<5 km),False,False,1
+ENQ-00359,2026-03-22,Foundation (Class 8-10),Google Ads,9.5,0,Same city (5-20 km),False,True,0
+ENQ-00360,2026-03-14,NEET,Education Fair,4.5,1,Same city (5-20 km),False,False,0
+ENQ-00361,2026-11-20,Board Exams (Class 11-12),Phone Call,2.7,6,Local (<5 km),False,False,0
+ENQ-00362,2026-09-28,JEE,Walk-in,0.0,0,Local (<5 km),False,False,1
+ENQ-00363,2026-02-04,Foundation (Class 8-10),Walk-in,0.0,1,Same city (5-20 km),True,False,0
+ENQ-00364,2026-07-26,Board Exams (Class 11-12),Referral,2.4,2,Local (<5 km),True,True,1
+ENQ-00365,2026-07-10,Board Exams (Class 11-12),Walk-in,0.0,2,Outskirts (20-50 km),True,True,1
+ENQ-00366,2026-10-20,JEE,Instagram,1.6,0,Same city (5-20 km),False,False,0
+ENQ-00367,2026-07-22,NEET,Education Fair,6.8,5,Same city (5-20 km),False,True,0
+ENQ-00368,2026-09-26,JEE,Referral,21.6,0,Same city (5-20 km),True,True,0
+ENQ-00369,2026-02-16,IELTS,Education Fair,1.4,4,Local (<5 km),False,False,0
+ENQ-00370,2026-09-28,JEE,Walk-in,0.0,3,Local (<5 km),True,False,0
+ENQ-00371,2026-06-24,JEE,Phone Call,3.0,0,Local (<5 km),True,True,1
+ENQ-00372,2026-09-29,NEET,Instagram,2.0,4,Same city (5-20 km),True,True,0
+ENQ-00373,2026-01-11,Board Exams (Class 11-12),Google Ads,4.3,1,Outskirts (20-50 km),False,False,0
+ENQ-00374,2026-10-13,CA Foundation,Instagram,1.3,2,Same city (5-20 km),False,False,1
+ENQ-00375,2026-07-16,IELTS,Walk-in,0.0,1,Local (<5 km),True,True,1
+ENQ-00376,2026-09-29,JEE,Instagram,1.6,5,Local (<5 km),True,False,0
+ENQ-00377,2026-05-12,Board Exams (Class 11-12),Phone Call,3.8,2,Local (<5 km),False,False,0
+ENQ-00378,2026-06-10,JEE,Google Ads,17.7,1,Same city (5-20 km),False,True,1
+ENQ-00379,2026-06-19,UPSC,Walk-in,0.0,1,Local (<5 km),True,False,1
+ENQ-00380,2026-04-15,Board Exams (Class 11-12),Instagram,4.3,3,Local (<5 km),True,False,0
+ENQ-00381,2026-08-06,CA Foundation,Facebook,3.0,3,Local (<5 km),False,True,0
+ENQ-00382,2026-01-22,JEE,Referral,7.4,0,Outskirts (20-50 km),True,True,1
+ENQ-00383,2026-09-27,Foundation (Class 8-10),Referral,5.5,1,Same city (5-20 km),True,True,0
+ENQ-00384,2026-10-29,NEET,Instagram,26.6,1,Same city (5-20 km),False,True,0
+ENQ-00385,2026-07-23,UPSC,Walk-in,0.0,2,Local (<5 km),True,False,0
+ENQ-00386,2026-08-08,Foundation (Class 8-10),Website Form,1.0,0,Local (<5 km),False,False,0
+ENQ-00387,2026-02-10,IELTS,Referral,3.3,4,Local (<5 km),False,True,0
+ENQ-00388,2026-08-09,JEE,Facebook,0.9,3,Other city (>50 km),False,False,0
+ENQ-00389,2026-01-12,Foundation (Class 8-10),Google Ads,0.8,0,Other city (>50 km),False,False,0
+ENQ-00390,2026-06-16,CA Foundation,Walk-in,0.0,2,Local (<5 km),True,True,1
+ENQ-00391,2026-07-27,NEET,Instagram,4.7,1,Same city (5-20 km),False,False,0
+ENQ-00392,2026-09-13,JEE,Google Ads,22.1,4,Outskirts (20-50 km),False,False,0
+ENQ-00393,2026-08-18,Foundation (Class 8-10),Google Ads,8.9,2,Local (<5 km),True,True,1
+ENQ-00394,2026-06-16,NEET,Phone Call,4.5,1,Local (<5 km),False,True,1
+ENQ-00395,2026-11-25,Board Exams (Class 11-12),Facebook,7.7,3,Outskirts (20-50 km),False,True,1
+ENQ-00396,2026-09-11,Foundation (Class 8-10),Instagram,4.9,1,Same city (5-20 km),False,True,1
+ENQ-00397,2026-11-21,Foundation (Class 8-10),Walk-in,0.0,7,Same city (5-20 km),False,True,1
+ENQ-00398,2026-09-02,JEE,Phone Call,0.4,2,Same city (5-20 km),False,False,0
+ENQ-00399,2026-06-11,NEET,Education Fair,11.9,4,Local (<5 km),False,True,0
+ENQ-00400,2026-07-05,Foundation (Class 8-10),Referral,4.2,1,Other city (>50 km),False,False,0
+ENQ-00401,2026-11-24,NEET,Website Form,1.3,2,Same city (5-20 km),False,False,0
+ENQ-00402,2026-03-18,JEE,Google Ads,6.9,3,Local (<5 km),False,False,1
+ENQ-00403,2026-10-03,JEE,Google Ads,5.8,0,Other city (>50 km),False,True,0
+ENQ-00404,2026-11-03,JEE,Instagram,11.8,2,Same city (5-20 km),True,True,1
+ENQ-00405,2026-04-27,Board Exams (Class 11-12),Referral,6.0,0,Local (<5 km),False,False,0
+ENQ-00406,2026-09-12,IELTS,Website Form,8.0,3,Local (<5 km),False,False,0
+ENQ-00407,2026-06-19,NEET,Google Ads,8.3,3,Same city (5-20 km),True,True,1
+ENQ-00408,2026-05-26,NEET,Facebook,12.9,2,Local (<5 km),False,False,0
+ENQ-00409,2026-01-24,NEET,Instagram,1.5,0,Same city (5-20 km),False,False,0
+ENQ-00410,2026-07-23,NEET,Phone Call,2.7,3,Local (<5 km),True,False,1
+ENQ-00411,2026-03-10,CA Foundation,Website Form,2.3,3,Local (<5 km),True,True,0
+ENQ-00412,2026-06-13,Foundation (Class 8-10),Google Ads,2.5,4,Other city (>50 km),False,True,0
+ENQ-00413,2026-06-15,JEE,Instagram,5.8,0,Outskirts (20-50 km),False,True,0
+ENQ-00414,2026-05-27,NEET,Instagram,79.3,5,Same city (5-20 km),True,False,1
+ENQ-00415,2026-02-26,NEET,Phone Call,0.1,1,Local (<5 km),False,False,1
+ENQ-00416,2026-03-14,Foundation (Class 8-10),Facebook,4.0,3,Outskirts (20-50 km),False,False,0
+ENQ-00417,2026-04-12,JEE,Referral,11.8,2,Same city (5-20 km),False,False,1
+ENQ-00418,2026-05-17,NEET,Facebook,16.8,3,Other city (>50 km),False,True,0
+ENQ-00419,2026-09-08,JEE,Education Fair,6.5,2,Same city (5-20 km),True,False,1
+ENQ-00420,2026-09-17,Board Exams (Class 11-12),Facebook,2.1,3,Local (<5 km),True,True,1
+ENQ-00421,2026-06-25,CA Foundation,Instagram,1.6,1,Local (<5 km),False,False,0
+ENQ-00422,2026-08-22,Foundation (Class 8-10),Instagram,2.7,2,Local (<5 km),False,False,0
+ENQ-00423,2026-08-17,CA Foundation,Walk-in,0.0,2,Same city (5-20 km),True,True,1
+ENQ-00424,2026-08-21,JEE,Google Ads,3.4,2,Other city (>50 km),False,False,0
+ENQ-00425,2026-07-17,JEE,Instagram,0.2,3,Local (<5 km),False,False,0
+ENQ-00426,2026-11-04,NEET,Referral,4.9,2,Local (<5 km),False,False,0
+ENQ-00427,2026-05-16,Board Exams (Class 11-12),Facebook,4.7,1,Same city (5-20 km),False,False,1
+ENQ-00428,2026-10-15,Foundation (Class 8-10),Phone Call,3.9,4,Same city (5-20 km),False,True,0
+ENQ-00429,2026-04-28,JEE,Education Fair,1.6,2,Local (<5 km),False,True,0
+ENQ-00430,2026-01-08,NEET,Walk-in,0.0,1,Same city (5-20 km),True,False,1
+ENQ-00431,2026-07-22,Foundation (Class 8-10),Referral,2.8,2,Outskirts (20-50 km),True,True,1
+ENQ-00432,2026-08-01,UPSC,Walk-in,0.0,4,Local (<5 km),True,True,1
+ENQ-00433,2026-10-09,JEE,Instagram,2.5,0,Outskirts (20-50 km),False,False,0
+ENQ-00434,2026-08-24,JEE,Instagram,1.5,1,Local (<5 km),False,False,0
+ENQ-00435,2026-10-12,UPSC,Education Fair,5.1,3,Outskirts (20-50 km),False,True,1
+ENQ-00436,2026-10-13,Foundation (Class 8-10),Instagram,5.5,3,Local (<5 km),True,True,1
+ENQ-00437,2026-07-05,IELTS,Referral,7.1,2,Outskirts (20-50 km),False,True,0
+ENQ-00438,2026-04-05,Foundation (Class 8-10),Instagram,1.7,1,Local (<5 km),True,False,0
+ENQ-00439,2026-06-10,NEET,Website Form,12.5,2,Same city (5-20 km),False,True,1
+ENQ-00440,2026-02-23,Board Exams (Class 11-12),Referral,9.9,0,Same city (5-20 km),False,False,0
+ENQ-00441,2026-11-22,IELTS,Website Form,4.1,3,Same city (5-20 km),False,False,0
+ENQ-00442,2026-10-16,NEET,Walk-in,0.0,2,Same city (5-20 km),True,True,1
+ENQ-00443,2026-02-09,Foundation (Class 8-10),Facebook,2.4,3,Other city (>50 km),False,False,0
+ENQ-00444,2026-05-27,Foundation (Class 8-10),Walk-in,0.0,3,Local (<5 km),True,True,0
+ENQ-00445,2026-04-21,Foundation (Class 8-10),Walk-in,0.0,3,Local (<5 km),True,False,0
+ENQ-00446,2026-10-07,Foundation (Class 8-10),Education Fair,12.3,0,Local (<5 km),False,True,1
+ENQ-00447,2026-04-13,NEET,Instagram,2.1,3,Same city (5-20 km),False,False,0
+ENQ-00448,2026-09-08,NEET,Instagram,15.2,0,Outskirts (20-50 km),True,True,1
+ENQ-00449,2026-04-23,Foundation (Class 8-10),Google Ads,5.4,0,Outskirts (20-50 km),False,True,0
+ENQ-00450,2026-01-12,UPSC,Instagram,2.4,1,Same city (5-20 km),False,False,0
+ENQ-00451,2026-04-25,Board Exams (Class 11-12),Instagram,12.6,1,Same city (5-20 km),True,True,1
+ENQ-00452,2026-11-07,JEE,Google Ads,46.2,3,Local (<5 km),True,True,1
+ENQ-00453,2026-11-22,Foundation (Class 8-10),Walk-in,0.0,2,Local (<5 km),True,True,1
+ENQ-00454,2026-09-26,NEET,Google Ads,5.0,1,Outskirts (20-50 km),False,False,0
+ENQ-00455,2026-08-09,NEET,Website Form,3.5,1,Same city (5-20 km),True,False,1
+ENQ-00456,2026-01-25,CA Foundation,Facebook,1.1,2,Other city (>50 km),False,False,0
+ENQ-00457,2026-09-07,NEET,Walk-in,0.0,7,Local (<5 km),False,False,0
+ENQ-00458,2026-03-04,IELTS,Website Form,4.7,1,Other city (>50 km),False,False,0
+ENQ-00459,2026-01-29,NEET,Google Ads,11.0,3,Other city (>50 km),False,True,0
+ENQ-00460,2026-07-26,NEET,Walk-in,0.0,2,Same city (5-20 km),True,True,1
+ENQ-00461,2026-04-29,NEET,Website Form,7.1,2,Local (<5 km),False,False,0
+ENQ-00462,2026-02-21,Foundation (Class 8-10),Phone Call,1.3,3,Same city (5-20 km),False,False,0
+ENQ-00463,2026-09-13,CA Foundation,Website Form,2.1,3,Local (<5 km),False,False,0
+ENQ-00464,2026-03-13,Board Exams (Class 11-12),Instagram,3.5,3,Outskirts (20-50 km),False,False,0
+ENQ-00465,2026-01-27,UPSC,Education Fair,2.3,3,Other city (>50 km),False,True,0
+ENQ-00466,2026-08-07,NEET,Instagram,25.2,3,Local (<5 km),True,False,1
+ENQ-00467,2026-02-05,NEET,Phone Call,0.4,3,Same city (5-20 km),False,False,0
+ENQ-00468,2026-01-18,JEE,Website Form,3.1,2,Local (<5 km),True,False,0
+ENQ-00469,2026-11-25,NEET,Referral,34.7,0,Same city (5-20 km),False,True,0
+ENQ-00470,2026-05-11,CA Foundation,Walk-in,0.0,5,Outskirts (20-50 km),False,False,0
+ENQ-00471,2026-04-08,JEE,Facebook,8.5,1,Local (<5 km),False,False,0
+ENQ-00472,2026-11-17,CA Foundation,Website Form,2.0,0,Same city (5-20 km),False,False,0
+ENQ-00473,2026-09-10,Foundation (Class 8-10),Referral,6.9,0,Same city (5-20 km),False,True,1
+ENQ-00474,2026-09-06,CA Foundation,Facebook,5.7,0,Local (<5 km),False,True,0
+ENQ-00475,2026-01-15,Board Exams (Class 11-12),Walk-in,0.0,3,Local (<5 km),True,True,0
+ENQ-00476,2026-10-23,UPSC,Referral,41.1,2,Same city (5-20 km),True,False,0
+ENQ-00477,2026-06-11,NEET,Walk-in,0.0,1,Local (<5 km),True,False,0
+ENQ-00478,2026-05-17,Foundation (Class 8-10),Walk-in,0.0,2,Local (<5 km),False,True,1
+ENQ-00479,2026-09-02,Foundation (Class 8-10),Google Ads,2.5,3,Local (<5 km),True,False,0
+ENQ-00480,2026-04-28,Foundation (Class 8-10),Website Form,5.0,2,Outskirts (20-50 km),True,False,0
+ENQ-00481,2026-03-21,Foundation (Class 8-10),Instagram,22.1,3,Same city (5-20 km),True,True,0
+ENQ-00482,2026-08-11,NEET,Website Form,5.5,2,Same city (5-20 km),True,False,0
+ENQ-00483,2026-01-06,JEE,Referral,7.1,0,Outskirts (20-50 km),False,False,0
+ENQ-00484,2026-02-16,Board Exams (Class 11-12),Education Fair,20.6,2,Outskirts (20-50 km),False,False,0
+ENQ-00485,2026-01-16,Foundation (Class 8-10),Instagram,13.3,1,Same city (5-20 km),False,False,0
+ENQ-00486,2026-05-21,Foundation (Class 8-10),Instagram,3.6,3,Local (<5 km),False,False,1
+ENQ-00487,2026-08-01,Board Exams (Class 11-12),Website Form,5.0,1,Same city (5-20 km),False,False,0
+ENQ-00488,2026-05-31,Board Exams (Class 11-12),Instagram,2.7,2,Local (<5 km),False,False,0
+ENQ-00489,2026-08-01,JEE,Walk-in,0.0,2,Same city (5-20 km),False,False,1
+ENQ-00490,2026-09-20,Board Exams (Class 11-12),Referral,2.5,1,Same city (5-20 km),False,False,1
+ENQ-00491,2026-02-15,NEET,Referral,12.6,1,Other city (>50 km),False,True,0
+ENQ-00492,2026-02-16,Board Exams (Class 11-12),Referral,7.3,4,Outskirts (20-50 km),False,False,0
+ENQ-00493,2026-08-04,Board Exams (Class 11-12),Website Form,14.7,1,Outskirts (20-50 km),False,True,0
+ENQ-00494,2026-03-10,UPSC,Instagram,2.6,3,Local (<5 km),False,False,0
+ENQ-00495,2026-04-20,JEE,Walk-in,0.0,4,Same city (5-20 km),False,False,0
+ENQ-00496,2026-11-25,JEE,Referral,25.9,0,Outskirts (20-50 km),True,False,1
+ENQ-00497,2026-09-14,UPSC,Facebook,6.0,2,Other city (>50 km),False,False,0
+ENQ-00498,2026-10-27,IELTS,Instagram,7.5,5,Outskirts (20-50 km),True,True,0
+ENQ-00499,2026-05-27,IELTS,Walk-in,0.0,2,Local (<5 km),False,True,1
+ENQ-00500,2026-03-25,JEE,Phone Call,2.8,2,Outskirts (20-50 km),False,False,0
+ENQ-00501,2026-10-19,UPSC,Referral,17.6,0,Same city (5-20 km),False,False,0
+ENQ-00502,2026-02-02,IELTS,Google Ads,2.0,7,Other city (>50 km),False,False,0
+ENQ-00503,2026-04-26,UPSC,Instagram,6.8,4,Same city (5-20 km),False,False,0
+ENQ-00504,2026-09-11,JEE,Instagram,7.5,2,Outskirts (20-50 km),False,False,0
+ENQ-00505,2026-10-03,Board Exams (Class 11-12),Referral,9.6,2,Same city (5-20 km),False,False,0
+ENQ-00506,2026-04-24,Foundation (Class 8-10),Walk-in,0.0,2,Same city (5-20 km),True,True,1
+ENQ-00507,2026-02-07,Foundation (Class 8-10),Education Fair,12.9,0,Other city (>50 km),False,False,0
+ENQ-00508,2026-01-12,JEE,Facebook,5.9,2,Same city (5-20 km),True,False,0
+ENQ-00509,2026-02-10,NEET,Facebook,5.1,2,Outskirts (20-50 km),True,True,0
+ENQ-00510,2026-06-11,JEE,Instagram,10.2,3,Same city (5-20 km),True,True,0
+ENQ-00511,2026-06-01,JEE,Phone Call,0.9,1,Same city (5-20 km),False,True,1
+ENQ-00512,2026-06-28,CA Foundation,Walk-in,0.0,5,Local (<5 km),True,False,1
+ENQ-00513,2026-04-17,NEET,Website Form,2.6,3,Same city (5-20 km),True,False,1
+ENQ-00514,2026-07-09,CA Foundation,Facebook,3.0,2,Other city (>50 km),False,True,0
+ENQ-00515,2026-03-01,NEET,Instagram,10.7,1,Outskirts (20-50 km),False,True,0
+ENQ-00516,2026-01-23,NEET,Instagram,13.1,1,Same city (5-20 km),False,False,0
+ENQ-00517,2026-04-29,Board Exams (Class 11-12),Website Form,4.0,2,Local (<5 km),True,False,0
+ENQ-00518,2026-07-28,NEET,Walk-in,0.0,4,Local (<5 km),True,False,1
+ENQ-00519,2026-08-06,CA Foundation,Website Form,24.3,0,Same city (5-20 km),False,False,0
+ENQ-00520,2026-02-09,IELTS,Phone Call,0.5,5,Same city (5-20 km),False,True,0
+ENQ-00521,2026-11-27,Board Exams (Class 11-12),Education Fair,45.6,2,Outskirts (20-50 km),False,True,0
+ENQ-00522,2026-02-25,Board Exams (Class 11-12),Phone Call,8.2,2,Other city (>50 km),False,True,0
+ENQ-00523,2026-09-09,JEE,Website Form,44.6,4,Same city (5-20 km),False,False,0
+ENQ-00524,2026-09-19,Foundation (Class 8-10),Website Form,32.8,2,Same city (5-20 km),False,False,1
+ENQ-00525,2026-04-16,JEE,Walk-in,0.0,4,Local (<5 km),True,True,1
+ENQ-00526,2026-06-14,NEET,Walk-in,0.0,0,Same city (5-20 km),True,True,1
+ENQ-00527,2026-08-19,Board Exams (Class 11-12),Website Form,1.4,1,Local (<5 km),False,True,0
+ENQ-00528,2026-09-26,NEET,Website Form,1.9,1,Same city (5-20 km),False,False,0
+ENQ-00529,2026-01-19,Board Exams (Class 11-12),Walk-in,0.0,3,Local (<5 km),False,False,0
+ENQ-00530,2026-05-06,JEE,Website Form,26.5,3,Local (<5 km),False,True,0
+ENQ-00531,2026-04-24,Board Exams (Class 11-12),Website Form,25.7,1,Local (<5 km),False,True,0
+ENQ-00532,2026-08-04,NEET,Website Form,13.7,1,Local (<5 km),False,True,1
+ENQ-00533,2026-07-04,Board Exams (Class 11-12),Instagram,4.7,5,Outskirts (20-50 km),False,False,0
+ENQ-00534,2026-06-02,JEE,Phone Call,1.7,4,Same city (5-20 km),False,False,0
+ENQ-00535,2026-05-12,NEET,Website Form,12.7,3,Same city (5-20 km),False,True,0
+ENQ-00536,2026-09-29,JEE,Instagram,4.6,3,Outskirts (20-50 km),False,False,0
+ENQ-00537,2026-01-31,CA Foundation,Referral,44.2,3,Same city (5-20 km),True,False,1
+ENQ-00538,2026-04-10,CA Foundation,Walk-in,0.0,2,Same city (5-20 km),True,True,1
+ENQ-00539,2026-03-21,NEET,Google Ads,11.9,1,Local (<5 km),True,True,0
+ENQ-00540,2026-06-03,UPSC,Google Ads,1.5,1,Outskirts (20-50 km),False,False,0
+ENQ-00541,2026-03-24,Board Exams (Class 11-12),Referral,2.8,1,Local (<5 km),False,False,0
+ENQ-00542,2026-05-09,JEE,Google Ads,6.9,2,Same city (5-20 km),False,True,1
+ENQ-00543,2026-09-30,JEE,Instagram,24.5,0,Same city (5-20 km),False,True,0
+ENQ-00544,2026-06-06,Foundation (Class 8-10),Walk-in,0.0,2,Local (<5 km),False,True,1
+ENQ-00545,2026-10-14,NEET,Walk-in,0.0,3,Same city (5-20 km),False,False,0
+ENQ-00546,2026-10-31,JEE,Facebook,2.8,2,Outskirts (20-50 km),False,False,0
+ENQ-00547,2026-01-08,JEE,Instagram,49.6,2,Other city (>50 km),False,True,0
+ENQ-00548,2026-06-20,Board Exams (Class 11-12),Google Ads,0.3,2,Same city (5-20 km),False,True,0
+ENQ-00549,2026-07-16,NEET,Referral,2.1,3,Same city (5-20 km),False,False,0
+ENQ-00550,2026-08-28,UPSC,Education Fair,3.8,6,Same city (5-20 km),False,False,0
+ENQ-00551,2026-03-23,NEET,Phone Call,0.8,3,Same city (5-20 km),False,False,0
+ENQ-00552,2026-03-13,Board Exams (Class 11-12),Education Fair,18.8,2,Local (<5 km),False,False,0
+ENQ-00553,2026-05-23,Board Exams (Class 11-12),Education Fair,5.1,2,Same city (5-20 km),True,False,0
+ENQ-00554,2026-02-19,NEET,Walk-in,0.0,2,Same city (5-20 km),False,False,1
+ENQ-00555,2026-06-15,JEE,Google Ads,27.3,3,Local (<5 km),True,False,0
+ENQ-00556,2026-11-13,JEE,Google Ads,5.0,3,Local (<5 km),False,True,1
+ENQ-00557,2026-02-13,NEET,Google Ads,4.0,1,Local (<5 km),False,False,0
+ENQ-00558,2026-06-21,UPSC,Instagram,9.2,3,Same city (5-20 km),False,False,0
+ENQ-00559,2026-04-24,NEET,Website Form,5.6,4,Same city (5-20 km),False,True,1
+ENQ-00560,2026-08-28,Foundation (Class 8-10),Education Fair,0.8,6,Local (<5 km),True,False,1
+ENQ-00561,2026-08-09,NEET,Facebook,1.8,4,Same city (5-20 km),True,False,0
+ENQ-00562,2026-08-12,JEE,Education Fair,3.8,2,Local (<5 km),False,False,0
+ENQ-00563,2026-01-08,CA Foundation,Walk-in,0.0,0,Outskirts (20-50 km),False,False,0
+ENQ-00564,2026-02-22,Board Exams (Class 11-12),Referral,48.3,2,Same city (5-20 km),False,False,0
+ENQ-00565,2026-09-15,NEET,Phone Call,0.0,1,Local (<5 km),True,False,1
+ENQ-00566,2026-01-21,JEE,Walk-in,0.0,3,Local (<5 km),False,False,0
+ENQ-00567,2026-08-23,JEE,Instagram,8.7,3,Outskirts (20-50 km),True,True,0
+ENQ-00568,2026-02-21,JEE,Google Ads,1.2,4,Same city (5-20 km),False,False,0
+ENQ-00569,2026-01-15,Board Exams (Class 11-12),Instagram,34.3,6,Same city (5-20 km),False,True,0
+ENQ-00570,2026-11-20,Foundation (Class 8-10),Referral,14.3,3,Same city (5-20 km),True,True,1
+ENQ-00571,2026-04-15,JEE,Website Form,13.3,0,Local (<5 km),False,True,0
+ENQ-00572,2026-01-08,NEET,Google Ads,29.5,1,Local (<5 km),False,True,0
+ENQ-00573,2026-05-07,NEET,Walk-in,0.0,0,Local (<5 km),False,False,0
+ENQ-00574,2026-03-12,Board Exams (Class 11-12),Walk-in,0.0,3,Same city (5-20 km),False,False,1
+ENQ-00575,2026-03-02,CA Foundation,Referral,4.7,0,Local (<5 km),True,True,0
+ENQ-00576,2026-04-17,IELTS,Instagram,4.6,4,Same city (5-20 km),False,False,0
+ENQ-00577,2026-08-04,NEET,Instagram,57.6,2,Outskirts (20-50 km),False,False,0
+ENQ-00578,2026-08-18,NEET,Education Fair,2.3,4,Local (<5 km),False,False,0
+ENQ-00579,2026-07-12,Foundation (Class 8-10),Google Ads,6.2,2,Local (<5 km),False,True,0
+ENQ-00580,2026-07-07,Board Exams (Class 11-12),Phone Call,3.3,1,Local (<5 km),False,False,1
+ENQ-00581,2026-04-21,UPSC,Website Form,4.8,5,Same city (5-20 km),False,False,0
+ENQ-00582,2026-05-24,JEE,Website Form,0.7,4,Outskirts (20-50 km),False,True,0
+ENQ-00583,2026-02-02,NEET,Instagram,3.0,0,Same city (5-20 km),True,True,0
+ENQ-00584,2026-06-27,Board Exams (Class 11-12),Walk-in,0.0,3,Local (<5 km),False,False,1
+ENQ-00585,2026-02-03,JEE,Instagram,2.8,3,Other city (>50 km),False,False,0
+ENQ-00586,2026-07-16,IELTS,Google Ads,9.8,3,Same city (5-20 km),False,False,0
+ENQ-00587,2026-03-11,Foundation (Class 8-10),Google Ads,4.2,2,Outskirts (20-50 km),False,False,0
+ENQ-00588,2026-07-07,JEE,Instagram,3.3,3,Local (<5 km),False,False,0
+ENQ-00589,2026-07-17,CA Foundation,Referral,1.6,0,Local (<5 km),False,True,1
+ENQ-00590,2026-03-08,IELTS,Instagram,1.5,0,Other city (>50 km),False,False,0
+ENQ-00591,2026-04-29,Foundation (Class 8-10),Facebook,0.3,2,Same city (5-20 km),True,True,0
+ENQ-00592,2026-11-25,Board Exams (Class 11-12),Phone Call,0.6,1,Same city (5-20 km),False,False,0
+ENQ-00593,2026-03-18,IELTS,Website Form,3.2,1,Same city (5-20 km),False,False,1
+ENQ-00594,2026-02-11,UPSC,Walk-in,0.0,2,Local (<5 km),True,False,1
+ENQ-00595,2026-11-20,Foundation (Class 8-10),Google Ads,1.6,1,Same city (5-20 km),False,False,0
+ENQ-00596,2026-01-25,NEET,Facebook,1.4,2,Other city (>50 km),False,False,0
+ENQ-00597,2026-09-19,JEE,Referral,16.8,0,Local (<5 km),False,False,0
+ENQ-00598,2026-06-27,NEET,Google Ads,35.3,5,Outskirts (20-50 km),False,False,0
+ENQ-00599,2026-02-09,Board Exams (Class 11-12),Website Form,4.9,3,Same city (5-20 km),True,True,0
+ENQ-00600,2026-04-16,NEET,Instagram,3.2,4,Same city (5-20 km),False,False,0
+ENQ-00601,2026-04-02,Foundation (Class 8-10),Website Form,1.4,5,Outskirts (20-50 km),False,False,0
+ENQ-00602,2026-04-10,NEET,Phone Call,1.2,2,Same city (5-20 km),False,False,0
+ENQ-00603,2026-01-05,Foundation (Class 8-10),Facebook,26.4,2,Same city (5-20 km),False,True,0
+ENQ-00604,2026-08-25,IELTS,Website Form,3.0,2,Outskirts (20-50 km),True,True,1
+ENQ-00605,2026-10-07,UPSC,Google Ads,65.4,6,Outskirts (20-50 km),False,False,0
+ENQ-00606,2026-09-29,JEE,Google Ads,22.7,0,Local (<5 km),False,True,0
+ENQ-00607,2026-08-12,JEE,Walk-in,0.0,4,Local (<5 km),False,False,0
+ENQ-00608,2026-07-25,JEE,Referral,58.2,1,Local (<5 km),True,False,0
+ENQ-00609,2026-06-29,Board Exams (Class 11-12),Referral,10.1,4,Local (<5 km),True,False,1
+ENQ-00610,2026-05-06,JEE,Website Form,3.8,2,Outskirts (20-50 km),True,True,0
+ENQ-00611,2026-05-15,CA Foundation,Instagram,1.1,2,Other city (>50 km),False,False,0
+ENQ-00612,2026-06-06,IELTS,Walk-in,0.0,4,Outskirts (20-50 km),False,False,1
+ENQ-00613,2026-10-08,NEET,Google Ads,2.0,3,Same city (5-20 km),False,True,0
+ENQ-00614,2026-04-27,Foundation (Class 8-10),Walk-in,0.0,0,Local (<5 km),False,False,1
+ENQ-00615,2026-04-11,IELTS,Instagram,2.2,4,Outskirts (20-50 km),False,False,0
+ENQ-00616,2026-11-16,NEET,Phone Call,2.4,3,Local (<5 km),True,True,1
+ENQ-00617,2026-04-30,JEE,Referral,3.9,3,Same city (5-20 km),False,False,0
+ENQ-00618,2026-09-14,Foundation (Class 8-10),Instagram,0.6,5,Outskirts (20-50 km),True,True,0
+ENQ-00619,2026-02-28,CA Foundation,Phone Call,2.6,1,Same city (5-20 km),True,True,1
+ENQ-00620,2026-09-04,NEET,Walk-in,0.0,3,Local (<5 km),True,False,1
+ENQ-00621,2026-04-16,NEET,Website Form,2.5,2,Local (<5 km),False,False,1
+ENQ-00622,2026-11-16,UPSC,Instagram,11.5,0,Outskirts (20-50 km),False,False,0
+ENQ-00623,2026-03-07,JEE,Referral,5.4,4,Same city (5-20 km),False,False,0
+ENQ-00624,2026-03-10,JEE,Google Ads,9.3,0,Local (<5 km),True,True,0
+ENQ-00625,2026-02-08,NEET,Referral,0.7,3,Local (<5 km),False,False,0
+ENQ-00626,2026-04-10,CA Foundation,Google Ads,4.5,2,Other city (>50 km),False,False,0
+ENQ-00627,2026-03-15,Foundation (Class 8-10),Walk-in,0.0,2,Local (<5 km),False,False,1
+ENQ-00628,2026-01-12,JEE,Website Form,1.6,3,Same city (5-20 km),False,False,0
+ENQ-00629,2026-03-04,Board Exams (Class 11-12),Instagram,9.3,0,Outskirts (20-50 km),True,True,0
+ENQ-00630,2026-11-02,JEE,Instagram,17.9,2,Local (<5 km),False,False,0
+ENQ-00631,2026-03-02,UPSC,Instagram,7.3,3,Same city (5-20 km),True,False,0
+ENQ-00632,2026-05-15,NEET,Google Ads,2.1,3,Same city (5-20 km),False,True,0
+ENQ-00633,2026-04-09,IELTS,Facebook,14.4,2,Same city (5-20 km),False,False,0
+ENQ-00634,2026-08-10,UPSC,Instagram,4.5,4,Same city (5-20 km),False,False,0
+ENQ-00635,2026-04-03,NEET,Walk-in,0.0,2,Local (<5 km),False,False,1
+ENQ-00636,2026-02-20,Board Exams (Class 11-12),Google Ads,6.2,2,Outskirts (20-50 km),True,False,0
+ENQ-00637,2026-05-19,NEET,Education Fair,19.7,1,Same city (5-20 km),True,False,0
+ENQ-00638,2026-04-30,NEET,Phone Call,0.1,2,Local (<5 km),True,True,1
+ENQ-00639,2026-09-08,JEE,Facebook,3.3,3,Other city (>50 km),False,True,0
+ENQ-00640,2026-06-24,JEE,Phone Call,3.7,3,Same city (5-20 km),False,False,1
+ENQ-00641,2026-08-21,UPSC,Google Ads,16.6,1,Local (<5 km),False,False,0
+ENQ-00642,2026-11-28,Foundation (Class 8-10),Phone Call,2.6,1,Outskirts (20-50 km),True,True,1
+ENQ-00643,2026-05-06,JEE,Phone Call,1.5,1,Outskirts (20-50 km),True,False,0
+ENQ-00644,2026-05-06,Foundation (Class 8-10),Referral,9.2,5,Local (<5 km),False,False,1
+ENQ-00645,2026-10-01,UPSC,Phone Call,1.8,2,Local (<5 km),True,False,1
+ENQ-00646,2026-06-06,Foundation (Class 8-10),Google Ads,3.9,5,Same city (5-20 km),False,True,0
+ENQ-00647,2026-08-31,JEE,Phone Call,3.5,0,Other city (>50 km),False,False,0
+ENQ-00648,2026-06-19,JEE,Google Ads,4.1,5,Outskirts (20-50 km),False,False,1
+ENQ-00649,2026-11-09,Board Exams (Class 11-12),Instagram,77.0,2,Same city (5-20 km),True,True,0
+ENQ-00650,2026-03-01,JEE,Facebook,5.2,1,Outskirts (20-50 km),True,True,0
+ENQ-00651,2026-10-30,IELTS,Google Ads,5.3,2,Outskirts (20-50 km),False,False,0
+ENQ-00652,2026-04-15,JEE,Walk-in,0.0,3,Local (<5 km),False,False,1
+ENQ-00653,2026-08-11,UPSC,Education Fair,1.5,1,Other city (>50 km),False,False,0
+ENQ-00654,2026-08-02,IELTS,Instagram,6.2,1,Other city (>50 km),False,False,0
+ENQ-00655,2026-01-17,NEET,Referral,9.3,3,Outskirts (20-50 km),False,False,0
+ENQ-00656,2026-05-07,CA Foundation,Facebook,6.5,2,Same city (5-20 km),False,False,0
+ENQ-00657,2026-01-24,Foundation (Class 8-10),Education Fair,6.3,0,Other city (>50 km),False,False,0
+ENQ-00658,2026-09-06,NEET,Google Ads,2.2,4,Outskirts (20-50 km),True,True,1
+ENQ-00659,2026-07-06,IELTS,Phone Call,3.0,4,Local (<5 km),True,True,1
+ENQ-00660,2026-07-12,JEE,Phone Call,4.0,2,Local (<5 km),False,False,0
+ENQ-00661,2026-10-30,JEE,Google Ads,12.5,3,Local (<5 km),False,False,0
+ENQ-00662,2026-08-08,JEE,Google Ads,14.3,3,Outskirts (20-50 km),False,False,0
+ENQ-00663,2026-08-12,NEET,Phone Call,3.5,4,Other city (>50 km),False,False,0
+ENQ-00664,2026-05-08,JEE,Google Ads,2.2,2,Same city (5-20 km),False,True,0
+ENQ-00665,2026-01-07,Foundation (Class 8-10),Instagram,11.8,1,Outskirts (20-50 km),False,False,0
+ENQ-00666,2026-05-28,NEET,Referral,7.9,4,Local (<5 km),False,True,0
+ENQ-00667,2026-07-28,NEET,Walk-in,0.0,1,Local (<5 km),False,False,0
+ENQ-00668,2026-03-25,NEET,Facebook,6.7,2,Same city (5-20 km),False,False,0
+ENQ-00669,2026-04-10,Foundation (Class 8-10),Instagram,2.5,4,Same city (5-20 km),False,True,0
+ENQ-00670,2026-04-29,NEET,Phone Call,0.3,1,Local (<5 km),False,False,0
+ENQ-00671,2026-01-30,JEE,Walk-in,0.0,3,Local (<5 km),False,True,1
+ENQ-00672,2026-09-13,Foundation (Class 8-10),Referral,1.5,3,Same city (5-20 km),False,False,0
+ENQ-00673,2026-08-22,Board Exams (Class 11-12),Facebook,4.9,1,Local (<5 km),True,False,0
+ENQ-00674,2026-06-13,Board Exams (Class 11-12),Facebook,11.3,0,Same city (5-20 km),True,True,0
+ENQ-00675,2026-11-05,Foundation (Class 8-10),Website Form,3.5,4,Same city (5-20 km),False,False,1
+ENQ-00676,2026-09-22,CA Foundation,Referral,2.0,0,Other city (>50 km),False,False,0
+ENQ-00677,2026-02-13,Board Exams (Class 11-12),Facebook,4.8,1,Same city (5-20 km),False,True,0
+ENQ-00678,2026-06-21,JEE,Instagram,1.9,2,Same city (5-20 km),False,True,0
+ENQ-00679,2026-10-15,Board Exams (Class 11-12),Instagram,5.1,3,Local (<5 km),True,True,1
+ENQ-00680,2026-01-16,NEET,Walk-in,0.0,1,Local (<5 km),False,False,1
+ENQ-00681,2026-01-30,JEE,Website Form,12.2,1,Same city (5-20 km),False,False,0
+ENQ-00682,2026-06-30,JEE,Referral,3.2,1,Same city (5-20 km),False,False,0
+ENQ-00683,2026-05-27,IELTS,Instagram,1.4,3,Other city (>50 km),False,True,0
+ENQ-00684,2026-10-20,IELTS,Education Fair,10.1,2,Local (<5 km),False,False,0
+ENQ-00685,2026-02-19,JEE,Google Ads,9.2,2,Local (<5 km),True,False,1
+ENQ-00686,2026-03-16,JEE,Instagram,6.1,3,Local (<5 km),False,False,0
+ENQ-00687,2026-04-09,UPSC,Walk-in,0.0,2,Same city (5-20 km),True,False,0
+ENQ-00688,2026-03-31,Board Exams (Class 11-12),Referral,4.5,1,Outskirts (20-50 km),True,False,0
+ENQ-00689,2026-10-11,JEE,Facebook,1.5,7,Other city (>50 km),False,False,0
+ENQ-00690,2026-08-12,Foundation (Class 8-10),Phone Call,0.8,0,Local (<5 km),False,True,0
+ENQ-00691,2026-03-18,IELTS,Instagram,5.6,0,Other city (>50 km),False,False,0
+ENQ-00692,2026-10-01,Foundation (Class 8-10),Phone Call,1.1,1,Same city (5-20 km),False,False,1
+ENQ-00693,2026-04-24,Board Exams (Class 11-12),Referral,17.6,1,Local (<5 km),False,False,0
+ENQ-00694,2026-11-18,Foundation (Class 8-10),Website Form,3.9,0,Same city (5-20 km),False,False,0
+ENQ-00695,2026-06-16,CA Foundation,Referral,1.0,2,Same city (5-20 km),False,False,0
+ENQ-00696,2026-08-21,Board Exams (Class 11-12),Phone Call,1.2,2,Same city (5-20 km),False,False,0
+ENQ-00697,2026-03-11,Foundation (Class 8-10),Facebook,4.0,1,Other city (>50 km),False,False,0
+ENQ-00698,2026-06-30,NEET,Phone Call,0.0,3,Same city (5-20 km),False,True,1
+ENQ-00699,2026-10-20,CA Foundation,Phone Call,2.4,0,Local (<5 km),False,True,1
+ENQ-00700,2026-11-27,UPSC,Walk-in,0.0,2,Local (<5 km),True,False,0
+ENQ-00701,2026-09-06,JEE,Referral,1.5,2,Outskirts (20-50 km),False,False,0
+ENQ-00702,2026-11-10,NEET,Website Form,5.0,2,Same city (5-20 km),False,False,0
+ENQ-00703,2026-04-18,Foundation (Class 8-10),Google Ads,7.2,3,Outskirts (20-50 km),False,True,0
+ENQ-00704,2026-04-21,NEET,Website Form,1.0,2,Local (<5 km),False,True,0
+ENQ-00705,2026-03-10,Foundation (Class 8-10),Education Fair,0.9,2,Same city (5-20 km),False,False,0
+ENQ-00706,2026-03-22,NEET,Instagram,10.2,1,Outskirts (20-50 km),False,False,0
+ENQ-00707,2026-06-30,JEE,Education Fair,1.9,2,Same city (5-20 km),False,False,0
+ENQ-00708,2026-05-16,NEET,Google Ads,2.6,2,Outskirts (20-50 km),False,False,0
+ENQ-00709,2026-10-10,JEE,Google Ads,6.1,3,Local (<5 km),False,False,0
+ENQ-00710,2026-08-03,NEET,Phone Call,1.7,1,Same city (5-20 km),False,False,0
+ENQ-00711,2026-05-28,NEET,Facebook,13.6,1,Same city (5-20 km),False,True,0
+ENQ-00712,2026-08-09,JEE,Phone Call,2.6,0,Same city (5-20 km),False,False,0
+ENQ-00713,2026-06-25,JEE,Phone Call,0.8,2,Other city (>50 km),True,True,1
+ENQ-00714,2026-05-15,Board Exams (Class 11-12),Education Fair,22.6,3,Same city (5-20 km),False,True,0
+ENQ-00715,2026-08-11,Board Exams (Class 11-12),Phone Call,0.6,3,Other city (>50 km),False,False,0
+ENQ-00716,2026-05-07,Board Exams (Class 11-12),Phone Call,2.2,3,Local (<5 km),True,True,1
+ENQ-00717,2026-01-20,NEET,Facebook,10.6,0,Other city (>50 km),False,False,1
+ENQ-00718,2026-04-06,NEET,Instagram,1.3,2,Same city (5-20 km),False,False,0
+ENQ-00719,2026-11-21,UPSC,Website Form,2.0,2,Local (<5 km),False,False,0
+ENQ-00720,2026-01-17,JEE,Phone Call,0.8,4,Outskirts (20-50 km),False,True,0
+ENQ-00721,2026-03-15,Board Exams (Class 11-12),Facebook,8.2,2,Local (<5 km),False,False,0
+ENQ-00722,2026-06-22,JEE,Walk-in,0.0,4,Local (<5 km),False,False,0
+ENQ-00723,2026-04-24,JEE,Referral,28.3,3,Outskirts (20-50 km),False,False,0
+ENQ-00724,2026-05-24,JEE,Google Ads,8.4,3,Outskirts (20-50 km),False,False,0
+ENQ-00725,2026-01-06,JEE,Website Form,34.3,3,Other city (>50 km),False,False,0
+ENQ-00726,2026-07-02,Board Exams (Class 11-12),Phone Call,1.4,1,Outskirts (20-50 km),False,False,1
+ENQ-00727,2026-11-06,Board Exams (Class 11-12),Education Fair,20.0,2,Same city (5-20 km),True,False,0
+ENQ-00728,2026-10-14,JEE,Website Form,2.5,4,Outskirts (20-50 km),False,False,1
+ENQ-00729,2026-06-07,UPSC,Instagram,4.1,3,Outskirts (20-50 km),False,False,0
+ENQ-00730,2026-05-21,JEE,Google Ads,1.4,0,Outskirts (20-50 km),True,False,1
+ENQ-00731,2026-09-11,IELTS,Education Fair,9.3,5,Same city (5-20 km),False,False,0
+ENQ-00732,2026-05-04,CA Foundation,Google Ads,8.2,2,Local (<5 km),False,False,0
+ENQ-00733,2026-07-02,CA Foundation,Instagram,3.3,1,Outskirts (20-50 km),False,False,0
+ENQ-00734,2026-11-08,UPSC,Instagram,6.0,2,Same city (5-20 km),True,False,0
+ENQ-00735,2026-07-28,Board Exams (Class 11-12),Website Form,1.1,4,Same city (5-20 km),False,False,1
+ENQ-00736,2026-11-07,Foundation (Class 8-10),Walk-in,0.0,3,Same city (5-20 km),False,False,0
+ENQ-00737,2026-01-28,NEET,Instagram,2.1,3,Local (<5 km),False,True,1
+ENQ-00738,2026-03-06,NEET,Phone Call,0.5,5,Local (<5 km),False,False,1
+ENQ-00739,2026-11-03,Board Exams (Class 11-12),Facebook,0.4,2,Same city (5-20 km),False,False,0
+ENQ-00740,2026-06-04,CA Foundation,Instagram,2.8,3,Other city (>50 km),False,False,0
+ENQ-00741,2026-01-12,NEET,Instagram,41.1,1,Local (<5 km),False,False,0
+ENQ-00742,2026-06-27,UPSC,Google Ads,3.3,3,Local (<5 km),False,True,0
+ENQ-00743,2026-07-28,Board Exams (Class 11-12),Google Ads,3.2,1,Local (<5 km),False,False,0
+ENQ-00744,2026-02-11,Foundation (Class 8-10),Instagram,1.8,2,Local (<5 km),False,False,0
+ENQ-00745,2026-08-07,UPSC,Google Ads,4.7,1,Other city (>50 km),False,True,0
+ENQ-00746,2026-03-31,Foundation (Class 8-10),Walk-in,0.0,1,Local (<5 km),True,True,1
+ENQ-00747,2026-01-17,NEET,Google Ads,10.8,3,Outskirts (20-50 km),False,True,0
+ENQ-00748,2026-07-10,NEET,Website Form,2.7,0,Other city (>50 km),False,False,0
+ENQ-00749,2026-10-01,UPSC,Walk-in,0.0,2,Local (<5 km),False,False,0
+ENQ-00750,2026-09-18,JEE,Instagram,46.9,1,Outskirts (20-50 km),False,True,0
+ENQ-00751,2026-05-25,Foundation (Class 8-10),Website Form,3.4,2,Local (<5 km),False,True,0
+ENQ-00752,2026-04-06,JEE,Website Form,12.0,1,Same city (5-20 km),True,True,1
+ENQ-00753,2026-04-10,CA Foundation,Instagram,3.5,1,Local (<5 km),False,True,0
+ENQ-00754,2026-06-16,Board Exams (Class 11-12),Google Ads,2.7,1,Other city (>50 km),False,True,0
+ENQ-00755,2026-10-14,Foundation (Class 8-10),Facebook,10.1,3,Same city (5-20 km),False,True,0
+ENQ-00756,2026-07-11,Board Exams (Class 11-12),Education Fair,14.1,4,Outskirts (20-50 km),False,True,0
+ENQ-00757,2026-11-15,JEE,Instagram,3.4,3,Local (<5 km),False,False,0
+ENQ-00758,2026-02-07,Board Exams (Class 11-12),Facebook,2.3,3,Outskirts (20-50 km),False,True,0
+ENQ-00759,2026-06-10,Board Exams (Class 11-12),Referral,6.9,4,Same city (5-20 km),False,False,0
+ENQ-00760,2026-06-11,JEE,Google Ads,4.1,1,Local (<5 km),False,False,0
+ENQ-00761,2026-09-12,UPSC,Education Fair,1.5,6,Outskirts (20-50 km),False,False,0
+ENQ-00762,2026-08-04,UPSC,Education Fair,20.9,2,Same city (5-20 km),False,True,0
+ENQ-00763,2026-01-11,JEE,Instagram,2.2,2,Outskirts (20-50 km),True,True,0
+ENQ-00764,2026-07-20,Foundation (Class 8-10),Facebook,8.6,1,Other city (>50 km),False,False,0
+ENQ-00765,2026-06-09,IELTS,Referral,1.3,3,Local (<5 km),True,True,1
+ENQ-00766,2026-05-18,Foundation (Class 8-10),Education Fair,3.8,0,Local (<5 km),False,False,0
+ENQ-00767,2026-04-02,Foundation (Class 8-10),Instagram,4.3,0,Other city (>50 km),False,True,0
+ENQ-00768,2026-07-21,JEE,Facebook,4.8,1,Outskirts (20-50 km),True,True,0
+ENQ-00769,2026-08-25,JEE,Referral,3.0,2,Outskirts (20-50 km),False,False,0
+ENQ-00770,2026-03-23,Foundation (Class 8-10),Instagram,2.9,2,Same city (5-20 km),False,False,0
+ENQ-00771,2026-06-29,JEE,Website Form,2.6,3,Same city (5-20 km),False,True,0
+ENQ-00772,2026-11-18,IELTS,Referral,1.3,2,Local (<5 km),True,False,0
+ENQ-00773,2026-03-17,JEE,Instagram,9.1,2,Same city (5-20 km),False,False,0
+ENQ-00774,2026-08-15,JEE,Instagram,4.9,3,Local (<5 km),False,False,0
+ENQ-00775,2026-04-11,UPSC,Website Form,2.3,1,Outskirts (20-50 km),True,False,0
+ENQ-00776,2026-07-30,Foundation (Class 8-10),Instagram,0.8,3,Outskirts (20-50 km),False,False,0
+ENQ-00777,2026-09-23,NEET,Google Ads,30.1,4,Other city (>50 km),False,True,0
+ENQ-00778,2026-08-25,Foundation (Class 8-10),Instagram,11.5,5,Local (<5 km),False,False,0
+ENQ-00779,2026-06-06,IELTS,Phone Call,1.3,3,Same city (5-20 km),True,True,0
+ENQ-00780,2026-05-16,Foundation (Class 8-10),Website Form,10.7,1,Outskirts (20-50 km),True,True,0
+ENQ-00781,2026-04-05,NEET,Walk-in,0.0,3,Local (<5 km),False,False,0
+ENQ-00782,2026-10-07,Board Exams (Class 11-12),Phone Call,0.6,4,Local (<5 km),False,False,0
+ENQ-00783,2026-11-08,NEET,Referral,3.3,2,Local (<5 km),False,False,0
+ENQ-00784,2026-04-25,NEET,Walk-in,0.0,0,Local (<5 km),True,True,1
+ENQ-00785,2026-03-11,NEET,Instagram,6.0,1,Same city (5-20 km),False,False,0
+ENQ-00786,2026-07-07,NEET,Google Ads,1.3,2,Same city (5-20 km),False,False,0
+ENQ-00787,2026-03-26,NEET,Google Ads,9.2,2,Same city (5-20 km),False,False,0
+ENQ-00788,2026-11-17,NEET,Education Fair,4.2,3,Other city (>50 km),False,False,1
+ENQ-00789,2026-07-03,Board Exams (Class 11-12),Google Ads,2.9,1,Outskirts (20-50 km),False,True,0
+ENQ-00790,2026-01-21,JEE,Google Ads,21.9,2,Same city (5-20 km),False,False,0
+ENQ-00791,2026-08-31,JEE,Referral,17.6,4,Same city (5-20 km),False,True,0
+ENQ-00792,2026-04-15,Board Exams (Class 11-12),Walk-in,0.0,5,Local (<5 km),True,True,0
+ENQ-00793,2026-03-18,Board Exams (Class 11-12),Phone Call,1.8,3,Outskirts (20-50 km),False,True,0
+ENQ-00794,2026-02-22,NEET,Website Form,1.7,3,Same city (5-20 km),False,False,0
+ENQ-00795,2026-11-19,Board Exams (Class 11-12),Phone Call,0.4,0,Same city (5-20 km),True,False,0
+ENQ-00796,2026-11-28,JEE,Phone Call,1.0,1,Local (<5 km),False,False,0
+ENQ-00797,2026-02-10,NEET,Walk-in,0.0,2,Same city (5-20 km),True,True,0
+ENQ-00798,2026-09-21,NEET,Google Ads,5.2,2,Local (<5 km),False,False,0
+ENQ-00799,2026-05-28,NEET,Instagram,19.2,2,Outskirts (20-50 km),False,False,0
+ENQ-00800,2026-02-11,UPSC,Referral,8.3,3,Same city (5-20 km),False,False,0
+ENQ-00801,2026-01-28,JEE,Education Fair,13.6,4,Local (<5 km),False,True,0
+ENQ-00802,2026-07-08,JEE,Google Ads,2.3,0,Other city (>50 km),False,False,0
+ENQ-00803,2026-07-03,Board Exams (Class 11-12),Walk-in,0.0,1,Same city (5-20 km),False,True,0
+ENQ-00804,2026-10-10,NEET,Instagram,3.0,2,Local (<5 km),False,False,0
+ENQ-00805,2026-01-20,JEE,Facebook,4.4,3,Same city (5-20 km),True,True,1
+ENQ-00806,2026-07-29,NEET,Instagram,0.6,3,Outskirts (20-50 km),True,True,1
+ENQ-00807,2026-08-18,Board Exams (Class 11-12),Instagram,10.0,1,Same city (5-20 km),False,False,0
+ENQ-00808,2026-09-01,NEET,Phone Call,1.6,0,Same city (5-20 km),False,False,0
+ENQ-00809,2026-10-15,CA Foundation,Website Form,7.9,3,Same city (5-20 km),False,False,0
+ENQ-00810,2026-03-17,JEE,Website Form,1.9,3,Local (<5 km),False,False,0
+ENQ-00811,2026-11-16,JEE,Instagram,3.3,2,Other city (>50 km),False,False,0
+ENQ-00812,2026-08-13,Board Exams (Class 11-12),Google Ads,2.7,2,Same city (5-20 km),False,False,0
+ENQ-00813,2026-04-08,NEET,Phone Call,1.3,4,Outskirts (20-50 km),True,True,0
+ENQ-00814,2026-07-23,JEE,Google Ads,18.6,1,Outskirts (20-50 km),False,False,0
+ENQ-00815,2026-03-30,NEET,Facebook,1.8,4,Same city (5-20 km),False,False,0
+ENQ-00816,2026-03-27,IELTS,Referral,10.9,1,Outskirts (20-50 km),True,True,0
+ENQ-00817,2026-07-19,UPSC,Walk-in,0.0,2,Local (<5 km),True,False,1
+ENQ-00818,2026-03-20,JEE,Walk-in,0.0,4,Local (<5 km),False,False,0
+ENQ-00819,2026-07-25,Board Exams (Class 11-12),Facebook,4.6,6,Same city (5-20 km),True,True,0
+ENQ-00820,2026-02-09,JEE,Instagram,4.7,2,Outskirts (20-50 km),False,True,0
+ENQ-00821,2026-10-10,Foundation (Class 8-10),Google Ads,15.7,3,Same city (5-20 km),False,True,1
+ENQ-00822,2026-07-31,Foundation (Class 8-10),Walk-in,0.0,1,Local (<5 km),False,True,1
+ENQ-00823,2026-06-15,IELTS,Google Ads,0.4,3,Other city (>50 km),False,False,0
+ENQ-00824,2026-06-26,NEET,Instagram,5.9,2,Outskirts (20-50 km),False,True,1
+ENQ-00825,2026-11-29,NEET,Instagram,2.4,1,Same city (5-20 km),True,False,0
+ENQ-00826,2026-07-07,CA Foundation,Walk-in,0.0,1,Same city (5-20 km),False,False,0
+ENQ-00827,2026-04-27,JEE,Instagram,2.4,1,Local (<5 km),True,False,0
+ENQ-00828,2026-10-13,Foundation (Class 8-10),Facebook,13.0,0,Local (<5 km),False,False,0
+ENQ-00829,2026-07-12,JEE,Website Form,6.7,1,Same city (5-20 km),False,False,0
+ENQ-00830,2026-11-12,Foundation (Class 8-10),Phone Call,1.6,2,Same city (5-20 km),True,True,1
+ENQ-00831,2026-11-25,Board Exams (Class 11-12),Referral,1.1,3,Outskirts (20-50 km),True,False,0
+ENQ-00832,2026-09-22,JEE,Website Form,3.9,3,Same city (5-20 km),False,True,1
+ENQ-00833,2026-06-20,UPSC,Google Ads,4.9,1,Same city (5-20 km),False,False,0
+ENQ-00834,2026-08-15,CA Foundation,Google Ads,1.9,2,Local (<5 km),True,False,0
+ENQ-00835,2026-06-05,IELTS,Phone Call,2.8,4,Other city (>50 km),False,False,0
+ENQ-00836,2026-05-18,Foundation (Class 8-10),Walk-in,0.0,1,Outskirts (20-50 km),True,False,1
+ENQ-00837,2026-03-27,JEE,Google Ads,0.8,0,Local (<5 km),False,False,1
+ENQ-00838,2026-05-25,JEE,Walk-in,0.0,2,Local (<5 km),True,False,0
+ENQ-00839,2026-07-24,Foundation (Class 8-10),Facebook,1.4,1,Same city (5-20 km),False,True,1
+ENQ-00840,2026-10-11,Board Exams (Class 11-12),Phone Call,0.5,3,Same city (5-20 km),False,False,0
+ENQ-00841,2026-04-10,IELTS,Referral,29.5,0,Local (<5 km),True,False,0
+ENQ-00842,2026-06-22,Foundation (Class 8-10),Instagram,8.2,3,Outskirts (20-50 km),False,False,0
+ENQ-00843,2026-01-11,Foundation (Class 8-10),Google Ads,3.9,0,Outskirts (20-50 km),False,False,0
+ENQ-00844,2026-09-05,NEET,Instagram,2.5,1,Same city (5-20 km),False,False,0
+ENQ-00845,2026-02-12,CA Foundation,Walk-in,0.0,3,Local (<5 km),False,False,0
+ENQ-00846,2026-06-24,JEE,Website Form,3.7,1,Local (<5 km),True,True,1
+ENQ-00847,2026-03-31,JEE,Website Form,10.4,0,Local (<5 km),False,False,0
+ENQ-00848,2026-03-20,Board Exams (Class 11-12),Walk-in,0.0,2,Local (<5 km),False,True,1
+ENQ-00849,2026-04-04,JEE,Walk-in,0.0,5,Local (<5 km),True,False,1
+ENQ-00850,2026-09-24,Board Exams (Class 11-12),Instagram,4.1,1,Other city (>50 km),False,False,0
+ENQ-00851,2026-09-10,JEE,Instagram,7.0,3,Local (<5 km),True,False,0
+ENQ-00852,2026-02-26,JEE,Instagram,6.0,1,Same city (5-20 km),False,True,1
+ENQ-00853,2026-05-02,NEET,Walk-in,0.0,2,Same city (5-20 km),False,False,0
+ENQ-00854,2026-05-03,UPSC,Referral,29.4,1,Same city (5-20 km),True,True,0
+ENQ-00855,2026-07-02,CA Foundation,Walk-in,0.0,2,Same city (5-20 km),False,False,0
+ENQ-00856,2026-08-09,Board Exams (Class 11-12),Phone Call,0.3,4,Local (<5 km),False,False,1
+ENQ-00857,2026-08-05,Board Exams (Class 11-12),Education Fair,17.4,2,Local (<5 km),True,False,0
+ENQ-00858,2026-06-30,JEE,Walk-in,0.0,1,Outskirts (20-50 km),False,False,0
+ENQ-00859,2026-09-27,Foundation (Class 8-10),Referral,9.0,1,Outskirts (20-50 km),False,False,0
+ENQ-00860,2026-03-21,Foundation (Class 8-10),Website Form,12.5,2,Local (<5 km),True,False,0
+ENQ-00861,2026-07-28,Board Exams (Class 11-12),Google Ads,4.2,2,Outskirts (20-50 km),False,True,1
+ENQ-00862,2026-01-10,NEET,Instagram,2.9,1,Local (<5 km),False,False,1
+ENQ-00863,2026-09-11,Board Exams (Class 11-12),Education Fair,4.9,1,Local (<5 km),False,False,0
+ENQ-00864,2026-11-17,CA Foundation,Website Form,8.7,2,Local (<5 km),False,False,0
+ENQ-00865,2026-03-20,NEET,Google Ads,17.2,1,Outskirts (20-50 km),False,True,0
+ENQ-00866,2026-11-24,NEET,Instagram,3.9,2,Same city (5-20 km),False,False,0
+ENQ-00867,2026-03-14,JEE,Website Form,0.7,1,Local (<5 km),False,True,0
+ENQ-00868,2026-08-07,Board Exams (Class 11-12),Instagram,0.6,4,Local (<5 km),False,False,0
+ENQ-00869,2026-09-28,Foundation (Class 8-10),Instagram,8.0,1,Same city (5-20 km),True,False,0
+ENQ-00870,2026-10-09,JEE,Website Form,1.1,3,Outskirts (20-50 km),False,False,0
+ENQ-00871,2026-01-08,JEE,Walk-in,0.0,3,Local (<5 km),False,False,0
+ENQ-00872,2026-08-29,Foundation (Class 8-10),Referral,7.3,4,Local (<5 km),False,False,1
+ENQ-00873,2026-11-04,Board Exams (Class 11-12),Education Fair,8.7,2,Same city (5-20 km),False,False,0
+ENQ-00874,2026-09-28,NEET,Website Form,0.7,2,Other city (>50 km),False,False,0
+ENQ-00875,2026-05-09,IELTS,Instagram,2.6,0,Same city (5-20 km),False,True,0
+ENQ-00876,2026-02-27,JEE,Phone Call,2.9,1,Local (<5 km),False,False,1
+ENQ-00877,2026-08-14,Board Exams (Class 11-12),Instagram,1.0,0,Same city (5-20 km),False,False,0
+ENQ-00878,2026-06-25,JEE,Walk-in,0.0,3,Local (<5 km),True,True,1
+ENQ-00879,2026-10-23,CA Foundation,Website Form,3.4,3,Outskirts (20-50 km),False,False,0
+ENQ-00880,2026-10-26,Foundation (Class 8-10),Website Form,1.0,2,Outskirts (20-50 km),False,True,0
+ENQ-00881,2026-07-01,Foundation (Class 8-10),Referral,4.1,0,Local (<5 km),False,False,0
+ENQ-00882,2026-03-18,JEE,Website Form,5.0,1,Same city (5-20 km),False,False,0
+ENQ-00883,2026-06-16,CA Foundation,Google Ads,19.8,2,Same city (5-20 km),False,False,1
+ENQ-00884,2026-05-22,Foundation (Class 8-10),Instagram,1.7,0,Same city (5-20 km),True,False,0
+ENQ-00885,2026-10-29,Board Exams (Class 11-12),Instagram,0.7,1,Outskirts (20-50 km),True,True,1
+ENQ-00886,2026-09-13,NEET,Facebook,1.6,1,Local (<5 km),False,True,1
+ENQ-00887,2026-09-07,NEET,Website Form,12.8,1,Outskirts (20-50 km),False,False,0
+ENQ-00888,2026-11-01,Board Exams (Class 11-12),Website Form,7.8,4,Outskirts (20-50 km),False,False,0
+ENQ-00889,2026-05-26,NEET,Facebook,2.2,3,Local (<5 km),True,False,0
+ENQ-00890,2026-01-20,Board Exams (Class 11-12),Education Fair,0.7,1,Same city (5-20 km),False,False,0
+ENQ-00891,2026-04-05,NEET,Facebook,1.3,0,Other city (>50 km),False,False,0
+ENQ-00892,2026-07-16,NEET,Instagram,10.6,3,Same city (5-20 km),False,True,0
+ENQ-00893,2026-09-29,Foundation (Class 8-10),Phone Call,4.1,3,Same city (5-20 km),False,False,0
+ENQ-00894,2026-07-15,JEE,Referral,1.2,4,Local (<5 km),True,False,0
+ENQ-00895,2026-06-08,NEET,Instagram,0.7,0,Outskirts (20-50 km),False,False,0
+ENQ-00896,2026-07-03,NEET,Facebook,2.2,4,Same city (5-20 km),False,False,0
+ENQ-00897,2026-04-12,Board Exams (Class 11-12),Walk-in,0.0,4,Local (<5 km),True,True,0
+ENQ-00898,2026-09-01,Foundation (Class 8-10),Referral,6.5,2,Same city (5-20 km),False,False,0
+ENQ-00899,2026-08-24,Foundation (Class 8-10),Referral,2.3,4,Local (<5 km),True,True,0
+ENQ-00900,2026-09-27,JEE,Google Ads,12.3,2,Same city (5-20 km),False,True,1
+ENQ-00901,2026-08-11,JEE,Google Ads,2.1,1,Same city (5-20 km),True,False,0
+ENQ-00902,2026-03-07,NEET,Instagram,1.3,3,Same city (5-20 km),False,True,1
+ENQ-00903,2026-08-22,IELTS,Referral,8.9,2,Other city (>50 km),False,False,0
+ENQ-00904,2026-01-16,JEE,Walk-in,0.0,3,Local (<5 km),True,False,1
+ENQ-00905,2026-02-05,NEET,Instagram,8.2,0,Other city (>50 km),False,True,0
+ENQ-00906,2026-05-11,Foundation (Class 8-10),Referral,0.8,3,Local (<5 km),False,False,0
+ENQ-00907,2026-03-25,IELTS,Walk-in,0.0,2,Same city (5-20 km),True,True,1
+ENQ-00908,2026-08-03,NEET,Phone Call,2.0,4,Same city (5-20 km),False,True,0
+ENQ-00909,2026-03-18,CA Foundation,Facebook,7.9,0,Same city (5-20 km),False,False,0
+ENQ-00910,2026-02-27,UPSC,Referral,3.6,4,Local (<5 km),False,False,0
+ENQ-00911,2026-11-19,Board Exams (Class 11-12),Walk-in,0.0,1,Local (<5 km),True,False,1
+ENQ-00912,2026-04-29,CA Foundation,Google Ads,3.2,1,Other city (>50 km),False,True,0
+ENQ-00913,2026-07-07,NEET,Instagram,2.8,2,Same city (5-20 km),False,False,0
+ENQ-00914,2026-01-29,CA Foundation,Website Form,10.3,2,Same city (5-20 km),True,False,0
+ENQ-00915,2026-05-19,Foundation (Class 8-10),Google Ads,4.1,4,Same city (5-20 km),True,False,0
+ENQ-00916,2026-06-22,NEET,Instagram,1.1,1,Same city (5-20 km),True,False,1
+ENQ-00917,2026-04-23,CA Foundation,Google Ads,2.7,0,Local (<5 km),False,False,0
+ENQ-00918,2026-10-20,NEET,Walk-in,0.0,4,Local (<5 km),False,True,1
+ENQ-00919,2026-04-20,NEET,Instagram,2.5,4,Other city (>50 km),False,True,0
+ENQ-00920,2026-10-14,JEE,Website Form,5.4,1,Other city (>50 km),False,False,0
+ENQ-00921,2026-06-22,Board Exams (Class 11-12),Education Fair,7.5,2,Outskirts (20-50 km),False,True,0
+ENQ-00922,2026-09-01,CA Foundation,Referral,6.9,4,Local (<5 km),False,False,0
+ENQ-00923,2026-01-29,Board Exams (Class 11-12),Website Form,1.5,0,Local (<5 km),True,False,0
+ENQ-00924,2026-09-11,Foundation (Class 8-10),Google Ads,15.2,5,Outskirts (20-50 km),False,False,0
+ENQ-00925,2026-02-12,IELTS,Education Fair,2.1,2,Same city (5-20 km),False,False,0
+ENQ-00926,2026-10-11,NEET,Referral,13.7,5,Same city (5-20 km),False,False,0
+ENQ-00927,2026-05-30,NEET,Google Ads,6.8,1,Outskirts (20-50 km),False,True,0
+ENQ-00928,2026-11-26,Board Exams (Class 11-12),Instagram,6.9,1,Outskirts (20-50 km),False,False,0
+ENQ-00929,2026-02-10,NEET,Website Form,5.2,2,Same city (5-20 km),False,False,0
+ENQ-00930,2026-06-17,NEET,Referral,3.6,2,Local (<5 km),True,False,0
+ENQ-00931,2026-03-19,UPSC,Referral,0.9,3,Same city (5-20 km),False,False,1
+ENQ-00932,2026-01-16,NEET,Instagram,1.0,4,Local (<5 km),False,True,0
+ENQ-00933,2026-04-04,JEE,Walk-in,0.0,4,Local (<5 km),False,True,0
+ENQ-00934,2026-11-11,JEE,Referral,9.0,2,Same city (5-20 km),True,True,1
+ENQ-00935,2026-08-25,Foundation (Class 8-10),Website Form,2.3,0,Same city (5-20 km),False,False,0
+ENQ-00936,2026-05-02,JEE,Referral,3.3,4,Same city (5-20 km),False,True,0
+ENQ-00937,2026-02-15,NEET,Walk-in,0.0,1,Local (<5 km),False,False,0
+ENQ-00938,2026-03-26,JEE,Phone Call,0.1,3,Same city (5-20 km),False,False,0
+ENQ-00939,2026-03-17,Board Exams (Class 11-12),Instagram,23.1,2,Outskirts (20-50 km),False,False,0
+ENQ-00940,2026-01-15,Board Exams (Class 11-12),Phone Call,0.4,4,Same city (5-20 km),False,False,1
+ENQ-00941,2026-01-12,UPSC,Facebook,8.4,2,Other city (>50 km),False,True,0
+ENQ-00942,2026-03-25,Foundation (Class 8-10),Instagram,1.9,1,Other city (>50 km),False,True,0
+ENQ-00943,2026-05-17,Foundation (Class 8-10),Referral,3.3,0,Local (<5 km),False,False,0
+ENQ-00944,2026-07-20,Board Exams (Class 11-12),Phone Call,1.3,2,Other city (>50 km),False,False,0
+ENQ-00945,2026-10-20,NEET,Referral,10.8,2,Same city (5-20 km),False,False,1
+ENQ-00946,2026-05-13,CA Foundation,Instagram,10.9,7,Same city (5-20 km),False,True,0
+ENQ-00947,2026-09-24,NEET,Facebook,37.5,4,Other city (>50 km),False,False,0
+ENQ-00948,2026-06-30,Foundation (Class 8-10),Phone Call,1.8,4,Same city (5-20 km),False,False,0
+ENQ-00949,2026-05-16,Foundation (Class 8-10),Website Form,6.1,1,Local (<5 km),True,True,0
+ENQ-00950,2026-10-27,Board Exams (Class 11-12),Instagram,1.0,4,Local (<5 km),False,True,0
+ENQ-00951,2026-08-27,Board Exams (Class 11-12),Walk-in,0.0,3,Same city (5-20 km),False,False,0
+ENQ-00952,2026-11-22,Foundation (Class 8-10),Google Ads,7.4,4,Local (<5 km),False,True,0
+ENQ-00953,2026-04-12,IELTS,Website Form,13.8,4,Local (<5 km),False,False,0
+ENQ-00954,2026-04-23,NEET,Instagram,5.5,2,Outskirts (20-50 km),True,True,0
+ENQ-00955,2026-07-07,NEET,Facebook,5.1,1,Local (<5 km),False,False,0
+ENQ-00956,2026-04-07,NEET,Education Fair,2.7,2,Same city (5-20 km),False,False,0
+ENQ-00957,2026-03-03,JEE,Google Ads,4.9,2,Local (<5 km),False,False,0
+ENQ-00958,2026-09-03,UPSC,Instagram,0.3,2,Same city (5-20 km),False,True,0
+ENQ-00959,2026-01-25,NEET,Education Fair,2.2,2,Local (<5 km),False,False,0
+ENQ-00960,2026-05-04,Foundation (Class 8-10),Walk-in,0.0,2,Local (<5 km),True,True,0
+ENQ-00961,2026-04-10,Foundation (Class 8-10),Instagram,1.5,2,Local (<5 km),True,False,1
+ENQ-00962,2026-04-08,IELTS,Facebook,28.2,2,Other city (>50 km),False,True,0
+ENQ-00963,2026-04-28,JEE,Instagram,2.4,0,Local (<5 km),False,True,0
+ENQ-00964,2026-03-21,JEE,Walk-in,0.0,2,Same city (5-20 km),True,False,0
+ENQ-00965,2026-10-27,CA Foundation,Instagram,4.1,2,Local (<5 km),False,False,0
+ENQ-00966,2026-07-15,NEET,Instagram,11.1,1,Other city (>50 km),False,False,0
+ENQ-00967,2026-02-24,IELTS,Google Ads,22.7,1,Local (<5 km),False,False,1
+ENQ-00968,2026-07-25,JEE,Referral,0.6,1,Local (<5 km),True,True,1
+ENQ-00969,2026-11-16,Board Exams (Class 11-12),Facebook,12.6,2,Local (<5 km),True,True,0
+ENQ-00970,2026-05-09,CA Foundation,Website Form,1.1,1,Same city (5-20 km),False,True,0
+ENQ-00971,2026-11-02,Board Exams (Class 11-12),Walk-in,0.0,0,Other city (>50 km),False,False,0
+ENQ-00972,2026-05-29,Board Exams (Class 11-12),Walk-in,0.0,0,Same city (5-20 km),False,False,0
+ENQ-00973,2026-09-17,JEE,Google Ads,6.8,2,Same city (5-20 km),False,False,0
+ENQ-00974,2026-03-21,Foundation (Class 8-10),Website Form,5.4,2,Same city (5-20 km),True,True,1
+ENQ-00975,2026-03-22,JEE,Website Form,14.5,1,Local (<5 km),False,True,0
+ENQ-00976,2026-05-19,JEE,Instagram,1.9,4,Same city (5-20 km),False,False,0
+ENQ-00977,2026-03-06,Foundation (Class 8-10),Google Ads,23.9,8,Other city (>50 km),False,False,0
+ENQ-00978,2026-03-21,Foundation (Class 8-10),Instagram,17.1,1,Local (<5 km),True,False,0
+ENQ-00979,2026-11-06,NEET,Google Ads,6.9,2,Other city (>50 km),False,False,0
+ENQ-00980,2026-11-16,NEET,Walk-in,0.0,2,Local (<5 km),True,False,1
+ENQ-00981,2026-07-17,JEE,Instagram,23.9,0,Same city (5-20 km),False,False,0
+ENQ-00982,2026-05-23,JEE,Google Ads,6.4,2,Local (<5 km),False,False,0
+ENQ-00983,2026-10-10,Board Exams (Class 11-12),Phone Call,0.5,2,Local (<5 km),False,True,1
+ENQ-00984,2026-01-25,UPSC,Website Form,2.8,2,Same city (5-20 km),False,False,0
+ENQ-00985,2026-05-07,Board Exams (Class 11-12),Referral,2.1,4,Local (<5 km),False,False,0
+ENQ-00986,2026-11-23,Foundation (Class 8-10),Referral,32.0,2,Local (<5 km),False,True,1
+ENQ-00987,2026-05-03,CA Foundation,Instagram,0.8,4,Other city (>50 km),False,True,0
+ENQ-00988,2026-08-21,JEE,Walk-in,0.0,1,Same city (5-20 km),False,False,0
+ENQ-00989,2026-06-17,NEET,Referral,9.9,1,Outskirts (20-50 km),True,True,0
+ENQ-00990,2026-01-13,NEET,Instagram,2.1,2,Same city (5-20 km),False,True,1
+ENQ-00991,2026-09-14,UPSC,Walk-in,0.0,2,Local (<5 km),False,False,0
+ENQ-00992,2026-05-03,Board Exams (Class 11-12),Website Form,11.4,0,Local (<5 km),True,True,0
+ENQ-00993,2026-11-28,CA Foundation,Education Fair,34.2,1,Same city (5-20 km),False,False,0
+ENQ-00994,2026-10-19,Board Exams (Class 11-12),Walk-in,0.0,0,Local (<5 km),True,False,1
+ENQ-00995,2026-10-04,IELTS,Instagram,3.6,4,Same city (5-20 km),False,True,0
+ENQ-00996,2026-04-04,Foundation (Class 8-10),Walk-in,0.0,3,Local (<5 km),False,False,0
+ENQ-00997,2026-04-02,JEE,Education Fair,2.8,4,Outskirts (20-50 km),True,False,0
+ENQ-00998,2026-03-25,JEE,Facebook,2.4,0,Outskirts (20-50 km),False,False,0
+ENQ-00999,2026-08-26,Foundation (Class 8-10),Website Form,3.2,2,Local (<5 km),True,False,0
+ENQ-01000,2026-03-13,Board Exams (Class 11-12),Instagram,2.5,1,Other city (>50 km),False,False,0
+ENQ-01001,2026-07-06,NEET,Instagram,0.3,3,Outskirts (20-50 km),False,True,0
+ENQ-01002,2026-07-07,CA Foundation,Website Form,0.3,3,Same city (5-20 km),False,False,0
+ENQ-01003,2026-11-24,Board Exams (Class 11-12),Google Ads,5.4,2,Same city (5-20 km),False,True,0
+ENQ-01004,2026-11-28,JEE,Instagram,1.9,0,Same city (5-20 km),True,True,0
+ENQ-01005,2026-11-11,UPSC,Referral,3.9,1,Local (<5 km),False,False,0
+ENQ-01006,2026-08-15,NEET,Referral,2.5,3,Other city (>50 km),True,True,0
+ENQ-01007,2026-03-13,Board Exams (Class 11-12),Phone Call,2.6,0,Other city (>50 km),False,False,0
+ENQ-01008,2026-03-05,NEET,Website Form,15.5,3,Outskirts (20-50 km),False,False,0
+ENQ-01009,2026-02-14,IELTS,Facebook,6.3,5,Same city (5-20 km),False,False,0
+ENQ-01010,2026-06-10,JEE,Referral,15.9,2,Local (<5 km),True,False,0
+ENQ-01011,2026-06-26,CA Foundation,Referral,28.1,2,Local (<5 km),True,True,0
+ENQ-01012,2026-10-11,Foundation (Class 8-10),Facebook,7.2,2,Outskirts (20-50 km),True,True,1
+ENQ-01013,2026-10-01,Foundation (Class 8-10),Instagram,1.7,0,Same city (5-20 km),False,False,0
+ENQ-01014,2026-04-17,Foundation (Class 8-10),Phone Call,4.4,2,Local (<5 km),True,True,1
+ENQ-01015,2026-10-22,JEE,Education Fair,0.9,1,Same city (5-20 km),False,False,0
+ENQ-01016,2026-05-04,Foundation (Class 8-10),Google Ads,3.7,2,Other city (>50 km),False,False,0
+ENQ-01017,2026-06-08,JEE,Instagram,2.1,3,Same city (5-20 km),False,False,0
+ENQ-01018,2026-01-27,IELTS,Walk-in,0.0,1,Local (<5 km),True,True,1
+ENQ-01019,2026-05-26,Board Exams (Class 11-12),Referral,4.7,3,Local (<5 km),False,False,1
+ENQ-01020,2026-08-03,Board Exams (Class 11-12),Website Form,7.8,3,Outskirts (20-50 km),False,False,0
+ENQ-01021,2026-10-15,JEE,Website Form,7.5,5,Outskirts (20-50 km),False,False,0
+ENQ-01022,2026-06-07,IELTS,Google Ads,7.1,1,Outskirts (20-50 km),False,False,0
+ENQ-01023,2026-10-22,Board Exams (Class 11-12),Instagram,1.2,1,Same city (5-20 km),True,True,0
+ENQ-01024,2026-07-15,NEET,Education Fair,9.3,1,Same city (5-20 km),False,False,0
+ENQ-01025,2026-08-30,NEET,Google Ads,6.2,1,Outskirts (20-50 km),True,True,0
+ENQ-01026,2026-10-26,NEET,Referral,0.7,6,Same city (5-20 km),True,False,1
+ENQ-01027,2026-09-28,JEE,Instagram,4.6,3,Outskirts (20-50 km),True,False,0
+ENQ-01028,2026-10-06,IELTS,Website Form,38.2,0,Same city (5-20 km),False,True,0
+ENQ-01029,2026-04-26,Foundation (Class 8-10),Facebook,5.3,1,Local (<5 km),False,True,1
+ENQ-01030,2026-06-04,NEET,Instagram,2.4,5,Same city (5-20 km),False,False,0
+ENQ-01031,2026-07-02,IELTS,Google Ads,1.6,2,Outskirts (20-50 km),False,False,0
+ENQ-01032,2026-08-29,CA Foundation,Instagram,5.2,6,Local (<5 km),False,True,0
+ENQ-01033,2026-07-10,Board Exams (Class 11-12),Referral,3.5,3,Same city (5-20 km),False,False,1
+ENQ-01034,2026-09-11,CA Foundation,Referral,6.2,2,Same city (5-20 km),True,False,0
+ENQ-01035,2026-09-23,NEET,Facebook,10.1,1,Local (<5 km),True,True,0
+ENQ-01036,2026-03-28,Foundation (Class 8-10),Referral,1.5,1,Same city (5-20 km),True,True,1
+ENQ-01037,2026-11-04,IELTS,Referral,64.0,2,Outskirts (20-50 km),False,False,0
+ENQ-01038,2026-06-24,JEE,Phone Call,0.1,3,Local (<5 km),False,True,1
+ENQ-01039,2026-08-12,NEET,Walk-in,0.0,3,Other city (>50 km),False,False,0
+ENQ-01040,2026-08-09,UPSC,Google Ads,6.1,2,Same city (5-20 km),True,True,0
+ENQ-01041,2026-09-08,Foundation (Class 8-10),Instagram,16.6,2,Same city (5-20 km),True,False,0
+ENQ-01042,2026-05-11,Board Exams (Class 11-12),Google Ads,15.8,3,Local (<5 km),False,False,0
+ENQ-01043,2026-11-04,Board Exams (Class 11-12),Instagram,6.3,1,Outskirts (20-50 km),False,True,0
+ENQ-01044,2026-08-25,NEET,Walk-in,0.0,3,Local (<5 km),True,False,1
+ENQ-01045,2026-07-23,Board Exams (Class 11-12),Education Fair,5.0,1,Outskirts (20-50 km),False,False,0
+ENQ-01046,2026-04-11,Foundation (Class 8-10),Website Form,1.7,2,Same city (5-20 km),False,False,0
+ENQ-01047,2026-04-10,Board Exams (Class 11-12),Instagram,2.8,0,Local (<5 km),False,False,0
+ENQ-01048,2026-03-01,NEET,Website Form,6.1,2,Same city (5-20 km),False,False,0
+ENQ-01049,2026-03-04,NEET,Instagram,1.0,1,Local (<5 km),False,False,0
+ENQ-01050,2026-06-25,Board Exams (Class 11-12),Facebook,5.7,2,Outskirts (20-50 km),False,True,0
+ENQ-01051,2026-02-14,JEE,Instagram,3.5,3,Local (<5 km),False,False,1
+ENQ-01052,2026-11-24,Board Exams (Class 11-12),Referral,17.6,0,Same city (5-20 km),False,False,0
+ENQ-01053,2026-08-09,Foundation (Class 8-10),Education Fair,3.0,4,Local (<5 km),False,False,0
+ENQ-01054,2026-11-08,Board Exams (Class 11-12),Website Form,9.3,1,Local (<5 km),False,True,0
+ENQ-01055,2026-06-13,NEET,Referral,5.5,6,Local (<5 km),False,False,1
+ENQ-01056,2026-04-24,CA Foundation,Walk-in,0.0,2,Same city (5-20 km),False,False,0
+ENQ-01057,2026-05-04,Board Exams (Class 11-12),Google Ads,11.3,0,Outskirts (20-50 km),False,True,0
+ENQ-01058,2026-10-21,Foundation (Class 8-10),Phone Call,0.2,5,Local (<5 km),False,True,0
+ENQ-01059,2026-03-17,UPSC,Instagram,2.1,2,Same city (5-20 km),True,False,0
+ENQ-01060,2026-01-22,Board Exams (Class 11-12),Walk-in,0.0,3,Local (<5 km),True,False,1
+ENQ-01061,2026-04-27,JEE,Walk-in,0.0,2,Local (<5 km),True,False,1
+ENQ-01062,2026-11-12,Foundation (Class 8-10),Instagram,1.8,3,Local (<5 km),False,False,0
+ENQ-01063,2026-07-29,Board Exams (Class 11-12),Instagram,5.1,3,Local (<5 km),True,True,0
+ENQ-01064,2026-06-03,NEET,Instagram,11.2,4,Same city (5-20 km),False,False,0
+ENQ-01065,2026-03-08,CA Foundation,Instagram,0.5,2,Same city (5-20 km),False,False,0
+ENQ-01066,2026-07-17,JEE,Instagram,4.1,2,Same city (5-20 km),False,True,0
+ENQ-01067,2026-09-02,Board Exams (Class 11-12),Google Ads,0.2,3,Other city (>50 km),False,False,0
+ENQ-01068,2026-10-20,Foundation (Class 8-10),Instagram,2.7,4,Local (<5 km),False,True,0
+ENQ-01069,2026-03-23,UPSC,Phone Call,1.8,2,Local (<5 km),True,True,1
+ENQ-01070,2026-03-08,UPSC,Facebook,2.7,2,Same city (5-20 km),False,False,0
+ENQ-01071,2026-07-03,Board Exams (Class 11-12),Facebook,6.0,1,Same city (5-20 km),True,True,1
+ENQ-01072,2026-05-08,Foundation (Class 8-10),Instagram,2.9,4,Outskirts (20-50 km),False,False,0
+ENQ-01073,2026-05-22,UPSC,Phone Call,1.8,1,Same city (5-20 km),False,True,0
+ENQ-01074,2026-04-13,JEE,Referral,9.4,3,Local (<5 km),False,True,0
+ENQ-01075,2026-04-27,Foundation (Class 8-10),Walk-in,0.0,4,Local (<5 km),True,True,1
+ENQ-01076,2026-08-13,CA Foundation,Google Ads,2.6,4,Same city (5-20 km),False,False,0
+ENQ-01077,2026-07-01,NEET,Walk-in,0.0,3,Local (<5 km),True,True,1
+ENQ-01078,2026-03-17,JEE,Instagram,6.9,5,Outskirts (20-50 km),False,False,0
+ENQ-01079,2026-05-10,NEET,Education Fair,5.0,2,Local (<5 km),False,False,0
+ENQ-01080,2026-05-13,JEE,Facebook,1.7,2,Local (<5 km),False,False,0
+ENQ-01081,2026-10-22,JEE,Referral,2.5,3,Local (<5 km),True,True,0
+ENQ-01082,2026-07-05,JEE,Instagram,12.1,0,Local (<5 km),False,True,0
+ENQ-01083,2026-06-19,NEET,Google Ads,19.2,3,Same city (5-20 km),False,False,0
+ENQ-01084,2026-07-04,Board Exams (Class 11-12),Education Fair,39.5,2,Local (<5 km),False,False,0
+ENQ-01085,2026-06-29,JEE,Website Form,5.5,1,Same city (5-20 km),False,False,0
+ENQ-01086,2026-03-10,NEET,Phone Call,1.3,3,Same city (5-20 km),False,False,0
+ENQ-01087,2026-01-09,Foundation (Class 8-10),Referral,18.5,3,Local (<5 km),True,True,0
+ENQ-01088,2026-08-04,CA Foundation,Website Form,31.9,3,Same city (5-20 km),False,False,0
+ENQ-01089,2026-11-17,JEE,Facebook,4.0,3,Outskirts (20-50 km),True,False,0
+ENQ-01090,2026-09-24,Foundation (Class 8-10),Website Form,10.6,5,Other city (>50 km),False,True,0
+ENQ-01091,2026-08-05,Board Exams (Class 11-12),Phone Call,0.4,1,Same city (5-20 km),False,False,0
+ENQ-01092,2026-07-11,NEET,Website Form,6.1,1,Same city (5-20 km),False,False,0
+ENQ-01093,2026-02-11,JEE,Instagram,9.2,3,Same city (5-20 km),False,False,0
+ENQ-01094,2026-08-24,NEET,Walk-in,0.0,2,Same city (5-20 km),False,True,1
+ENQ-01095,2026-02-14,JEE,Walk-in,0.0,3,Same city (5-20 km),True,True,0
+ENQ-01096,2026-06-06,NEET,Referral,19.4,3,Same city (5-20 km),False,False,0
+ENQ-01097,2026-03-09,Foundation (Class 8-10),Instagram,2.3,3,Outskirts (20-50 km),True,True,1
+ENQ-01098,2026-08-11,Board Exams (Class 11-12),Google Ads,6.0,3,Local (<5 km),False,True,0
+ENQ-01099,2026-11-03,JEE,Walk-in,0.0,4,Same city (5-20 km),True,False,1
+ENQ-01100,2026-11-29,IELTS,Website Form,5.9,1,Same city (5-20 km),False,False,0
+ENQ-01101,2026-02-15,NEET,Google Ads,10.0,1,Same city (5-20 km),True,False,0
+ENQ-01102,2026-03-23,NEET,Google Ads,11.1,3,Outskirts (20-50 km),True,True,0
+ENQ-01103,2026-07-30,NEET,Instagram,8.0,0,Local (<5 km),False,True,0
+ENQ-01104,2026-09-15,Board Exams (Class 11-12),Instagram,51.8,4,Same city (5-20 km),False,True,1
+ENQ-01105,2026-04-12,JEE,Instagram,13.4,4,Other city (>50 km),False,False,0
+ENQ-01106,2026-11-07,IELTS,Website Form,3.9,0,Same city (5-20 km),False,True,0
+ENQ-01107,2026-05-30,CA Foundation,Website Form,4.4,0,Same city (5-20 km),False,False,0
+ENQ-01108,2026-10-19,Board Exams (Class 11-12),Walk-in,0.0,1,Local (<5 km),True,True,0
+ENQ-01109,2026-05-29,NEET,Google Ads,31.4,2,Other city (>50 km),False,False,0
+ENQ-01110,2026-09-25,Foundation (Class 8-10),Instagram,3.3,3,Other city (>50 km),True,False,0
+ENQ-01111,2026-09-05,UPSC,Referral,1.0,3,Local (<5 km),True,False,0
+ENQ-01112,2026-01-13,NEET,Website Form,13.0,2,Outskirts (20-50 km),False,False,0
+ENQ-01113,2026-05-31,CA Foundation,Website Form,3.5,3,Local (<5 km),True,False,0
+ENQ-01114,2026-04-04,CA Foundation,Website Form,1.0,2,Local (<5 km),False,False,0
+ENQ-01115,2026-11-19,JEE,Google Ads,2.1,3,Same city (5-20 km),False,True,0
+ENQ-01116,2026-07-07,JEE,Referral,32.7,1,Other city (>50 km),True,True,0
+ENQ-01117,2026-01-24,Foundation (Class 8-10),Facebook,7.6,1,Other city (>50 km),False,False,0
+ENQ-01118,2026-06-01,CA Foundation,Google Ads,3.5,3,Same city (5-20 km),True,True,0
+ENQ-01119,2026-08-09,NEET,Website Form,1.7,2,Same city (5-20 km),False,False,0
+ENQ-01120,2026-09-03,JEE,Walk-in,0.0,0,Local (<5 km),True,False,1
+ENQ-01121,2026-04-24,JEE,Instagram,4.0,2,Same city (5-20 km),False,False,0
+ENQ-01122,2026-08-21,JEE,Instagram,0.9,2,Local (<5 km),False,False,0
+ENQ-01123,2026-07-26,CA Foundation,Instagram,2.2,3,Same city (5-20 km),False,False,0
+ENQ-01124,2026-05-16,Foundation (Class 8-10),Phone Call,0.2,2,Local (<5 km),False,True,1
+ENQ-01125,2026-10-25,Foundation (Class 8-10),Walk-in,0.0,0,Local (<5 km),True,True,1
+ENQ-01126,2026-04-30,NEET,Walk-in,0.0,0,Local (<5 km),False,False,1
+ENQ-01127,2026-01-15,IELTS,Phone Call,0.1,6,Same city (5-20 km),True,False,0
+ENQ-01128,2026-05-11,NEET,Walk-in,0.0,2,Local (<5 km),False,False,0
+ENQ-01129,2026-08-25,JEE,Facebook,3.4,2,Outskirts (20-50 km),False,True,0
+ENQ-01130,2026-10-18,CA Foundation,Instagram,2.8,2,Other city (>50 km),False,False,0
+ENQ-01131,2026-03-16,UPSC,Facebook,1.0,3,Same city (5-20 km),True,True,1
+ENQ-01132,2026-05-10,JEE,Google Ads,0.9,4,Outskirts (20-50 km),False,True,1
+ENQ-01133,2026-10-03,JEE,Education Fair,11.3,2,Same city (5-20 km),False,False,0
+ENQ-01134,2026-11-09,Board Exams (Class 11-12),Instagram,1.1,3,Same city (5-20 km),True,False,0
+ENQ-01135,2026-08-24,NEET,Facebook,4.7,2,Outskirts (20-50 km),True,False,0
+ENQ-01136,2026-06-22,Board Exams (Class 11-12),Facebook,11.5,5,Same city (5-20 km),True,True,1
+ENQ-01137,2026-02-20,NEET,Instagram,1.6,1,Local (<5 km),False,True,1
+ENQ-01138,2026-06-09,JEE,Google Ads,27.5,3,Same city (5-20 km),False,False,0
+ENQ-01139,2026-11-28,JEE,Walk-in,0.0,2,Same city (5-20 km),True,True,0
+ENQ-01140,2026-10-19,JEE,Google Ads,5.0,2,Outskirts (20-50 km),False,False,0
+ENQ-01141,2026-07-25,UPSC,Instagram,28.0,2,Same city (5-20 km),False,False,0
+ENQ-01142,2026-06-24,Board Exams (Class 11-12),Instagram,3.2,3,Local (<5 km),False,False,0
+ENQ-01143,2026-01-31,Board Exams (Class 11-12),Facebook,18.3,2,Local (<5 km),True,True,0
+ENQ-01144,2026-02-25,IELTS,Phone Call,2.4,1,Local (<5 km),True,True,0
+ENQ-01145,2026-02-06,JEE,Google Ads,3.0,2,Outskirts (20-50 km),False,False,0
+ENQ-01146,2026-06-22,NEET,Google Ads,6.9,3,Outskirts (20-50 km),False,False,0
+ENQ-01147,2026-04-25,Foundation (Class 8-10),Website Form,0.4,5,Local (<5 km),False,False,1
+ENQ-01148,2026-08-09,JEE,Referral,3.3,6,Same city (5-20 km),True,False,1
+ENQ-01149,2026-07-26,NEET,Instagram,5.7,2,Outskirts (20-50 km),False,False,0
+ENQ-01150,2026-01-18,JEE,Facebook,8.3,3,Other city (>50 km),False,True,0
+ENQ-01151,2026-10-09,NEET,Google Ads,1.4,0,Same city (5-20 km),True,True,1
+ENQ-01152,2026-01-24,CA Foundation,Facebook,69.1,7,Outskirts (20-50 km),True,True,0
+ENQ-01153,2026-08-08,JEE,Website Form,5.2,1,Other city (>50 km),False,False,0
+ENQ-01154,2026-01-14,JEE,Instagram,3.9,3,Other city (>50 km),False,False,1
+ENQ-01155,2026-06-14,Board Exams (Class 11-12),Google Ads,2.6,5,Local (<5 km),True,False,0
+ENQ-01156,2026-05-14,JEE,Referral,0.8,1,Same city (5-20 km),False,True,1
+ENQ-01157,2026-10-31,JEE,Facebook,9.0,1,Local (<5 km),False,False,0
+ENQ-01158,2026-03-26,NEET,Facebook,6.1,3,Other city (>50 km),False,False,0
+ENQ-01159,2026-03-14,NEET,Instagram,1.9,1,Outskirts (20-50 km),False,True,0
+ENQ-01160,2026-02-08,CA Foundation,Google Ads,1.5,2,Same city (5-20 km),False,False,0
+ENQ-01161,2026-04-09,JEE,Instagram,8.6,2,Local (<5 km),False,False,0
+ENQ-01162,2026-08-16,JEE,Facebook,32.9,2,Local (<5 km),True,True,0
+ENQ-01163,2026-02-16,Board Exams (Class 11-12),Facebook,2.3,1,Other city (>50 km),False,False,0
+ENQ-01164,2026-04-29,Foundation (Class 8-10),Phone Call,1.2,3,Local (<5 km),True,True,1
+ENQ-01165,2026-04-08,CA Foundation,Website Form,21.3,1,Same city (5-20 km),True,False,0
+ENQ-01166,2026-10-02,NEET,Facebook,2.3,2,Same city (5-20 km),False,False,0
+ENQ-01167,2026-06-05,Foundation (Class 8-10),Referral,15.4,1,Local (<5 km),False,False,1
+ENQ-01168,2026-01-29,UPSC,Instagram,15.9,3,Same city (5-20 km),False,True,0
+ENQ-01169,2026-10-09,CA Foundation,Phone Call,0.4,1,Local (<5 km),False,True,1
+ENQ-01170,2026-11-07,Foundation (Class 8-10),Phone Call,0.9,0,Outskirts (20-50 km),True,False,0
+ENQ-01171,2026-10-18,Board Exams (Class 11-12),Google Ads,4.3,2,Local (<5 km),False,False,0
+ENQ-01172,2026-10-05,IELTS,Education Fair,1.4,3,Local (<5 km),False,False,0
+ENQ-01173,2026-05-30,Foundation (Class 8-10),Walk-in,0.0,1,Same city (5-20 km),False,False,1
+ENQ-01174,2026-10-03,Board Exams (Class 11-12),Instagram,2.7,1,Local (<5 km),False,True,0
+ENQ-01175,2026-11-22,NEET,Phone Call,5.4,2,Same city (5-20 km),True,False,0
+ENQ-01176,2026-08-26,Foundation (Class 8-10),Facebook,2.2,4,Other city (>50 km),False,False,0
+ENQ-01177,2026-01-24,Board Exams (Class 11-12),Referral,6.0,2,Local (<5 km),False,False,0
+ENQ-01178,2026-03-21,Board Exams (Class 11-12),Facebook,10.4,2,Local (<5 km),False,False,0
+ENQ-01179,2026-01-19,Foundation (Class 8-10),Instagram,0.7,4,Local (<5 km),False,False,0
+ENQ-01180,2026-08-27,IELTS,Referral,2.2,3,Local (<5 km),True,True,1
+ENQ-01181,2026-07-06,Board Exams (Class 11-12),Website Form,6.0,2,Local (<5 km),True,False,0
+ENQ-01182,2026-03-18,NEET,Referral,0.6,0,Local (<5 km),False,False,1
+ENQ-01183,2026-03-08,JEE,Facebook,17.8,2,Local (<5 km),False,False,0
+ENQ-01184,2026-08-07,Board Exams (Class 11-12),Referral,0.4,2,Same city (5-20 km),False,False,0
+ENQ-01185,2026-05-08,Board Exams (Class 11-12),Walk-in,0.0,3,Same city (5-20 km),False,False,0
+ENQ-01186,2026-05-07,Board Exams (Class 11-12),Instagram,5.3,5,Same city (5-20 km),False,False,0
+ENQ-01187,2026-11-12,JEE,Website Form,8.2,1,Outskirts (20-50 km),False,False,0
+ENQ-01188,2026-04-05,Board Exams (Class 11-12),Instagram,5.1,3,Outskirts (20-50 km),False,False,0
+ENQ-01189,2026-07-14,NEET,Education Fair,1.0,3,Local (<5 km),False,False,1
+ENQ-01190,2026-03-23,Board Exams (Class 11-12),Google Ads,5.7,2,Other city (>50 km),True,True,0
+ENQ-01191,2026-05-07,NEET,Facebook,2.0,1,Local (<5 km),True,True,1
+ENQ-01192,2026-11-18,Board Exams (Class 11-12),Instagram,4.2,3,Outskirts (20-50 km),False,False,0
+ENQ-01193,2026-11-27,CA Foundation,Walk-in,0.0,2,Same city (5-20 km),True,True,0
+ENQ-01194,2026-05-25,Board Exams (Class 11-12),Facebook,2.8,1,Outskirts (20-50 km),False,False,0
+ENQ-01195,2026-01-08,JEE,Facebook,4.8,2,Local (<5 km),True,True,0
+ENQ-01196,2026-07-12,NEET,Google Ads,2.8,3,Other city (>50 km),False,False,0
+ENQ-01197,2026-03-11,UPSC,Website Form,6.8,3,Same city (5-20 km),False,False,1
+ENQ-01198,2026-08-22,Foundation (Class 8-10),Website Form,13.3,3,Same city (5-20 km),False,False,0
+ENQ-01199,2026-11-14,JEE,Facebook,37.3,2,Same city (5-20 km),False,False,0
+ENQ-01200,2026-01-22,NEET,Google Ads,22.3,1,Same city (5-20 km),False,True,0
+ENQ-01201,2026-07-19,NEET,Phone Call,0.1,4,Outskirts (20-50 km),False,False,0
+ENQ-01202,2026-10-11,Foundation (Class 8-10),Google Ads,4.0,5,Outskirts (20-50 km),False,True,0
+ENQ-01203,2026-04-22,CA Foundation,Walk-in,0.0,7,Outskirts (20-50 km),False,False,0
+ENQ-01204,2026-11-07,UPSC,Google Ads,41.3,2,Other city (>50 km),False,False,0
+ENQ-01205,2026-06-11,NEET,Referral,4.1,5,Outskirts (20-50 km),False,False,0
+ENQ-01206,2026-01-24,CA Foundation,Referral,4.9,2,Same city (5-20 km),True,True,1
+ENQ-01207,2026-11-05,Foundation (Class 8-10),Instagram,8.9,1,Outskirts (20-50 km),False,False,0
+ENQ-01208,2026-11-17,UPSC,Google Ads,0.8,3,Outskirts (20-50 km),False,False,0
+ENQ-01209,2026-09-06,Board Exams (Class 11-12),Website Form,0.8,4,Same city (5-20 km),False,True,0
+ENQ-01210,2026-07-16,UPSC,Website Form,2.2,5,Outskirts (20-50 km),False,False,0
+ENQ-01211,2026-11-02,NEET,Education Fair,2.8,1,Other city (>50 km),False,False,0
+ENQ-01212,2026-02-08,JEE,Facebook,1.0,6,Same city (5-20 km),False,False,0
+ENQ-01213,2026-05-18,NEET,Website Form,19.4,1,Same city (5-20 km),False,False,1
+ENQ-01214,2026-04-24,JEE,Google Ads,0.1,1,Local (<5 km),False,False,0
+ENQ-01215,2026-03-23,Foundation (Class 8-10),Walk-in,0.0,5,Local (<5 km),True,False,1
+ENQ-01216,2026-05-29,JEE,Google Ads,39.3,0,Local (<5 km),False,True,0
+ENQ-01217,2026-07-03,NEET,Instagram,7.6,3,Outskirts (20-50 km),False,False,0
+ENQ-01218,2026-07-12,Foundation (Class 8-10),Instagram,4.9,2,Other city (>50 km),False,False,0
+ENQ-01219,2026-07-21,NEET,Phone Call,0.4,2,Same city (5-20 km),True,True,0
+ENQ-01220,2026-09-07,Board Exams (Class 11-12),Phone Call,5.8,2,Same city (5-20 km),False,False,0
+ENQ-01221,2026-06-05,CA Foundation,Education Fair,50.5,2,Local (<5 km),False,False,0
+ENQ-01222,2026-01-31,CA Foundation,Instagram,12.0,1,Same city (5-20 km),False,False,0
+ENQ-01223,2026-07-31,CA Foundation,Instagram,7.7,2,Other city (>50 km),False,False,0
+ENQ-01224,2026-11-03,Board Exams (Class 11-12),Education Fair,5.3,1,Local (<5 km),True,False,1
+ENQ-01225,2026-03-22,NEET,Website Form,5.3,2,Local (<5 km),False,False,0
+ENQ-01226,2026-11-15,IELTS,Walk-in,0.0,3,Local (<5 km),False,True,1
+ENQ-01227,2026-08-23,IELTS,Instagram,4.2,0,Outskirts (20-50 km),True,False,0
+ENQ-01228,2026-04-23,Foundation (Class 8-10),Google Ads,2.9,3,Local (<5 km),False,False,0
+ENQ-01229,2026-03-23,NEET,Education Fair,27.6,1,Same city (5-20 km),False,False,0
+ENQ-01230,2026-10-10,Foundation (Class 8-10),Phone Call,2.1,4,Outskirts (20-50 km),False,False,0
+ENQ-01231,2026-06-16,Board Exams (Class 11-12),Instagram,7.6,1,Same city (5-20 km),False,False,0
+ENQ-01232,2026-05-22,UPSC,Google Ads,4.5,1,Other city (>50 km),False,False,0
+ENQ-01233,2026-11-04,NEET,Phone Call,0.3,3,Same city (5-20 km),True,False,1
+ENQ-01234,2026-11-16,Foundation (Class 8-10),Instagram,7.4,4,Outskirts (20-50 km),False,False,0
+ENQ-01235,2026-07-02,JEE,Referral,1.2,0,Same city (5-20 km),True,True,1
+ENQ-01236,2026-10-05,NEET,Instagram,8.7,2,Same city (5-20 km),True,False,0
+ENQ-01237,2026-07-31,JEE,Facebook,2.4,2,Same city (5-20 km),False,True,0
+ENQ-01238,2026-02-26,IELTS,Instagram,2.9,7,Same city (5-20 km),True,True,0
+ENQ-01239,2026-05-17,UPSC,Google Ads,9.0,1,Same city (5-20 km),True,False,0
+ENQ-01240,2026-05-19,JEE,Instagram,7.3,3,Same city (5-20 km),True,True,1
+ENQ-01241,2026-01-07,NEET,Education Fair,10.8,3,Outskirts (20-50 km),False,False,0
+ENQ-01242,2026-02-04,JEE,Instagram,48.6,1,Other city (>50 km),False,False,0
+ENQ-01243,2026-10-29,JEE,Google Ads,15.2,4,Local (<5 km),False,True,0
+ENQ-01244,2026-05-07,JEE,Instagram,8.2,3,Local (<5 km),False,False,0
+ENQ-01245,2026-09-17,JEE,Instagram,23.7,1,Outskirts (20-50 km),False,False,0
+ENQ-01246,2026-07-25,NEET,Facebook,4.5,1,Outskirts (20-50 km),False,False,0
+ENQ-01247,2026-03-15,JEE,Google Ads,9.0,1,Outskirts (20-50 km),False,False,0
+ENQ-01248,2026-10-13,Foundation (Class 8-10),Instagram,2.5,1,Local (<5 km),False,False,0
+ENQ-01249,2026-03-02,NEET,Instagram,0.2,2,Other city (>50 km),False,False,0
+ENQ-01250,2026-07-29,CA Foundation,Walk-in,0.0,7,Same city (5-20 km),True,True,1
+ENQ-01251,2026-03-12,NEET,Referral,2.4,4,Outskirts (20-50 km),True,True,0
+ENQ-01252,2026-04-08,Foundation (Class 8-10),Website Form,2.2,5,Other city (>50 km),False,False,0
+ENQ-01253,2026-06-22,JEE,Website Form,3.6,3,Local (<5 km),False,True,0
+ENQ-01254,2026-06-24,IELTS,Facebook,3.8,1,Outskirts (20-50 km),False,False,0
+ENQ-01255,2026-04-22,NEET,Referral,72.2,1,Same city (5-20 km),True,True,0
+ENQ-01256,2026-04-21,Board Exams (Class 11-12),Facebook,1.8,2,Same city (5-20 km),False,False,0
+ENQ-01257,2026-09-04,JEE,Instagram,7.9,7,Local (<5 km),True,True,1
+ENQ-01258,2026-11-23,NEET,Website Form,16.5,0,Local (<5 km),False,False,0
+ENQ-01259,2026-09-29,Foundation (Class 8-10),Google Ads,0.4,3,Other city (>50 km),False,False,0
+ENQ-01260,2026-01-20,CA Foundation,Referral,47.2,3,Same city (5-20 km),False,False,1
+ENQ-01261,2026-01-19,IELTS,Website Form,4.3,2,Outskirts (20-50 km),False,False,0
+ENQ-01262,2026-02-10,NEET,Website Form,3.9,3,Local (<5 km),False,True,1
+ENQ-01263,2026-10-16,JEE,Google Ads,12.8,2,Local (<5 km),False,False,0
+ENQ-01264,2026-08-03,CA Foundation,Phone Call,2.1,3,Same city (5-20 km),False,False,0
+ENQ-01265,2026-09-26,JEE,Facebook,3.0,5,Outskirts (20-50 km),True,True,0
+ENQ-01266,2026-04-24,Foundation (Class 8-10),Instagram,54.5,3,Local (<5 km),False,False,0
+ENQ-01267,2026-05-02,UPSC,Referral,50.6,2,Same city (5-20 km),True,False,0
+ENQ-01268,2026-09-07,JEE,Facebook,6.8,3,Outskirts (20-50 km),False,False,0
+ENQ-01269,2026-06-22,IELTS,Facebook,1.5,3,Same city (5-20 km),False,False,0
+ENQ-01270,2026-09-26,UPSC,Walk-in,0.0,3,Local (<5 km),True,False,1
+ENQ-01271,2026-10-15,NEET,Website Form,3.8,2,Same city (5-20 km),False,True,0
+ENQ-01272,2026-01-06,Board Exams (Class 11-12),Instagram,1.9,4,Outskirts (20-50 km),False,False,0
+ENQ-01273,2026-08-18,NEET,Instagram,1.8,2,Same city (5-20 km),False,True,0
+ENQ-01274,2026-07-24,Foundation (Class 8-10),Walk-in,0.0,0,Local (<5 km),False,True,1
+ENQ-01275,2026-03-25,JEE,Google Ads,2.1,2,Outskirts (20-50 km),False,False,0
+ENQ-01276,2026-06-12,CA Foundation,Walk-in,0.0,4,Local (<5 km),False,False,1
+ENQ-01277,2026-11-28,Foundation (Class 8-10),Walk-in,0.0,2,Local (<5 km),True,True,1
+ENQ-01278,2026-05-30,JEE,Instagram,14.4,3,Outskirts (20-50 km),False,True,0
+ENQ-01279,2026-08-26,Board Exams (Class 11-12),Website Form,3.2,1,Local (<5 km),True,True,0
+ENQ-01280,2026-07-06,UPSC,Instagram,1.3,2,Same city (5-20 km),False,True,1
+ENQ-01281,2026-01-29,JEE,Facebook,9.5,5,Outskirts (20-50 km),False,False,1
+ENQ-01282,2026-02-10,Foundation (Class 8-10),Education Fair,8.4,2,Same city (5-20 km),False,True,0
+ENQ-01283,2026-05-21,NEET,Google Ads,5.3,0,Same city (5-20 km),False,False,0
+ENQ-01284,2026-10-01,Foundation (Class 8-10),Facebook,18.1,0,Same city (5-20 km),False,False,0
+ENQ-01285,2026-10-16,NEET,Website Form,15.8,0,Local (<5 km),False,True,0
+ENQ-01286,2026-01-24,JEE,Instagram,7.4,2,Other city (>50 km),True,True,0
+ENQ-01287,2026-01-07,Board Exams (Class 11-12),Instagram,2.1,2,Same city (5-20 km),False,False,0
+ENQ-01288,2026-03-23,JEE,Phone Call,0.3,5,Same city (5-20 km),False,False,0
+ENQ-01289,2026-09-28,NEET,Instagram,2.5,0,Other city (>50 km),False,False,0
+ENQ-01290,2026-10-16,UPSC,Website Form,34.1,2,Same city (5-20 km),False,False,0
+ENQ-01291,2026-04-23,UPSC,Website Form,7.1,2,Local (<5 km),False,False,0
+ENQ-01292,2026-05-30,NEET,Facebook,2.1,3,Outskirts (20-50 km),False,False,0
+ENQ-01293,2026-03-04,Board Exams (Class 11-12),Facebook,5.2,4,Outskirts (20-50 km),True,True,0
+ENQ-01294,2026-01-07,JEE,Website Form,1.6,1,Outskirts (20-50 km),False,False,1
+ENQ-01295,2026-08-19,NEET,Instagram,23.5,7,Other city (>50 km),False,True,0
+ENQ-01296,2026-07-03,Foundation (Class 8-10),Instagram,10.5,0,Outskirts (20-50 km),False,True,0
+ENQ-01297,2026-05-11,Board Exams (Class 11-12),Instagram,0.7,2,Outskirts (20-50 km),False,False,0
+ENQ-01298,2026-09-12,CA Foundation,Referral,3.1,2,Outskirts (20-50 km),True,False,0
+ENQ-01299,2026-11-20,Board Exams (Class 11-12),Instagram,55.2,3,Outskirts (20-50 km),False,False,0
+ENQ-01300,2026-03-24,CA Foundation,Referral,0.7,1,Same city (5-20 km),False,True,0
+ENQ-01301,2026-08-22,NEET,Website Form,6.9,4,Same city (5-20 km),True,True,0
+ENQ-01302,2026-01-24,Foundation (Class 8-10),Instagram,1.5,2,Same city (5-20 km),False,False,0
+ENQ-01303,2026-07-08,NEET,Walk-in,0.0,3,Outskirts (20-50 km),False,False,0
+ENQ-01304,2026-07-21,NEET,Website Form,4.3,1,Same city (5-20 km),False,False,0
+ENQ-01305,2026-11-12,JEE,Instagram,12.0,2,Local (<5 km),False,True,1
+ENQ-01306,2026-04-03,Foundation (Class 8-10),Referral,10.6,4,Same city (5-20 km),False,True,1
+ENQ-01307,2026-11-19,NEET,Website Form,2.8,2,Local (<5 km),True,True,0
+ENQ-01308,2026-05-07,CA Foundation,Referral,3.2,4,Same city (5-20 km),False,False,0
+ENQ-01309,2026-08-20,NEET,Facebook,4.9,2,Local (<5 km),False,False,0
+ENQ-01310,2026-04-18,JEE,Facebook,4.4,2,Outskirts (20-50 km),False,False,0
+ENQ-01311,2026-03-10,NEET,Instagram,1.0,6,Outskirts (20-50 km),False,True,0
+ENQ-01312,2026-01-28,JEE,Referral,1.8,3,Local (<5 km),True,True,1
+ENQ-01313,2026-10-27,JEE,Website Form,13.8,3,Outskirts (20-50 km),False,False,0
+ENQ-01314,2026-09-28,IELTS,Facebook,15.1,3,Local (<5 km),False,True,0
+ENQ-01315,2026-07-18,UPSC,Referral,27.5,0,Local (<5 km),False,True,0
+ENQ-01316,2026-09-29,JEE,Instagram,2.2,2,Same city (5-20 km),False,False,0
+ENQ-01317,2026-04-17,Foundation (Class 8-10),Facebook,1.5,0,Local (<5 km),False,False,0
+ENQ-01318,2026-01-30,NEET,Website Form,12.1,3,Local (<5 km),False,True,0
+ENQ-01319,2026-02-03,JEE,Education Fair,1.0,2,Same city (5-20 km),False,False,0
+ENQ-01320,2026-05-25,NEET,Referral,7.2,1,Same city (5-20 km),False,True,0
+ENQ-01321,2026-10-04,NEET,Education Fair,2.3,5,Same city (5-20 km),False,False,0
+ENQ-01322,2026-11-11,Board Exams (Class 11-12),Website Form,8.0,2,Other city (>50 km),False,False,0
+ENQ-01323,2026-04-30,Foundation (Class 8-10),Referral,30.6,1,Local (<5 km),True,False,0
+ENQ-01324,2026-03-16,CA Foundation,Website Form,3.9,2,Other city (>50 km),False,False,0
+ENQ-01325,2026-03-01,JEE,Website Form,18.5,3,Local (<5 km),True,True,1
+ENQ-01326,2026-04-24,Board Exams (Class 11-12),Referral,6.1,4,Same city (5-20 km),False,False,0
+ENQ-01327,2026-05-20,CA Foundation,Referral,1.8,3,Same city (5-20 km),False,False,0
+ENQ-01328,2026-10-31,Foundation (Class 8-10),Google Ads,5.8,3,Other city (>50 km),False,False,0
+ENQ-01329,2026-03-20,NEET,Google Ads,13.4,1,Outskirts (20-50 km),False,True,0
+ENQ-01330,2026-01-19,JEE,Referral,2.7,3,Same city (5-20 km),False,True,1
+ENQ-01331,2026-05-08,JEE,Instagram,12.7,1,Local (<5 km),False,False,1
+ENQ-01332,2026-08-26,UPSC,Google Ads,8.0,2,Same city (5-20 km),True,True,0
+ENQ-01333,2026-10-22,IELTS,Referral,3.0,1,Outskirts (20-50 km),True,True,1
+ENQ-01334,2026-11-30,JEE,Website Form,1.7,2,Same city (5-20 km),False,False,0
+ENQ-01335,2026-07-19,Board Exams (Class 11-12),Google Ads,5.8,3,Outskirts (20-50 km),False,False,1
+ENQ-01336,2026-06-25,Foundation (Class 8-10),Phone Call,0.7,2,Same city (5-20 km),False,False,0
+ENQ-01337,2026-05-05,Board Exams (Class 11-12),Instagram,12.4,4,Same city (5-20 km),True,False,0
+ENQ-01338,2026-10-29,UPSC,Instagram,22.2,2,Outskirts (20-50 km),False,False,0
+ENQ-01339,2026-02-02,Foundation (Class 8-10),Website Form,2.2,2,Other city (>50 km),False,False,0
+ENQ-01340,2026-09-26,JEE,Website Form,3.9,1,Local (<5 km),False,False,1
+ENQ-01341,2026-10-14,JEE,Website Form,7.4,1,Same city (5-20 km),False,True,0
+ENQ-01342,2026-05-24,Foundation (Class 8-10),Referral,3.6,2,Same city (5-20 km),False,False,0
+ENQ-01343,2026-07-16,JEE,Website Form,9.8,2,Outskirts (20-50 km),False,False,0
+ENQ-01344,2026-08-03,JEE,Education Fair,6.3,2,Outskirts (20-50 km),False,True,0
+ENQ-01345,2026-10-02,JEE,Education Fair,4.9,2,Local (<5 km),False,False,1
+ENQ-01346,2026-04-20,Foundation (Class 8-10),Referral,9.6,5,Outskirts (20-50 km),False,False,0
+ENQ-01347,2026-05-26,NEET,Facebook,4.4,1,Local (<5 km),True,False,0
+ENQ-01348,2026-09-08,Board Exams (Class 11-12),Google Ads,9.1,1,Local (<5 km),False,False,0
+ENQ-01349,2026-04-21,JEE,Referral,3.7,3,Same city (5-20 km),False,True,1
+ENQ-01350,2026-11-09,CA Foundation,Instagram,17.6,2,Local (<5 km),False,False,0
+ENQ-01351,2026-04-05,Foundation (Class 8-10),Website Form,3.4,3,Local (<5 km),False,False,0
+ENQ-01352,2026-03-23,Board Exams (Class 11-12),Phone Call,0.2,1,Other city (>50 km),False,False,0
+ENQ-01353,2026-04-07,IELTS,Walk-in,0.0,4,Local (<5 km),True,True,1
+ENQ-01354,2026-06-23,JEE,Facebook,5.8,2,Same city (5-20 km),True,False,0
+ENQ-01355,2026-08-04,IELTS,Website Form,5.6,1,Same city (5-20 km),False,False,1
+ENQ-01356,2026-11-17,Board Exams (Class 11-12),Walk-in,0.0,1,Local (<5 km),False,False,1
+ENQ-01357,2026-05-14,Foundation (Class 8-10),Google Ads,1.6,0,Local (<5 km),False,False,0
+ENQ-01358,2026-09-20,UPSC,Phone Call,0.6,1,Local (<5 km),False,True,0
+ENQ-01359,2026-01-18,Foundation (Class 8-10),Google Ads,43.4,2,Other city (>50 km),True,True,0
+ENQ-01360,2026-07-29,IELTS,Walk-in,0.0,2,Same city (5-20 km),False,False,0
+ENQ-01361,2026-11-28,Foundation (Class 8-10),Website Form,1.1,2,Same city (5-20 km),False,False,1
+ENQ-01362,2026-07-23,Board Exams (Class 11-12),Walk-in,0.0,4,Same city (5-20 km),True,False,1
+ENQ-01363,2026-02-25,JEE,Phone Call,1.1,2,Other city (>50 km),False,False,0
+ENQ-01364,2026-02-03,IELTS,Website Form,7.6,2,Outskirts (20-50 km),False,True,0
+ENQ-01365,2026-06-27,JEE,Phone Call,0.8,6,Local (<5 km),False,True,0
+ENQ-01366,2026-08-16,IELTS,Walk-in,0.0,0,Outskirts (20-50 km),True,False,0
+ENQ-01367,2026-09-12,CA Foundation,Facebook,18.4,0,Local (<5 km),False,True,0
+ENQ-01368,2026-10-09,CA Foundation,Walk-in,0.0,1,Local (<5 km),True,False,1
+ENQ-01369,2026-09-11,Board Exams (Class 11-12),Phone Call,2.5,1,Local (<5 km),False,True,0
+ENQ-01370,2026-02-02,Board Exams (Class 11-12),Education Fair,8.2,1,Outskirts (20-50 km),False,False,0
+ENQ-01371,2026-09-07,NEET,Walk-in,0.0,2,Same city (5-20 km),False,False,1
+ENQ-01372,2026-08-24,JEE,Walk-in,0.0,2,Local (<5 km),True,True,1
+ENQ-01373,2026-08-01,UPSC,Instagram,3.2,1,Outskirts (20-50 km),False,False,0
+ENQ-01374,2026-04-29,Foundation (Class 8-10),Referral,2.3,3,Local (<5 km),False,False,0
+ENQ-01375,2026-03-25,JEE,Phone Call,0.6,1,Local (<5 km),True,True,1
+ENQ-01376,2026-07-15,Foundation (Class 8-10),Referral,2.7,4,Other city (>50 km),False,False,0
+ENQ-01377,2026-07-22,JEE,Walk-in,0.0,3,Local (<5 km),False,False,1
+ENQ-01378,2026-08-30,Foundation (Class 8-10),Referral,10.9,3,Local (<5 km),False,False,0
+ENQ-01379,2026-08-21,CA Foundation,Phone Call,1.0,2,Same city (5-20 km),False,True,1
+ENQ-01380,2026-03-22,Foundation (Class 8-10),Walk-in,0.0,1,Outskirts (20-50 km),True,False,1
+ENQ-01381,2026-09-25,NEET,Phone Call,1.1,6,Outskirts (20-50 km),False,False,0
+ENQ-01382,2026-03-09,NEET,Website Form,7.8,2,Other city (>50 km),True,True,0
+ENQ-01383,2026-05-01,Board Exams (Class 11-12),Google Ads,19.7,0,Local (<5 km),True,True,0
+ENQ-01384,2026-08-22,Board Exams (Class 11-12),Instagram,5.5,2,Same city (5-20 km),False,True,0
+ENQ-01385,2026-08-27,NEET,Website Form,3.9,3,Local (<5 km),False,False,0
+ENQ-01386,2026-02-24,UPSC,Phone Call,0.9,2,Outskirts (20-50 km),False,True,0
+ENQ-01387,2026-08-29,CA Foundation,Website Form,6.1,2,Other city (>50 km),False,False,1
+ENQ-01388,2026-06-04,UPSC,Website Form,7.8,3,Local (<5 km),False,False,0
+ENQ-01389,2026-11-21,IELTS,Instagram,8.0,1,Local (<5 km),True,True,1
+ENQ-01390,2026-05-09,NEET,Facebook,4.2,3,Same city (5-20 km),False,True,1
+ENQ-01391,2026-10-31,Foundation (Class 8-10),Facebook,2.5,1,Same city (5-20 km),False,True,0
+ENQ-01392,2026-09-07,Board Exams (Class 11-12),Website Form,8.9,2,Other city (>50 km),True,True,0
+ENQ-01393,2026-07-11,IELTS,Referral,2.6,5,Local (<5 km),True,True,1
+ENQ-01394,2026-07-07,Board Exams (Class 11-12),Instagram,1.8,2,Same city (5-20 km),False,False,1
+ENQ-01395,2026-07-04,Board Exams (Class 11-12),Instagram,2.8,2,Outskirts (20-50 km),False,False,0
+ENQ-01396,2026-05-28,IELTS,Education Fair,8.7,2,Local (<5 km),False,False,0
+ENQ-01397,2026-11-18,Foundation (Class 8-10),Walk-in,0.0,3,Outskirts (20-50 km),True,True,1
+ENQ-01398,2026-01-28,CA Foundation,Referral,22.8,0,Same city (5-20 km),True,True,1
+ENQ-01399,2026-11-02,CA Foundation,Facebook,5.7,1,Local (<5 km),False,True,0
+ENQ-01400,2026-03-03,CA Foundation,Phone Call,0.2,2,Other city (>50 km),False,False,0
+ENQ-01401,2026-08-06,IELTS,Facebook,1.7,4,Same city (5-20 km),False,False,0
+ENQ-01402,2026-04-03,NEET,Google Ads,2.9,1,Local (<5 km),True,False,1
+ENQ-01403,2026-01-25,UPSC,Facebook,0.5,6,Same city (5-20 km),False,False,0
+ENQ-01404,2026-05-21,CA Foundation,Instagram,81.4,1,Local (<5 km),False,False,0
+ENQ-01405,2026-03-23,NEET,Instagram,7.9,2,Other city (>50 km),False,False,0
+ENQ-01406,2026-06-30,NEET,Walk-in,0.0,0,Same city (5-20 km),False,False,0
+ENQ-01407,2026-11-11,JEE,Google Ads,4.6,3,Same city (5-20 km),False,False,0
+ENQ-01408,2026-04-18,Foundation (Class 8-10),Website Form,3.9,2,Local (<5 km),False,False,0
+ENQ-01409,2026-11-03,Board Exams (Class 11-12),Facebook,8.3,0,Local (<5 km),False,False,0
+ENQ-01410,2026-10-15,NEET,Website Form,0.4,6,Local (<5 km),True,True,0
+ENQ-01411,2026-02-19,Foundation (Class 8-10),Education Fair,6.8,2,Local (<5 km),False,False,0
+ENQ-01412,2026-06-11,Board Exams (Class 11-12),Instagram,6.8,3,Other city (>50 km),False,False,0
+ENQ-01413,2026-05-24,Foundation (Class 8-10),Instagram,7.4,1,Local (<5 km),True,False,0
+ENQ-01414,2026-10-06,JEE,Instagram,2.4,2,Same city (5-20 km),False,True,1
+ENQ-01415,2026-03-28,Board Exams (Class 11-12),Google Ads,4.9,3,Local (<5 km),False,True,0
+ENQ-01416,2026-09-23,UPSC,Website Form,8.7,1,Local (<5 km),False,False,0
+ENQ-01417,2026-01-11,NEET,Website Form,3.0,2,Same city (5-20 km),False,False,0
+ENQ-01418,2026-09-06,CA Foundation,Facebook,19.4,5,Same city (5-20 km),False,True,0
+ENQ-01419,2026-11-06,JEE,Referral,6.1,3,Same city (5-20 km),True,False,1
+ENQ-01420,2026-09-23,JEE,Instagram,7.6,1,Local (<5 km),False,True,0
+ENQ-01421,2026-10-08,Foundation (Class 8-10),Google Ads,13.0,2,Outskirts (20-50 km),False,False,0
+ENQ-01422,2026-02-03,JEE,Instagram,15.6,2,Local (<5 km),False,False,0
+ENQ-01423,2026-04-18,IELTS,Google Ads,7.5,3,Same city (5-20 km),False,False,0
+ENQ-01424,2026-07-29,IELTS,Education Fair,20.4,2,Local (<5 km),False,False,0
+ENQ-01425,2026-06-14,IELTS,Instagram,6.4,1,Local (<5 km),False,False,0
+ENQ-01426,2026-02-23,NEET,Walk-in,0.0,1,Local (<5 km),False,False,0
+ENQ-01427,2026-07-21,IELTS,Walk-in,0.0,5,Same city (5-20 km),True,True,1
+ENQ-01428,2026-04-23,CA Foundation,Instagram,20.3,1,Same city (5-20 km),False,True,0
+ENQ-01429,2026-09-05,JEE,Education Fair,2.8,1,Same city (5-20 km),False,False,0
+ENQ-01430,2026-10-22,CA Foundation,Instagram,2.7,1,Same city (5-20 km),False,True,0
+ENQ-01431,2026-02-20,JEE,Walk-in,0.0,0,Local (<5 km),True,True,0
+ENQ-01432,2026-11-24,JEE,Google Ads,1.5,3,Same city (5-20 km),False,True,0
+ENQ-01433,2026-10-22,NEET,Facebook,56.9,0,Outskirts (20-50 km),False,False,0
+ENQ-01434,2026-07-30,JEE,Phone Call,1.2,1,Local (<5 km),False,False,1
+ENQ-01435,2026-08-07,IELTS,Phone Call,0.9,5,Local (<5 km),True,False,0
+ENQ-01436,2026-07-29,CA Foundation,Phone Call,1.7,2,Local (<5 km),False,True,0
+ENQ-01437,2026-10-27,JEE,Referral,12.2,1,Outskirts (20-50 km),True,False,0
+ENQ-01438,2026-05-25,Foundation (Class 8-10),Instagram,3.1,3,Same city (5-20 km),True,True,0
+ENQ-01439,2026-08-01,NEET,Referral,5.6,2,Same city (5-20 km),False,True,1
+ENQ-01440,2026-10-01,Foundation (Class 8-10),Instagram,6.2,9,Same city (5-20 km),False,True,0
+ENQ-01441,2026-09-07,Foundation (Class 8-10),Referral,16.9,3,Same city (5-20 km),False,False,0
+ENQ-01442,2026-10-27,NEET,Walk-in,0.0,2,Same city (5-20 km),False,True,0
+ENQ-01443,2026-01-09,IELTS,Referral,3.9,3,Same city (5-20 km),False,False,0
+ENQ-01444,2026-02-26,Foundation (Class 8-10),Website Form,10.2,2,Local (<5 km),False,False,0
+ENQ-01445,2026-04-12,Foundation (Class 8-10),Google Ads,17.9,2,Same city (5-20 km),False,True,1
+ENQ-01446,2026-07-30,Board Exams (Class 11-12),Website Form,2.3,5,Other city (>50 km),False,False,0
+ENQ-01447,2026-04-16,Board Exams (Class 11-12),Phone Call,1.3,1,Local (<5 km),False,False,1
+ENQ-01448,2026-08-20,CA Foundation,Education Fair,4.6,3,Same city (5-20 km),False,True,0
+ENQ-01449,2026-01-05,JEE,Referral,2.1,3,Local (<5 km),False,False,0
+ENQ-01450,2026-03-26,JEE,Facebook,5.7,0,Outskirts (20-50 km),True,False,0
+ENQ-01451,2026-01-10,Foundation (Class 8-10),Walk-in,0.0,5,Same city (5-20 km),False,True,1
+ENQ-01452,2026-07-27,JEE,Instagram,3.6,3,Same city (5-20 km),False,True,0
+ENQ-01453,2026-11-22,JEE,Walk-in,0.0,4,Same city (5-20 km),True,True,1
+ENQ-01454,2026-04-03,NEET,Education Fair,1.2,2,Same city (5-20 km),False,False,0
+ENQ-01455,2026-07-17,JEE,Walk-in,0.0,2,Local (<5 km),False,False,1
+ENQ-01456,2026-11-18,JEE,Referral,21.1,2,Outskirts (20-50 km),False,False,0
+ENQ-01457,2026-09-30,JEE,Education Fair,0.9,5,Same city (5-20 km),False,False,0
+ENQ-01458,2026-11-24,Board Exams (Class 11-12),Referral,38.2,3,Local (<5 km),True,False,1
+ENQ-01459,2026-04-25,NEET,Website Form,4.0,3,Local (<5 km),False,True,0
+ENQ-01460,2026-09-09,IELTS,Facebook,7.9,0,Local (<5 km),False,False,0
+ENQ-01461,2026-06-15,Foundation (Class 8-10),Instagram,1.7,3,Same city (5-20 km),False,False,0
+ENQ-01462,2026-07-10,JEE,Referral,4.2,2,Other city (>50 km),False,True,0
+ENQ-01463,2026-05-15,IELTS,Instagram,7.2,3,Outskirts (20-50 km),False,True,0
+ENQ-01464,2026-09-25,JEE,Phone Call,1.1,2,Local (<5 km),False,False,0
+ENQ-01465,2026-11-10,IELTS,Referral,0.6,2,Local (<5 km),True,False,0
+ENQ-01466,2026-02-05,NEET,Walk-in,0.0,2,Local (<5 km),False,True,0
+ENQ-01467,2026-08-06,NEET,Google Ads,6.5,4,Other city (>50 km),False,True,0
+ENQ-01468,2026-11-29,JEE,Website Form,6.7,0,Same city (5-20 km),False,False,0
+ENQ-01469,2026-05-30,NEET,Google Ads,3.9,2,Other city (>50 km),False,False,0
+ENQ-01470,2026-11-04,JEE,Education Fair,28.5,4,Outskirts (20-50 km),False,False,0
+ENQ-01471,2026-07-16,UPSC,Walk-in,0.0,3,Local (<5 km),False,True,1
+ENQ-01472,2026-05-23,IELTS,Facebook,7.6,4,Same city (5-20 km),False,False,0
+ENQ-01473,2026-02-08,JEE,Phone Call,1.4,3,Local (<5 km),True,False,1
+ENQ-01474,2026-06-28,Board Exams (Class 11-12),Phone Call,1.1,1,Outskirts (20-50 km),False,True,0
+ENQ-01475,2026-09-14,IELTS,Google Ads,2.7,5,Same city (5-20 km),False,False,0
+ENQ-01476,2026-03-21,JEE,Instagram,11.1,1,Outskirts (20-50 km),False,False,0
+ENQ-01477,2026-11-30,NEET,Education Fair,6.2,3,Local (<5 km),True,False,0
+ENQ-01478,2026-04-02,JEE,Education Fair,0.5,3,Same city (5-20 km),False,True,0
+ENQ-01479,2026-11-14,UPSC,Walk-in,0.0,5,Same city (5-20 km),False,False,0
+ENQ-01480,2026-02-01,CA Foundation,Website Form,4.0,2,Local (<5 km),False,False,0
+ENQ-01481,2026-01-26,UPSC,Education Fair,3.9,0,Outskirts (20-50 km),False,False,0
+ENQ-01482,2026-01-08,Foundation (Class 8-10),Walk-in,0.0,2,Same city (5-20 km),True,True,1
+ENQ-01483,2026-06-20,UPSC,Phone Call,0.5,2,Local (<5 km),False,False,0
+ENQ-01484,2026-04-20,Foundation (Class 8-10),Facebook,4.6,3,Same city (5-20 km),False,False,0
+ENQ-01485,2026-10-18,Board Exams (Class 11-12),Phone Call,0.5,0,Same city (5-20 km),True,False,0
+ENQ-01486,2026-01-06,JEE,Instagram,0.6,2,Outskirts (20-50 km),False,True,0
+ENQ-01487,2026-10-15,NEET,Website Form,2.9,1,Local (<5 km),False,False,0
+ENQ-01488,2026-11-01,IELTS,Education Fair,30.3,1,Other city (>50 km),False,False,0
+ENQ-01489,2026-11-27,JEE,Website Form,4.0,2,Other city (>50 km),False,False,1
+ENQ-01490,2026-06-21,JEE,Website Form,23.7,1,Local (<5 km),False,False,0
+ENQ-01491,2026-05-29,JEE,Instagram,43.2,1,Same city (5-20 km),False,False,1
+ENQ-01492,2026-02-22,NEET,Instagram,5.5,5,Same city (5-20 km),False,True,1
+ENQ-01493,2026-03-16,CA Foundation,Walk-in,0.0,0,Same city (5-20 km),False,True,0
+ENQ-01494,2026-05-30,Foundation (Class 8-10),Google Ads,9.1,6,Outskirts (20-50 km),True,True,0
+ENQ-01495,2026-06-15,Foundation (Class 8-10),Phone Call,1.8,1,Same city (5-20 km),False,False,0
+ENQ-01496,2026-10-10,JEE,Education Fair,35.8,1,Outskirts (20-50 km),False,True,0
+ENQ-01497,2026-09-08,Board Exams (Class 11-12),Facebook,5.7,2,Other city (>50 km),False,False,0
+ENQ-01498,2026-07-03,Board Exams (Class 11-12),Website Form,5.7,2,Local (<5 km),False,False,0
+ENQ-01499,2026-08-08,JEE,Website Form,1.0,2,Local (<5 km),False,True,0
+ENQ-01500,2026-07-29,CA Foundation,Google Ads,9.9,2,Same city (5-20 km),True,False,0
+ENQ-01501,2026-05-23,IELTS,Facebook,4.0,0,Same city (5-20 km),False,True,0
+ENQ-01502,2026-03-22,Foundation (Class 8-10),Referral,6.0,2,Same city (5-20 km),False,False,0
+ENQ-01503,2026-04-12,Board Exams (Class 11-12),Instagram,68.0,1,Same city (5-20 km),True,False,0
+ENQ-01504,2026-01-13,NEET,Instagram,0.5,2,Outskirts (20-50 km),False,True,0
+ENQ-01505,2026-03-31,JEE,Referral,2.1,0,Same city (5-20 km),False,False,0
+ENQ-01506,2026-08-07,CA Foundation,Walk-in,0.0,2,Same city (5-20 km),False,True,1
+ENQ-01507,2026-03-09,NEET,Facebook,17.1,5,Same city (5-20 km),False,False,0
+ENQ-01508,2026-03-07,JEE,Facebook,2.8,3,Outskirts (20-50 km),False,False,0
+ENQ-01509,2026-08-23,Foundation (Class 8-10),Referral,5.2,2,Same city (5-20 km),True,False,0
+ENQ-01510,2026-01-05,JEE,Facebook,0.6,2,Other city (>50 km),False,True,0
+ENQ-01511,2026-01-06,JEE,Instagram,61.5,2,Outskirts (20-50 km),False,False,0
+ENQ-01512,2026-11-24,NEET,Referral,16.1,0,Other city (>50 km),False,True,0
+ENQ-01513,2026-11-26,JEE,Instagram,17.8,0,Other city (>50 km),False,True,0
+ENQ-01514,2026-07-03,JEE,Walk-in,0.0,2,Local (<5 km),False,False,0
+ENQ-01515,2026-07-25,NEET,Instagram,2.7,3,Same city (5-20 km),True,True,0
+ENQ-01516,2026-08-16,Board Exams (Class 11-12),Google Ads,1.7,3,Other city (>50 km),False,False,0
+ENQ-01517,2026-01-09,JEE,Phone Call,0.6,3,Outskirts (20-50 km),False,False,0
+ENQ-01518,2026-05-27,JEE,Instagram,19.6,2,Local (<5 km),False,True,0
+ENQ-01519,2026-04-29,JEE,Walk-in,0.0,1,Same city (5-20 km),True,True,1
+ENQ-01520,2026-08-12,Foundation (Class 8-10),Website Form,92.1,3,Local (<5 km),False,False,0
+ENQ-01521,2026-10-14,UPSC,Instagram,6.7,2,Same city (5-20 km),True,True,0
+ENQ-01522,2026-07-08,UPSC,Website Form,21.9,3,Outskirts (20-50 km),True,False,0
+ENQ-01523,2026-11-17,JEE,Education Fair,1.6,4,Same city (5-20 km),False,False,0
+ENQ-01524,2026-05-04,JEE,Instagram,5.8,4,Same city (5-20 km),False,True,0
+ENQ-01525,2026-10-01,IELTS,Phone Call,1.0,2,Local (<5 km),False,True,0
+ENQ-01526,2026-06-03,IELTS,Facebook,6.8,3,Same city (5-20 km),False,False,0
+ENQ-01527,2026-11-19,NEET,Walk-in,0.0,3,Same city (5-20 km),True,True,1
+ENQ-01528,2026-04-05,UPSC,Google Ads,26.0,3,Outskirts (20-50 km),True,True,0
+ENQ-01529,2026-05-27,NEET,Phone Call,0.2,1,Same city (5-20 km),False,True,1
+ENQ-01530,2026-01-20,JEE,Instagram,2.1,1,Same city (5-20 km),False,False,0
+ENQ-01531,2026-11-17,Board Exams (Class 11-12),Referral,2.9,4,Other city (>50 km),False,False,0
+ENQ-01532,2026-07-15,JEE,Google Ads,8.0,1,Same city (5-20 km),False,False,0
+ENQ-01533,2026-07-10,NEET,Google Ads,1.2,1,Same city (5-20 km),True,False,1
+ENQ-01534,2026-01-11,Foundation (Class 8-10),Instagram,3.3,4,Local (<5 km),True,True,1
+ENQ-01535,2026-03-04,Board Exams (Class 11-12),Referral,0.9,3,Local (<5 km),False,False,0
+ENQ-01536,2026-01-07,UPSC,Instagram,18.8,5,Same city (5-20 km),True,True,0
+ENQ-01537,2026-07-03,JEE,Google Ads,3.5,1,Same city (5-20 km),False,False,0
+ENQ-01538,2026-08-24,NEET,Referral,2.8,1,Same city (5-20 km),False,False,0
+ENQ-01539,2026-07-15,NEET,Google Ads,7.8,2,Same city (5-20 km),False,False,0
+ENQ-01540,2026-11-06,Board Exams (Class 11-12),Referral,10.0,2,Other city (>50 km),False,False,0
+ENQ-01541,2026-05-22,IELTS,Google Ads,10.4,4,Other city (>50 km),False,True,0
+ENQ-01542,2026-03-21,JEE,Instagram,4.1,1,Same city (5-20 km),True,True,0
+ENQ-01543,2026-04-13,NEET,Instagram,5.1,2,Local (<5 km),False,False,0
+ENQ-01544,2026-08-14,CA Foundation,Instagram,8.1,4,Same city (5-20 km),False,False,0
+ENQ-01545,2026-05-17,Board Exams (Class 11-12),Website Form,2.8,4,Outskirts (20-50 km),False,False,0
+ENQ-01546,2026-09-12,NEET,Walk-in,0.0,2,Local (<5 km),True,False,1
+ENQ-01547,2026-09-15,JEE,Instagram,1.0,1,Same city (5-20 km),False,False,0
+ENQ-01548,2026-10-17,UPSC,Google Ads,20.9,3,Local (<5 km),True,True,0
+ENQ-01549,2026-02-16,Board Exams (Class 11-12),Instagram,1.2,3,Other city (>50 km),False,True,0
+ENQ-01550,2026-08-12,IELTS,Referral,11.9,0,Other city (>50 km),False,False,0
+ENQ-01551,2026-10-14,JEE,Phone Call,0.7,1,Same city (5-20 km),True,True,0
+ENQ-01552,2026-04-01,JEE,Walk-in,0.0,0,Local (<5 km),True,False,0
+ENQ-01553,2026-08-12,JEE,Education Fair,29.3,2,Same city (5-20 km),False,True,0
+ENQ-01554,2026-11-17,NEET,Google Ads,2.3,1,Outskirts (20-50 km),False,False,0
+ENQ-01555,2026-02-12,Board Exams (Class 11-12),Phone Call,1.0,3,Local (<5 km),False,False,1
+ENQ-01556,2026-05-19,JEE,Instagram,6.1,2,Outskirts (20-50 km),False,True,0
+ENQ-01557,2026-04-05,NEET,Instagram,27.6,3,Outskirts (20-50 km),True,True,0
+ENQ-01558,2026-05-06,Board Exams (Class 11-12),Website Form,59.8,2,Same city (5-20 km),False,False,0
+ENQ-01559,2026-05-22,JEE,Referral,20.7,1,Same city (5-20 km),False,False,0
+ENQ-01560,2026-08-02,IELTS,Walk-in,0.0,5,Same city (5-20 km),True,True,1
+ENQ-01561,2026-06-18,NEET,Facebook,13.9,5,Outskirts (20-50 km),True,False,0
+ENQ-01562,2026-09-30,Board Exams (Class 11-12),Facebook,8.2,1,Other city (>50 km),True,True,0
+ENQ-01563,2026-03-20,NEET,Website Form,8.5,1,Same city (5-20 km),False,False,0
+ENQ-01564,2026-10-06,JEE,Referral,3.6,1,Same city (5-20 km),True,False,0
+ENQ-01565,2026-07-16,NEET,Website Form,4.2,3,Local (<5 km),True,True,1
+ENQ-01566,2026-03-13,UPSC,Education Fair,8.8,1,Same city (5-20 km),False,False,0
+ENQ-01567,2026-01-16,Foundation (Class 8-10),Facebook,0.5,0,Local (<5 km),False,True,0
+ENQ-01568,2026-09-19,Board Exams (Class 11-12),Instagram,4.0,1,Outskirts (20-50 km),False,True,0
+ENQ-01569,2026-10-20,JEE,Facebook,2.3,2,Outskirts (20-50 km),False,False,0
+ENQ-01570,2026-10-18,Foundation (Class 8-10),Google Ads,12.0,4,Same city (5-20 km),False,False,0
+ENQ-01571,2026-03-30,Board Exams (Class 11-12),Walk-in,0.0,1,Other city (>50 km),True,True,1
+ENQ-01572,2026-08-30,NEET,Walk-in,0.0,4,Local (<5 km),False,True,1
+ENQ-01573,2026-08-05,NEET,Phone Call,1.8,2,Local (<5 km),False,True,1
+ENQ-01574,2026-02-16,Foundation (Class 8-10),Facebook,0.7,2,Outskirts (20-50 km),False,False,1
+ENQ-01575,2026-07-24,JEE,Instagram,1.6,1,Local (<5 km),False,False,0
+ENQ-01576,2026-05-28,Board Exams (Class 11-12),Google Ads,7.2,1,Same city (5-20 km),False,False,0
+ENQ-01577,2026-09-25,Foundation (Class 8-10),Website Form,10.5,3,Same city (5-20 km),False,False,0
+ENQ-01578,2026-08-09,JEE,Website Form,2.5,2,Same city (5-20 km),True,True,1
+ENQ-01579,2026-04-16,JEE,Instagram,11.1,1,Same city (5-20 km),False,False,0
+ENQ-01580,2026-01-16,Board Exams (Class 11-12),Referral,13.2,0,Other city (>50 km),False,False,0
+ENQ-01581,2026-06-29,UPSC,Walk-in,0.0,3,Local (<5 km),False,False,1
+ENQ-01582,2026-10-06,JEE,Referral,12.9,4,Other city (>50 km),False,False,1
+ENQ-01583,2026-07-13,JEE,Instagram,2.9,0,Same city (5-20 km),False,False,0
+ENQ-01584,2026-01-10,NEET,Instagram,1.1,1,Outskirts (20-50 km),False,False,0
+ENQ-01585,2026-01-17,IELTS,Phone Call,1.1,4,Same city (5-20 km),False,True,1
+ENQ-01586,2026-03-17,IELTS,Referral,2.2,1,Local (<5 km),False,True,1
+ENQ-01587,2026-01-30,JEE,Phone Call,1.1,5,Same city (5-20 km),False,False,0
+ENQ-01588,2026-06-07,Foundation (Class 8-10),Website Form,1.1,4,Local (<5 km),False,True,0
+ENQ-01589,2026-10-08,Board Exams (Class 11-12),Walk-in,0.0,3,Same city (5-20 km),True,False,1
+ENQ-01590,2026-07-09,NEET,Education Fair,3.5,2,Local (<5 km),False,False,0
+ENQ-01591,2026-01-29,CA Foundation,Instagram,2.0,3,Local (<5 km),False,False,0
+ENQ-01592,2026-11-26,NEET,Facebook,0.8,2,Outskirts (20-50 km),True,False,0
+ENQ-01593,2026-07-04,NEET,Walk-in,0.0,1,Local (<5 km),False,False,1
+ENQ-01594,2026-10-18,JEE,Website Form,9.7,3,Outskirts (20-50 km),False,False,0
+ENQ-01595,2026-07-22,CA Foundation,Website Form,9.9,1,Same city (5-20 km),False,False,0
+ENQ-01596,2026-07-30,NEET,Facebook,22.6,1,Same city (5-20 km),False,False,0
+ENQ-01597,2026-05-17,CA Foundation,Google Ads,52.3,3,Outskirts (20-50 km),False,True,0
+ENQ-01598,2026-04-25,CA Foundation,Referral,5.8,1,Other city (>50 km),True,True,1
+ENQ-01599,2026-07-25,NEET,Google Ads,1.4,0,Local (<5 km),True,True,0
+ENQ-01600,2026-05-05,NEET,Referral,82.7,0,Same city (5-20 km),False,False,0
+ENQ-01601,2026-03-07,Foundation (Class 8-10),Instagram,3.8,2,Same city (5-20 km),False,False,0
+ENQ-01602,2026-03-07,JEE,Instagram,25.3,1,Same city (5-20 km),False,False,0
+ENQ-01603,2026-02-13,Board Exams (Class 11-12),Walk-in,0.0,5,Same city (5-20 km),True,False,1
+ENQ-01604,2026-07-24,NEET,Education Fair,3.4,3,Local (<5 km),False,False,1
+ENQ-01605,2026-01-18,NEET,Google Ads,45.0,3,Same city (5-20 km),False,False,0
+ENQ-01606,2026-07-05,Board Exams (Class 11-12),Website Form,24.6,0,Same city (5-20 km),False,True,0
+ENQ-01607,2026-11-24,IELTS,Instagram,6.1,2,Local (<5 km),False,False,0
+ENQ-01608,2026-04-07,Board Exams (Class 11-12),Google Ads,8.4,2,Same city (5-20 km),False,False,0
+ENQ-01609,2026-10-06,NEET,Walk-in,0.0,3,Local (<5 km),False,False,0
+ENQ-01610,2026-07-01,UPSC,Google Ads,13.0,3,Local (<5 km),False,True,0
+ENQ-01611,2026-06-09,JEE,Google Ads,4.4,0,Outskirts (20-50 km),False,False,0
+ENQ-01612,2026-01-06,Board Exams (Class 11-12),Website Form,5.4,0,Local (<5 km),False,False,0
+ENQ-01613,2026-05-19,NEET,Website Form,1.3,3,Local (<5 km),True,False,1
+ENQ-01614,2026-04-12,JEE,Google Ads,1.7,2,Local (<5 km),True,False,0
+ENQ-01615,2026-06-05,Foundation (Class 8-10),Google Ads,1.7,2,Local (<5 km),True,True,0
+ENQ-01616,2026-07-15,JEE,Walk-in,0.0,1,Local (<5 km),True,False,1
+ENQ-01617,2026-07-02,IELTS,Instagram,5.6,2,Other city (>50 km),False,False,0
+ENQ-01618,2026-01-24,NEET,Google Ads,7.5,0,Same city (5-20 km),False,False,0
+ENQ-01619,2026-04-26,UPSC,Walk-in,0.0,2,Local (<5 km),False,False,0
+ENQ-01620,2026-08-01,Foundation (Class 8-10),Referral,16.4,3,Same city (5-20 km),False,False,1
+ENQ-01621,2026-11-14,Board Exams (Class 11-12),Walk-in,0.0,0,Local (<5 km),False,False,1
+ENQ-01622,2026-05-22,NEET,Google Ads,7.3,1,Other city (>50 km),False,False,0
+ENQ-01623,2026-03-18,CA Foundation,Google Ads,1.3,3,Same city (5-20 km),False,False,0
+ENQ-01624,2026-02-15,Board Exams (Class 11-12),Walk-in,0.0,1,Local (<5 km),False,False,0
+ENQ-01625,2026-11-08,JEE,Walk-in,0.0,2,Local (<5 km),True,True,1
+ENQ-01626,2026-08-28,JEE,Instagram,2.0,2,Outskirts (20-50 km),False,False,0
+ENQ-01627,2026-05-07,IELTS,Instagram,4.8,2,Outskirts (20-50 km),False,True,0
+ENQ-01628,2026-03-02,JEE,Website Form,1.9,1,Other city (>50 km),False,False,0
+ENQ-01629,2026-03-27,IELTS,Walk-in,0.0,1,Same city (5-20 km),True,False,1
+ENQ-01630,2026-09-09,UPSC,Instagram,4.7,2,Same city (5-20 km),False,True,0
+ENQ-01631,2026-05-02,JEE,Website Form,5.9,3,Same city (5-20 km),False,False,1
+ENQ-01632,2026-11-06,Board Exams (Class 11-12),Facebook,6.0,2,Same city (5-20 km),True,False,0
+ENQ-01633,2026-03-14,IELTS,Facebook,5.8,1,Same city (5-20 km),True,True,0
+ENQ-01634,2026-07-24,JEE,Education Fair,1.9,2,Local (<5 km),True,False,1
+ENQ-01635,2026-02-07,NEET,Google Ads,2.8,3,Local (<5 km),False,False,0
+ENQ-01636,2026-08-09,JEE,Phone Call,1.6,4,Other city (>50 km),False,True,0
+ENQ-01637,2026-05-07,Board Exams (Class 11-12),Referral,55.3,1,Same city (5-20 km),True,False,0
+ENQ-01638,2026-08-11,CA Foundation,Google Ads,1.1,0,Local (<5 km),False,False,0
+ENQ-01639,2026-04-27,CA Foundation,Phone Call,0.1,0,Same city (5-20 km),False,False,0
+ENQ-01640,2026-04-15,NEET,Website Form,2.1,1,Outskirts (20-50 km),False,False,0
+ENQ-01641,2026-02-18,Board Exams (Class 11-12),Walk-in,0.0,2,Local (<5 km),True,True,0
+ENQ-01642,2026-06-08,NEET,Instagram,5.8,6,Same city (5-20 km),True,True,1
+ENQ-01643,2026-10-16,NEET,Instagram,13.8,2,Local (<5 km),False,False,0
+ENQ-01644,2026-05-29,Foundation (Class 8-10),Walk-in,0.0,1,Same city (5-20 km),False,False,1
+ENQ-01645,2026-05-28,JEE,Google Ads,2.8,0,Outskirts (20-50 km),True,False,0
+ENQ-01646,2026-10-07,JEE,Website Form,0.2,0,Same city (5-20 km),True,False,0
+ENQ-01647,2026-11-22,NEET,Website Form,18.6,0,Local (<5 km),True,False,0
+ENQ-01648,2026-04-07,Board Exams (Class 11-12),Google Ads,18.4,2,Other city (>50 km),False,False,0
+ENQ-01649,2026-08-28,Board Exams (Class 11-12),Phone Call,1.9,5,Local (<5 km),False,False,0
+ENQ-01650,2026-08-03,UPSC,Instagram,0.6,3,Outskirts (20-50 km),True,False,0
+ENQ-01651,2026-11-04,Foundation (Class 8-10),Education Fair,2.6,2,Same city (5-20 km),False,True,0
+ENQ-01652,2026-02-21,JEE,Instagram,11.3,6,Same city (5-20 km),False,False,0
+ENQ-01653,2026-02-22,IELTS,Google Ads,25.7,3,Local (<5 km),False,False,1
+ENQ-01654,2026-09-21,CA Foundation,Website Form,5.5,3,Other city (>50 km),False,False,0
+ENQ-01655,2026-07-26,NEET,Referral,18.2,2,Local (<5 km),True,True,0
+ENQ-01656,2026-02-08,CA Foundation,Instagram,1.2,0,Other city (>50 km),False,True,0
+ENQ-01657,2026-01-10,Board Exams (Class 11-12),Education Fair,8.7,1,Same city (5-20 km),True,True,0
+ENQ-01658,2026-02-09,NEET,Instagram,14.0,0,Same city (5-20 km),False,False,0
+ENQ-01659,2026-04-18,Foundation (Class 8-10),Instagram,8.4,0,Outskirts (20-50 km),False,False,0
+ENQ-01660,2026-07-15,JEE,Walk-in,0.0,1,Same city (5-20 km),True,True,1
+ENQ-01661,2026-10-05,Foundation (Class 8-10),Google Ads,5.1,1,Same city (5-20 km),False,False,1
+ENQ-01662,2026-04-05,JEE,Education Fair,6.3,1,Same city (5-20 km),False,False,0
+ENQ-01663,2026-11-30,Board Exams (Class 11-12),Phone Call,6.0,2,Outskirts (20-50 km),True,False,0
+ENQ-01664,2026-02-02,CA Foundation,Instagram,12.4,1,Same city (5-20 km),False,False,0
+ENQ-01665,2026-10-08,Foundation (Class 8-10),Website Form,4.6,1,Other city (>50 km),False,False,0
+ENQ-01666,2026-08-05,NEET,Facebook,7.0,5,Local (<5 km),False,False,0
+ENQ-01667,2026-01-09,JEE,Facebook,36.0,0,Outskirts (20-50 km),False,True,0
+ENQ-01668,2026-01-08,JEE,Facebook,14.6,3,Same city (5-20 km),False,True,0
+ENQ-01669,2026-07-21,Board Exams (Class 11-12),Instagram,4.4,3,Other city (>50 km),False,False,0
+ENQ-01670,2026-01-17,NEET,Facebook,4.1,2,Local (<5 km),False,False,0
+ENQ-01671,2026-01-26,NEET,Google Ads,6.7,0,Outskirts (20-50 km),False,False,0
+ENQ-01672,2026-11-07,Foundation (Class 8-10),Instagram,0.8,2,Other city (>50 km),False,True,0
+ENQ-01673,2026-07-22,NEET,Instagram,10.0,6,Same city (5-20 km),True,False,0
+ENQ-01674,2026-05-10,NEET,Phone Call,0.1,4,Same city (5-20 km),False,True,0
+ENQ-01675,2026-05-21,Foundation (Class 8-10),Walk-in,0.0,1,Local (<5 km),False,False,0
+ENQ-01676,2026-01-22,JEE,Instagram,4.5,3,Other city (>50 km),False,False,0
+ENQ-01677,2026-04-14,IELTS,Referral,1.9,2,Other city (>50 km),False,True,0
+ENQ-01678,2026-10-15,Foundation (Class 8-10),Referral,9.0,0,Same city (5-20 km),False,False,0
+ENQ-01679,2026-04-18,Board Exams (Class 11-12),Instagram,3.7,2,Local (<5 km),False,False,0
+ENQ-01680,2026-01-24,JEE,Education Fair,1.3,6,Other city (>50 km),False,False,0
+ENQ-01681,2026-05-30,UPSC,Referral,5.7,2,Local (<5 km),True,False,0
+ENQ-01682,2026-06-13,CA Foundation,Referral,0.5,3,Same city (5-20 km),False,False,0
+ENQ-01683,2026-02-15,NEET,Walk-in,0.0,0,Local (<5 km),False,False,0
+ENQ-01684,2026-03-01,Foundation (Class 8-10),Google Ads,17.8,1,Same city (5-20 km),False,True,1
+ENQ-01685,2026-02-21,JEE,Education Fair,7.6,0,Outskirts (20-50 km),False,True,0
+ENQ-01686,2026-02-09,IELTS,Referral,51.8,5,Other city (>50 km),False,False,0
+ENQ-01687,2026-05-01,JEE,Google Ads,3.4,2,Local (<5 km),True,True,0
+ENQ-01688,2026-01-17,NEET,Website Form,0.7,2,Same city (5-20 km),False,False,0
+ENQ-01689,2026-06-21,Foundation (Class 8-10),Walk-in,0.0,3,Local (<5 km),True,False,1
+ENQ-01690,2026-04-26,NEET,Education Fair,24.2,4,Same city (5-20 km),True,True,0
+ENQ-01691,2026-03-26,NEET,Facebook,66.1,1,Outskirts (20-50 km),False,False,0
+ENQ-01692,2026-10-16,Board Exams (Class 11-12),Website Form,0.1,3,Same city (5-20 km),True,True,1
+ENQ-01693,2026-11-11,UPSC,Google Ads,1.4,1,Outskirts (20-50 km),True,True,0
+ENQ-01694,2026-06-12,JEE,Website Form,3.2,1,Other city (>50 km),False,False,0
+ENQ-01695,2026-11-18,Board Exams (Class 11-12),Referral,18.7,2,Same city (5-20 km),False,False,1
+ENQ-01696,2026-05-21,Foundation (Class 8-10),Google Ads,3.2,5,Local (<5 km),False,True,0
+ENQ-01697,2026-03-01,JEE,Instagram,16.8,4,Outskirts (20-50 km),False,False,0
+ENQ-01698,2026-07-25,JEE,Referral,7.5,3,Outskirts (20-50 km),True,True,0
+ENQ-01699,2026-11-17,Board Exams (Class 11-12),Website Form,0.9,2,Local (<5 km),False,False,0
+ENQ-01700,2026-08-04,NEET,Website Form,2.7,1,Same city (5-20 km),False,False,0
+ENQ-01701,2026-01-22,NEET,Facebook,8.4,2,Local (<5 km),False,True,0
+ENQ-01702,2026-08-24,CA Foundation,Instagram,23.8,3,Same city (5-20 km),False,True,0
+ENQ-01703,2026-05-25,Foundation (Class 8-10),Instagram,8.1,1,Local (<5 km),True,True,1
+ENQ-01704,2026-08-24,NEET,Walk-in,0.0,4,Local (<5 km),False,False,0
+ENQ-01705,2026-10-29,JEE,Instagram,1.5,2,Local (<5 km),False,False,1
+ENQ-01706,2026-08-25,Board Exams (Class 11-12),Walk-in,0.0,3,Local (<5 km),False,True,1
+ENQ-01707,2026-02-25,CA Foundation,Phone Call,0.2,0,Other city (>50 km),False,True,0
+ENQ-01708,2026-11-23,NEET,Education Fair,24.9,4,Same city (5-20 km),False,False,0
+ENQ-01709,2026-06-22,IELTS,Phone Call,1.2,4,Same city (5-20 km),False,False,0
+ENQ-01710,2026-10-12,JEE,Instagram,2.9,1,Outskirts (20-50 km),False,False,0
+ENQ-01711,2026-10-14,Foundation (Class 8-10),Education Fair,3.4,3,Local (<5 km),True,True,1
+ENQ-01712,2026-11-15,JEE,Instagram,3.5,0,Local (<5 km),False,False,0
+ENQ-01713,2026-04-18,Board Exams (Class 11-12),Website Form,9.3,6,Local (<5 km),True,True,0
+ENQ-01714,2026-05-15,JEE,Instagram,35.9,2,Other city (>50 km),True,True,0
+ENQ-01715,2026-10-03,JEE,Facebook,2.7,0,Local (<5 km),False,True,0
+ENQ-01716,2026-10-06,JEE,Instagram,13.8,4,Same city (5-20 km),True,False,0
+ENQ-01717,2026-07-09,JEE,Website Form,10.2,1,Same city (5-20 km),False,True,1
+ENQ-01718,2026-08-15,NEET,Phone Call,0.3,4,Outskirts (20-50 km),False,True,0
+ENQ-01719,2026-09-27,JEE,Phone Call,0.4,2,Other city (>50 km),False,True,0
+ENQ-01720,2026-10-08,Board Exams (Class 11-12),Referral,1.6,2,Same city (5-20 km),True,True,1
+ENQ-01721,2026-06-14,Board Exams (Class 11-12),Google Ads,6.7,3,Outskirts (20-50 km),False,True,0
+ENQ-01722,2026-09-30,CA Foundation,Instagram,0.7,1,Local (<5 km),True,True,0
+ENQ-01723,2026-03-30,Foundation (Class 8-10),Facebook,0.9,3,Local (<5 km),True,True,1
+ENQ-01724,2026-08-28,UPSC,Education Fair,3.2,2,Local (<5 km),True,False,1
+ENQ-01725,2026-04-27,Foundation (Class 8-10),Facebook,0.4,2,Same city (5-20 km),True,True,0
+ENQ-01726,2026-02-07,JEE,Website Form,0.9,1,Same city (5-20 km),False,True,0
+ENQ-01727,2026-08-05,JEE,Education Fair,3.6,4,Local (<5 km),True,True,1
+ENQ-01728,2026-07-29,Board Exams (Class 11-12),Google Ads,0.5,3,Local (<5 km),False,True,1
+ENQ-01729,2026-06-17,JEE,Instagram,3.3,4,Outskirts (20-50 km),False,False,0
+ENQ-01730,2026-09-08,JEE,Referral,1.6,1,Local (<5 km),True,True,1
+ENQ-01731,2026-10-09,IELTS,Instagram,10.5,2,Same city (5-20 km),False,False,0
+ENQ-01732,2026-05-19,NEET,Website Form,1.8,2,Local (<5 km),False,False,0
+ENQ-01733,2026-08-11,JEE,Instagram,0.9,3,Local (<5 km),False,True,0
+ENQ-01734,2026-01-22,Foundation (Class 8-10),Website Form,6.4,1,Local (<5 km),False,False,1
+ENQ-01735,2026-05-05,IELTS,Google Ads,74.3,3,Same city (5-20 km),False,False,1
+ENQ-01736,2026-05-07,NEET,Facebook,6.4,0,Same city (5-20 km),True,True,0
+ENQ-01737,2026-09-23,IELTS,Instagram,14.0,4,Same city (5-20 km),True,False,0
+ENQ-01738,2026-10-29,CA Foundation,Walk-in,0.0,3,Local (<5 km),False,False,0
+ENQ-01739,2026-11-17,NEET,Walk-in,0.0,2,Local (<5 km),False,False,0
+ENQ-01740,2026-09-21,Foundation (Class 8-10),Referral,13.0,1,Same city (5-20 km),False,False,0
+ENQ-01741,2026-08-14,Board Exams (Class 11-12),Facebook,7.3,7,Other city (>50 km),False,True,0
+ENQ-01742,2026-08-06,NEET,Instagram,58.0,3,Same city (5-20 km),True,False,1
+ENQ-01743,2026-06-08,JEE,Instagram,2.3,3,Local (<5 km),True,True,1
+ENQ-01744,2026-05-31,IELTS,Facebook,3.6,3,Local (<5 km),False,True,0
+ENQ-01745,2026-02-24,Board Exams (Class 11-12),Walk-in,0.0,1,Local (<5 km),True,True,1
+ENQ-01746,2026-10-08,Foundation (Class 8-10),Instagram,6.2,4,Local (<5 km),False,False,0
+ENQ-01747,2026-07-29,JEE,Referral,13.6,3,Local (<5 km),False,False,0
+ENQ-01748,2026-07-19,NEET,Phone Call,0.1,2,Local (<5 km),False,False,0
+ENQ-01749,2026-10-29,Foundation (Class 8-10),Referral,0.8,4,Local (<5 km),False,False,1
+ENQ-01750,2026-02-04,NEET,Referral,5.1,1,Local (<5 km),False,True,0
+ENQ-01751,2026-11-04,UPSC,Referral,7.0,3,Outskirts (20-50 km),False,False,0
+ENQ-01752,2026-01-23,JEE,Referral,8.6,1,Other city (>50 km),False,False,0
+ENQ-01753,2026-10-31,CA Foundation,Walk-in,0.0,3,Local (<5 km),True,True,0
+ENQ-01754,2026-04-11,CA Foundation,Instagram,22.6,1,Same city (5-20 km),False,False,0
+ENQ-01755,2026-03-14,JEE,Website Form,2.8,2,Same city (5-20 km),False,False,1
+ENQ-01756,2026-11-21,Foundation (Class 8-10),Referral,4.1,1,Same city (5-20 km),False,False,0
+ENQ-01757,2026-05-14,NEET,Walk-in,0.0,2,Local (<5 km),False,False,0
+ENQ-01758,2026-04-11,Foundation (Class 8-10),Google Ads,21.8,5,Outskirts (20-50 km),False,False,0
+ENQ-01759,2026-01-11,NEET,Google Ads,6.6,1,Other city (>50 km),False,False,0
+ENQ-01760,2026-07-04,NEET,Referral,0.6,3,Local (<5 km),True,True,0
+ENQ-01761,2026-11-06,CA Foundation,Facebook,6.8,3,Other city (>50 km),False,False,0
+ENQ-01762,2026-11-15,Board Exams (Class 11-12),Phone Call,1.9,6,Local (<5 km),False,True,0
+ENQ-01763,2026-10-08,IELTS,Phone Call,3.7,1,Local (<5 km),False,False,0
+ENQ-01764,2026-03-30,UPSC,Facebook,4.3,1,Local (<5 km),True,False,0
+ENQ-01765,2026-06-04,JEE,Google Ads,1.3,1,Other city (>50 km),False,True,1
+ENQ-01766,2026-04-08,IELTS,Phone Call,1.2,1,Same city (5-20 km),False,False,0
+ENQ-01767,2026-08-19,JEE,Website Form,1.3,2,Other city (>50 km),False,False,0
+ENQ-01768,2026-06-07,JEE,Walk-in,0.0,2,Local (<5 km),False,False,0
+ENQ-01769,2026-08-09,IELTS,Walk-in,0.0,2,Local (<5 km),False,True,1
+ENQ-01770,2026-08-11,IELTS,Facebook,38.1,2,Same city (5-20 km),False,False,0
+ENQ-01771,2026-09-15,JEE,Google Ads,9.6,0,Outskirts (20-50 km),False,False,0
+ENQ-01772,2026-05-09,Foundation (Class 8-10),Referral,17.3,1,Local (<5 km),False,True,0
+ENQ-01773,2026-11-30,NEET,Instagram,8.5,4,Other city (>50 km),False,False,0
+ENQ-01774,2026-10-29,Foundation (Class 8-10),Google Ads,2.9,4,Same city (5-20 km),False,True,0
+ENQ-01775,2026-01-14,UPSC,Google Ads,34.7,3,Same city (5-20 km),True,False,0
+ENQ-01776,2026-11-13,Foundation (Class 8-10),Website Form,3.6,2,Outskirts (20-50 km),True,True,0
+ENQ-01777,2026-09-12,Board Exams (Class 11-12),Instagram,0.7,3,Outskirts (20-50 km),False,False,0
+ENQ-01778,2026-08-03,Foundation (Class 8-10),Facebook,36.3,2,Same city (5-20 km),False,True,0
+ENQ-01779,2026-05-25,IELTS,Phone Call,1.6,1,Local (<5 km),False,True,0
+ENQ-01780,2026-08-13,Board Exams (Class 11-12),Instagram,1.3,3,Same city (5-20 km),False,False,0
+ENQ-01781,2026-10-19,Foundation (Class 8-10),Phone Call,0.5,4,Local (<5 km),False,False,0
+ENQ-01782,2026-11-21,Foundation (Class 8-10),Instagram,7.1,1,Outskirts (20-50 km),False,False,0
+ENQ-01783,2026-04-27,Board Exams (Class 11-12),Facebook,1.6,2,Local (<5 km),True,True,0
+ENQ-01784,2026-01-13,Board Exams (Class 11-12),Google Ads,15.1,2,Same city (5-20 km),False,False,0
+ENQ-01785,2026-02-28,Board Exams (Class 11-12),Google Ads,15.1,2,Outskirts (20-50 km),True,True,0
+ENQ-01786,2026-02-26,Board Exams (Class 11-12),Facebook,1.0,0,Same city (5-20 km),False,False,0
+ENQ-01787,2026-03-13,Foundation (Class 8-10),Referral,0.3,3,Local (<5 km),False,False,0
+ENQ-01788,2026-02-02,JEE,Website Form,2.6,4,Outskirts (20-50 km),False,False,0
+ENQ-01789,2026-02-22,Foundation (Class 8-10),Instagram,6.0,3,Same city (5-20 km),False,False,0
+ENQ-01790,2026-01-31,Board Exams (Class 11-12),Referral,3.8,0,Same city (5-20 km),False,False,0
+ENQ-01791,2026-08-09,IELTS,Instagram,11.2,2,Other city (>50 km),False,False,0
+ENQ-01792,2026-11-30,IELTS,Instagram,5.7,1,Other city (>50 km),False,False,0
+ENQ-01793,2026-07-13,CA Foundation,Website Form,12.8,0,Other city (>50 km),False,False,0
+ENQ-01794,2026-08-30,Foundation (Class 8-10),Education Fair,7.1,0,Other city (>50 km),False,False,0
+ENQ-01795,2026-08-30,Board Exams (Class 11-12),Instagram,2.7,4,Local (<5 km),False,True,1
+ENQ-01796,2026-02-20,NEET,Facebook,1.5,1,Local (<5 km),True,True,0
+ENQ-01797,2026-08-25,NEET,Referral,28.7,5,Same city (5-20 km),False,False,0
+ENQ-01798,2026-01-14,NEET,Google Ads,0.5,2,Same city (5-20 km),True,False,1
+ENQ-01799,2026-03-04,Foundation (Class 8-10),Instagram,6.9,2,Outskirts (20-50 km),False,True,0
+ENQ-01800,2026-09-27,NEET,Instagram,2.0,3,Local (<5 km),False,True,0
+ENQ-01801,2026-05-19,Foundation (Class 8-10),Walk-in,0.0,3,Local (<5 km),False,False,0
+ENQ-01802,2026-09-23,CA Foundation,Phone Call,4.3,2,Same city (5-20 km),False,False,0
+ENQ-01803,2026-08-27,CA Foundation,Education Fair,3.9,1,Same city (5-20 km),True,False,1
+ENQ-01804,2026-11-16,NEET,Phone Call,2.2,3,Local (<5 km),False,True,1
+ENQ-01805,2026-02-26,Foundation (Class 8-10),Google Ads,3.4,3,Same city (5-20 km),False,False,0
+ENQ-01806,2026-07-24,CA Foundation,Phone Call,6.7,3,Outskirts (20-50 km),False,False,0
+ENQ-01807,2026-06-11,UPSC,Referral,0.3,4,Outskirts (20-50 km),True,False,0
+ENQ-01808,2026-09-22,JEE,Website Form,1.4,4,Other city (>50 km),False,False,0
+ENQ-01809,2026-10-22,NEET,Website Form,0.4,4,Same city (5-20 km),False,False,1
+ENQ-01810,2026-09-29,CA Foundation,Instagram,1.0,2,Local (<5 km),False,False,0
+ENQ-01811,2026-04-23,CA Foundation,Facebook,6.5,1,Same city (5-20 km),False,True,1
+ENQ-01812,2026-07-27,NEET,Education Fair,1.9,0,Local (<5 km),False,False,0
+ENQ-01813,2026-01-11,NEET,Instagram,3.9,2,Local (<5 km),True,False,1
+ENQ-01814,2026-01-30,NEET,Walk-in,0.0,3,Same city (5-20 km),False,False,1
+ENQ-01815,2026-10-25,NEET,Phone Call,0.4,4,Same city (5-20 km),False,False,1
+ENQ-01816,2026-08-09,NEET,Referral,15.9,0,Local (<5 km),False,False,1
+ENQ-01817,2026-03-26,Foundation (Class 8-10),Website Form,12.3,1,Same city (5-20 km),False,True,0
+ENQ-01818,2026-01-08,Foundation (Class 8-10),Google Ads,21.2,3,Other city (>50 km),False,False,0
+ENQ-01819,2026-08-29,Board Exams (Class 11-12),Google Ads,13.5,1,Local (<5 km),False,False,0
+ENQ-01820,2026-05-19,JEE,Walk-in,0.0,1,Local (<5 km),False,False,1
+ENQ-01821,2026-11-13,Foundation (Class 8-10),Referral,11.6,2,Local (<5 km),True,True,1
+ENQ-01822,2026-02-22,JEE,Education Fair,3.2,2,Outskirts (20-50 km),False,True,1
+ENQ-01823,2026-04-20,CA Foundation,Walk-in,0.0,1,Same city (5-20 km),False,True,0
+ENQ-01824,2026-04-24,UPSC,Google Ads,2.6,2,Outskirts (20-50 km),False,False,0
+ENQ-01825,2026-10-07,Foundation (Class 8-10),Instagram,4.8,4,Local (<5 km),False,False,0
+ENQ-01826,2026-08-21,NEET,Walk-in,0.0,3,Same city (5-20 km),False,True,1
+ENQ-01827,2026-09-27,IELTS,Facebook,4.7,1,Local (<5 km),False,True,0
+ENQ-01828,2026-04-22,Foundation (Class 8-10),Google Ads,0.3,2,Same city (5-20 km),False,True,0
+ENQ-01829,2026-02-26,Board Exams (Class 11-12),Phone Call,1.0,2,Same city (5-20 km),False,False,1
+ENQ-01830,2026-02-13,IELTS,Referral,5.2,1,Local (<5 km),True,True,0
+ENQ-01831,2026-04-16,NEET,Phone Call,0.3,3,Local (<5 km),False,True,0
+ENQ-01832,2026-06-29,Foundation (Class 8-10),Google Ads,16.0,1,Other city (>50 km),False,False,0
+ENQ-01833,2026-04-02,UPSC,Google Ads,10.1,3,Local (<5 km),False,False,0
+ENQ-01834,2026-05-20,IELTS,Instagram,11.4,2,Local (<5 km),False,False,1
+ENQ-01835,2026-10-18,CA Foundation,Instagram,0.7,5,Same city (5-20 km),False,False,0
+ENQ-01836,2026-09-20,NEET,Facebook,10.9,6,Local (<5 km),False,True,0
+ENQ-01837,2026-01-31,CA Foundation,Google Ads,7.8,1,Same city (5-20 km),True,True,1
+ENQ-01838,2026-07-28,JEE,Education Fair,1.7,0,Same city (5-20 km),True,False,0
+ENQ-01839,2026-04-02,Board Exams (Class 11-12),Education Fair,1.6,4,Local (<5 km),True,True,1
+ENQ-01840,2026-11-27,NEET,Phone Call,3.1,1,Same city (5-20 km),False,True,0
+ENQ-01841,2026-11-26,CA Foundation,Referral,7.6,1,Local (<5 km),True,True,0
+ENQ-01842,2026-04-18,JEE,Instagram,3.7,1,Same city (5-20 km),True,True,0
+ENQ-01843,2026-03-03,Foundation (Class 8-10),Phone Call,7.5,5,Outskirts (20-50 km),False,False,0
+ENQ-01844,2026-03-19,NEET,Instagram,2.6,1,Local (<5 km),False,False,0
+ENQ-01845,2026-09-01,NEET,Education Fair,4.7,2,Same city (5-20 km),False,True,0
+ENQ-01846,2026-09-04,JEE,Instagram,6.1,1,Outskirts (20-50 km),False,False,0
+ENQ-01847,2026-05-11,Board Exams (Class 11-12),Phone Call,0.4,0,Same city (5-20 km),False,False,0
+ENQ-01848,2026-02-13,CA Foundation,Education Fair,13.1,3,Outskirts (20-50 km),False,True,0
+ENQ-01849,2026-02-26,IELTS,Walk-in,0.0,2,Same city (5-20 km),False,False,1
+ENQ-01850,2026-07-15,IELTS,Referral,2.3,2,Same city (5-20 km),False,False,0
+ENQ-01851,2026-07-10,NEET,Google Ads,4.1,1,Outskirts (20-50 km),False,False,0
+ENQ-01852,2026-10-22,Foundation (Class 8-10),Education Fair,2.2,3,Local (<5 km),False,False,0
+ENQ-01853,2026-05-30,IELTS,Facebook,1.5,4,Outskirts (20-50 km),False,False,0
+ENQ-01854,2026-04-26,NEET,Walk-in,0.0,2,Local (<5 km),True,True,0
+ENQ-01855,2026-02-07,Foundation (Class 8-10),Website Form,0.5,2,Same city (5-20 km),True,False,0
+ENQ-01856,2026-02-15,Foundation (Class 8-10),Referral,32.6,3,Outskirts (20-50 km),False,False,0
+ENQ-01857,2026-02-19,NEET,Facebook,4.1,2,Same city (5-20 km),False,True,0
+ENQ-01858,2026-09-29,Foundation (Class 8-10),Walk-in,0.0,1,Local (<5 km),False,False,0
+ENQ-01859,2026-07-13,JEE,Google Ads,13.1,4,Same city (5-20 km),False,False,0
+ENQ-01860,2026-05-29,Foundation (Class 8-10),Phone Call,1.2,0,Same city (5-20 km),False,False,0
+ENQ-01861,2026-08-26,NEET,Walk-in,0.0,3,Local (<5 km),True,False,1
+ENQ-01862,2026-05-19,UPSC,Instagram,1.7,1,Local (<5 km),False,True,0
+ENQ-01863,2026-07-11,Board Exams (Class 11-12),Education Fair,3.8,2,Same city (5-20 km),True,True,1
+ENQ-01864,2026-01-22,UPSC,Facebook,3.5,2,Same city (5-20 km),True,True,0
+ENQ-01865,2026-05-08,Foundation (Class 8-10),Phone Call,2.3,1,Same city (5-20 km),False,False,0
+ENQ-01866,2026-06-13,NEET,Referral,13.8,2,Local (<5 km),True,True,0
+ENQ-01867,2026-04-05,Foundation (Class 8-10),Education Fair,1.8,4,Local (<5 km),False,False,0
+ENQ-01868,2026-06-15,NEET,Referral,10.8,2,Same city (5-20 km),False,True,0
+ENQ-01869,2026-05-27,UPSC,Referral,3.3,4,Outskirts (20-50 km),True,True,0
+ENQ-01870,2026-06-20,NEET,Website Form,0.8,0,Other city (>50 km),False,False,0
+ENQ-01871,2026-02-10,Foundation (Class 8-10),Education Fair,23.8,2,Outskirts (20-50 km),True,True,0
+ENQ-01872,2026-05-25,JEE,Facebook,3.0,5,Same city (5-20 km),False,True,0
+ENQ-01873,2026-08-03,UPSC,Google Ads,4.1,2,Same city (5-20 km),True,False,0
+ENQ-01874,2026-05-02,IELTS,Instagram,0.8,1,Other city (>50 km),False,True,0
+ENQ-01875,2026-08-23,Board Exams (Class 11-12),Google Ads,8.4,4,Same city (5-20 km),False,False,0
+ENQ-01876,2026-07-03,CA Foundation,Phone Call,0.1,2,Same city (5-20 km),False,False,0
+ENQ-01877,2026-02-26,JEE,Referral,44.8,2,Outskirts (20-50 km),False,True,0
+ENQ-01878,2026-08-06,UPSC,Referral,1.8,1,Outskirts (20-50 km),False,True,1
+ENQ-01879,2026-09-24,JEE,Walk-in,0.0,2,Local (<5 km),False,False,0
+ENQ-01880,2026-05-29,Foundation (Class 8-10),Education Fair,48.2,6,Same city (5-20 km),True,True,0
+ENQ-01881,2026-08-06,Board Exams (Class 11-12),Referral,16.9,3,Same city (5-20 km),False,False,1
+ENQ-01882,2026-05-03,Board Exams (Class 11-12),Walk-in,0.0,3,Same city (5-20 km),False,False,1
+ENQ-01883,2026-07-04,UPSC,Instagram,16.0,5,Local (<5 km),True,False,0
+ENQ-01884,2026-06-05,JEE,Facebook,2.9,6,Same city (5-20 km),False,False,0
+ENQ-01885,2026-07-24,Foundation (Class 8-10),Referral,4.0,0,Same city (5-20 km),False,False,1
+ENQ-01886,2026-10-27,JEE,Google Ads,6.5,2,Same city (5-20 km),False,False,1
+ENQ-01887,2026-11-06,NEET,Referral,13.7,3,Same city (5-20 km),True,False,1
+ENQ-01888,2026-02-23,Foundation (Class 8-10),Instagram,7.3,1,Same city (5-20 km),False,False,0
+ENQ-01889,2026-08-02,CA Foundation,Referral,14.3,1,Local (<5 km),False,False,0
+ENQ-01890,2026-02-28,NEET,Phone Call,0.1,2,Local (<5 km),True,True,1
+ENQ-01891,2026-09-10,JEE,Website Form,3.1,2,Local (<5 km),True,True,0
+ENQ-01892,2026-05-16,CA Foundation,Walk-in,0.0,0,Local (<5 km),True,True,1
+ENQ-01893,2026-01-25,JEE,Instagram,14.5,2,Local (<5 km),False,False,0
+ENQ-01894,2026-04-27,JEE,Instagram,1.5,4,Same city (5-20 km),False,True,0
+ENQ-01895,2026-09-20,JEE,Referral,105.0,0,Outskirts (20-50 km),True,False,0
+ENQ-01896,2026-08-04,NEET,Website Form,2.1,3,Outskirts (20-50 km),False,False,0
+ENQ-01897,2026-07-20,NEET,Phone Call,1.2,1,Same city (5-20 km),False,True,0
+ENQ-01898,2026-03-28,IELTS,Facebook,24.5,2,Same city (5-20 km),False,False,0
+ENQ-01899,2026-09-26,NEET,Website Form,19.9,4,Same city (5-20 km),False,False,0
+ENQ-01900,2026-08-20,Board Exams (Class 11-12),Google Ads,21.2,3,Other city (>50 km),False,False,0
+ENQ-01901,2026-08-24,NEET,Walk-in,0.0,6,Local (<5 km),True,False,0
+ENQ-01902,2026-02-11,JEE,Phone Call,0.4,2,Same city (5-20 km),False,False,0
+ENQ-01903,2026-05-20,JEE,Website Form,14.6,5,Same city (5-20 km),False,True,1
+ENQ-01904,2026-03-08,NEET,Instagram,3.2,2,Outskirts (20-50 km),False,True,0
+ENQ-01905,2026-03-23,Board Exams (Class 11-12),Website Form,24.7,3,Same city (5-20 km),False,True,0
+ENQ-01906,2026-09-01,CA Foundation,Website Form,8.8,1,Outskirts (20-50 km),False,True,0
+ENQ-01907,2026-09-02,Foundation (Class 8-10),Walk-in,0.0,1,Same city (5-20 km),False,False,0
+ENQ-01908,2026-05-02,Foundation (Class 8-10),Phone Call,0.2,0,Local (<5 km),False,True,0
+ENQ-01909,2026-11-24,IELTS,Instagram,7.7,1,Outskirts (20-50 km),False,False,0
+ENQ-01910,2026-08-12,JEE,Walk-in,0.0,0,Local (<5 km),False,False,1
+ENQ-01911,2026-09-26,CA Foundation,Facebook,2.5,1,Other city (>50 km),False,False,0
+ENQ-01912,2026-01-15,JEE,Education Fair,4.4,1,Local (<5 km),False,False,0
+ENQ-01913,2026-05-03,NEET,Instagram,2.1,1,Local (<5 km),True,False,0
+ENQ-01914,2026-11-05,NEET,Education Fair,1.8,2,Same city (5-20 km),False,True,0
+ENQ-01915,2026-06-09,JEE,Referral,5.4,0,Outskirts (20-50 km),True,False,0
+ENQ-01916,2026-07-13,Board Exams (Class 11-12),Facebook,1.0,2,Outskirts (20-50 km),True,True,0
+ENQ-01917,2026-04-13,CA Foundation,Instagram,1.3,2,Other city (>50 km),False,True,0
+ENQ-01918,2026-03-03,UPSC,Website Form,3.2,5,Outskirts (20-50 km),False,False,1
+ENQ-01919,2026-08-31,UPSC,Walk-in,0.0,1,Same city (5-20 km),True,True,1
+ENQ-01920,2026-10-20,NEET,Education Fair,2.6,3,Local (<5 km),False,False,0
+ENQ-01921,2026-04-18,IELTS,Instagram,36.1,3,Outskirts (20-50 km),False,False,0
+ENQ-01922,2026-09-15,Board Exams (Class 11-12),Phone Call,3.4,3,Outskirts (20-50 km),False,False,0
+ENQ-01923,2026-10-13,NEET,Website Form,0.9,1,Local (<5 km),True,False,0
+ENQ-01924,2026-08-30,UPSC,Instagram,8.6,3,Local (<5 km),False,False,0
+ENQ-01925,2026-05-04,Foundation (Class 8-10),Education Fair,2.0,2,Local (<5 km),True,True,1
+ENQ-01926,2026-02-12,Foundation (Class 8-10),Website Form,4.4,3,Local (<5 km),False,True,0
+ENQ-01927,2026-01-08,IELTS,Walk-in,0.0,1,Local (<5 km),False,True,1
+ENQ-01928,2026-09-05,Board Exams (Class 11-12),Facebook,4.2,3,Same city (5-20 km),False,False,0
+ENQ-01929,2026-08-21,NEET,Google Ads,1.5,4,Same city (5-20 km),True,True,0
+ENQ-01930,2026-07-24,JEE,Google Ads,0.6,6,Outskirts (20-50 km),False,False,0
+ENQ-01931,2026-08-29,JEE,Walk-in,0.0,0,Local (<5 km),False,False,0
+ENQ-01932,2026-05-31,NEET,Education Fair,1.7,1,Local (<5 km),True,True,0
+ENQ-01933,2026-09-25,JEE,Referral,0.5,4,Local (<5 km),False,False,0
+ENQ-01934,2026-02-17,JEE,Website Form,4.1,3,Same city (5-20 km),False,False,0
+ENQ-01935,2026-09-24,Board Exams (Class 11-12),Education Fair,13.0,1,Same city (5-20 km),False,False,0
+ENQ-01936,2026-01-06,Foundation (Class 8-10),Phone Call,0.3,3,Outskirts (20-50 km),False,True,0
+ENQ-01937,2026-04-20,Board Exams (Class 11-12),Google Ads,0.6,4,Outskirts (20-50 km),False,True,0
+ENQ-01938,2026-06-08,NEET,Referral,3.5,2,Other city (>50 km),False,False,0
+ENQ-01939,2026-03-08,CA Foundation,Facebook,6.1,3,Outskirts (20-50 km),False,False,0
+ENQ-01940,2026-09-20,NEET,Website Form,2.7,0,Outskirts (20-50 km),False,False,0
+ENQ-01941,2026-10-09,Foundation (Class 8-10),Facebook,10.5,5,Local (<5 km),False,True,0
+ENQ-01942,2026-01-22,JEE,Phone Call,2.5,1,Same city (5-20 km),False,False,0
+ENQ-01943,2026-09-17,CA Foundation,Walk-in,0.0,0,Same city (5-20 km),False,False,0
+ENQ-01944,2026-01-11,CA Foundation,Instagram,1.4,0,Same city (5-20 km),False,True,0
+ENQ-01945,2026-07-10,JEE,Walk-in,0.0,4,Same city (5-20 km),False,True,0
+ENQ-01946,2026-03-13,Foundation (Class 8-10),Referral,1.5,4,Same city (5-20 km),False,True,1
+ENQ-01947,2026-05-08,JEE,Walk-in,0.0,1,Local (<5 km),True,True,1
+ENQ-01948,2026-03-11,CA Foundation,Website Form,4.2,1,Local (<5 km),False,False,0
+ENQ-01949,2026-04-02,NEET,Google Ads,4.8,3,Other city (>50 km),False,False,0
+ENQ-01950,2026-08-16,CA Foundation,Facebook,1.9,5,Local (<5 km),True,False,0
+ENQ-01951,2026-08-15,NEET,Instagram,9.9,1,Same city (5-20 km),False,False,0
+ENQ-01952,2026-05-27,Board Exams (Class 11-12),Instagram,81.6,1,Same city (5-20 km),False,False,0
+ENQ-01953,2026-11-20,Board Exams (Class 11-12),Instagram,2.3,0,Outskirts (20-50 km),False,False,0
+ENQ-01954,2026-01-21,UPSC,Website Form,18.9,4,Same city (5-20 km),True,True,0
+ENQ-01955,2026-03-30,JEE,Website Form,1.3,2,Same city (5-20 km),False,False,0
+ENQ-01956,2026-03-02,IELTS,Instagram,1.7,2,Local (<5 km),False,True,0
+ENQ-01957,2026-08-04,Foundation (Class 8-10),Website Form,4.2,2,Local (<5 km),False,False,0
+ENQ-01958,2026-06-22,Foundation (Class 8-10),Website Form,1.8,2,Local (<5 km),True,True,0
+ENQ-01959,2026-01-08,Foundation (Class 8-10),Google Ads,2.8,3,Outskirts (20-50 km),False,False,0
+ENQ-01960,2026-08-13,JEE,Referral,4.4,3,Local (<5 km),False,True,0
+ENQ-01961,2026-08-21,JEE,Website Form,41.9,3,Same city (5-20 km),False,True,1
+ENQ-01962,2026-03-24,IELTS,Facebook,3.6,2,Local (<5 km),False,True,0
+ENQ-01963,2026-03-05,UPSC,Website Form,5.7,5,Same city (5-20 km),False,False,0
+ENQ-01964,2026-04-18,NEET,Phone Call,1.8,1,Same city (5-20 km),False,True,0
+ENQ-01965,2026-03-22,JEE,Google Ads,7.8,2,Other city (>50 km),False,True,0
+ENQ-01966,2026-08-15,Board Exams (Class 11-12),Instagram,3.4,3,Outskirts (20-50 km),False,False,0
+ENQ-01967,2026-06-19,JEE,Education Fair,2.1,3,Outskirts (20-50 km),False,False,0
+ENQ-01968,2026-08-02,CA Foundation,Phone Call,3.5,3,Same city (5-20 km),True,False,0
+ENQ-01969,2026-05-28,IELTS,Website Form,1.6,1,Local (<5 km),True,False,1
+ENQ-01970,2026-07-15,Foundation (Class 8-10),Instagram,1.7,1,Same city (5-20 km),True,True,1
+ENQ-01971,2026-04-21,JEE,Facebook,2.2,2,Same city (5-20 km),False,False,0
+ENQ-01972,2026-02-19,Board Exams (Class 11-12),Walk-in,0.0,1,Same city (5-20 km),True,False,1
+ENQ-01973,2026-07-30,Board Exams (Class 11-12),Google Ads,2.2,3,Same city (5-20 km),False,False,0
+ENQ-01974,2026-06-17,NEET,Walk-in,0.0,0,Same city (5-20 km),True,True,1
+ENQ-01975,2026-05-02,Board Exams (Class 11-12),Google Ads,37.1,7,Same city (5-20 km),False,True,0
+ENQ-01976,2026-11-02,JEE,Google Ads,17.5,3,Local (<5 km),False,True,0
+ENQ-01977,2026-04-18,JEE,Phone Call,0.2,1,Same city (5-20 km),True,False,0
+ENQ-01978,2026-09-19,UPSC,Education Fair,12.0,2,Local (<5 km),True,False,0
+ENQ-01979,2026-01-17,NEET,Walk-in,0.0,3,Same city (5-20 km),True,True,0
+ENQ-01980,2026-11-13,NEET,Instagram,8.3,0,Other city (>50 km),False,False,0
+ENQ-01981,2026-11-26,JEE,Instagram,7.6,4,Outskirts (20-50 km),False,True,0
+ENQ-01982,2026-08-04,IELTS,Facebook,7.3,1,Local (<5 km),False,False,0
+ENQ-01983,2026-11-17,JEE,Google Ads,1.7,3,Local (<5 km),False,False,0
+ENQ-01984,2026-11-26,UPSC,Google Ads,2.3,1,Same city (5-20 km),False,False,0
+ENQ-01985,2026-05-30,CA Foundation,Referral,1.1,1,Same city (5-20 km),False,False,0
+ENQ-01986,2026-05-02,JEE,Phone Call,2.5,1,Outskirts (20-50 km),False,False,0
+ENQ-01987,2026-10-30,JEE,Website Form,21.0,3,Other city (>50 km),True,True,0
+ENQ-01988,2026-10-13,NEET,Instagram,6.8,3,Same city (5-20 km),False,True,0
+ENQ-01989,2026-11-11,JEE,Website Form,17.7,1,Same city (5-20 km),False,False,0
+ENQ-01990,2026-03-01,NEET,Walk-in,0.0,2,Same city (5-20 km),False,True,0
+ENQ-01991,2026-09-15,Board Exams (Class 11-12),Instagram,6.3,2,Outskirts (20-50 km),True,True,0
+ENQ-01992,2026-06-11,JEE,Website Form,4.2,1,Outskirts (20-50 km),False,False,0
+ENQ-01993,2026-02-21,UPSC,Walk-in,0.0,1,Local (<5 km),True,True,1
+ENQ-01994,2026-08-02,NEET,Website Form,5.0,4,Same city (5-20 km),False,False,0
+ENQ-01995,2026-09-11,IELTS,Education Fair,12.3,3,Same city (5-20 km),True,False,0
+ENQ-01996,2026-04-30,Foundation (Class 8-10),Website Form,1.6,2,Local (<5 km),False,False,0
+ENQ-01997,2026-03-18,CA Foundation,Instagram,2.4,4,Same city (5-20 km),False,False,0
+ENQ-01998,2026-04-14,IELTS,Website Form,13.3,2,Local (<5 km),True,True,0
+ENQ-01999,2026-06-16,JEE,Referral,2.5,2,Same city (5-20 km),False,False,0
+ENQ-02000,2026-08-03,NEET,Facebook,5.6,5,Outskirts (20-50 km),False,True,0

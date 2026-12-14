@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Scoring</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232a78d6'/><path d='M8 22l5-6 4 3 7-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f5f2; --surface: #ffffff; --surface-2: #f9f9f7; --hover: #f3f2ee;
+  --ink: #0b0b0b; --ink-2: #52514e; --muted: #6b6a66;
+  --line: #e6e4de; --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,.10);
+  --accent: #2a78d6; --accent-ink: #1c5cab; --accent-bg: #e8f1fc; --on-accent: #ffffff;
+  --pos: #2a78d6; --neg: #e34948; --s1: #2a78d6; --s2: #eb6834;
+  --high: #0ca30c; --high-ink: #006300; --high-bg: #e5f4e5;
+  --med: #fab219;  --med-ink: #7a5000;  --med-bg: #fdf2d9;
+  --low: #a9a7a0;  --low-ink: #52514e;  --low-bg: #eeede9;
+  --bad: #d03b3b; --bad-bg: #fbe9e9; --good-ink: #006300;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.06);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,.18);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --surface-2: #222220; --hover: #262624;
+    --ink: #f0efec; --ink-2: #c3c2b7; --muted: #a3a29c;
+    --line: #2c2c2a; --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10);
+    --accent: #3987e5; --accent-ink: #86b6ef; --accent-bg: #16263b; --on-accent: #ffffff;
+    --pos: #3987e5; --neg: #e66767; --s1: #3987e5; --s2: #d95926;
+    --high: #0ca30c; --high-ink: #5fd35f; --high-bg: #142b14;
+    --med: #fab219;  --med-ink: #fab219;  --med-bg: #33280e;
+    --low: #6b6a66;  --low-ink: #c3c2b7;  --low-bg: #2a2a27;
+    --bad: #e66767; --bad-bg: #3a1a1a; --good-ink: #5fd35f;
+    --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-lg: 0 8px 40px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --surface-2: #222220; --hover: #262624;
+  --ink: #f0efec; --ink-2: #c3c2b7; --muted: #a3a29c;
+  --line: #2c2c2a; --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,.10);
+  --accent: #3987e5; --accent-ink: #86b6ef; --accent-bg: #16263b; --on-accent: #ffffff;
+  --pos: #3987e5; --neg: #e66767; --s1: #3987e5; --s2: #d95926;
+  --high: #0ca30c; --high-ink: #5fd35f; --high-bg: #142b14;
+  --med: #fab219;  --med-ink: #fab219;  --med-bg: #33280e;
+  --low: #6b6a66;  --low-ink: #c3c2b7;  --low-bg: #2a2a27;
+  --bad: #e66767; --bad-bg: #3a1a1a; --good-ink: #5fd35f;
+  --shadow: 0 1px 2px rgba(0,0,0,.4); --shadow-lg: 0 8px 40px rgba(0,0,0,.6);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--page); color: var(--ink); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--accent-ink); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+svg.i { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- top bar ---------- */
+.topbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+.topbar-in { max-width: 1240px; margin: 0 auto; padding: 0 16px; height: 56px; display: flex; align-items: center; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.brand small { display: block; font-weight: 500; font-size: 11.5px; color: var(--muted); margin-top: -3px; }
+.tabs { display: flex; gap: 2px; height: 100%; }
+.tab { background: none; border: 0; padding: 0 12px; cursor: pointer; color: var(--ink-2); font-weight: 600; border-bottom: 2px solid transparent; display: flex; align-items: center; gap: 6px; text-decoration: none; font-size: 13.5px; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tab { white-space: nowrap; }
+.t-short { display: none; }
+.top-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--low); }
+.dot.on { background: var(--high); }
+.icon-btn { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; color: var(--ink-2); }
+.icon-btn:hover { background: var(--hover); color: var(--ink); }
+
+/* ---------- layout ---------- */
+main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; }
+.page-head { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.page-head h1 { font-size: 22px; line-height: 1.2; margin: 0 0 4px; letter-spacing: -.01em; }
+.page-head p { margin: 0; color: var(--muted); }
+.page-head .actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 600; font-size: 13.5px; white-space: nowrap; color: var(--ink); }
+.btn:hover { background: var(--hover); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { border-color: transparent; background: transparent; color: var(--ink-2); }
+.btn.ghost:hover { background: var(--hover); color: var(--ink); }
+.btn.sm { height: 30px; padding: 0 10px; font-size: 12.5px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+
+/* ---------- banner ---------- */
+.banner { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; background: var(--accent-bg); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.banner.warn { background: var(--med-bg); border-color: color-mix(in srgb, var(--med) 45%, transparent); }
+.banner .grow { flex: 1; min-width: 0; }
+.banner b { display: block; }
+.banner ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); max-height: 160px; overflow: auto; }
+
+/* ---------- KPI tiles ---------- */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile { text-align: left; padding: 14px 16px; position: relative; cursor: default; }
+button.tile { cursor: pointer; font: inherit; color: inherit; }
+button.tile:hover { border-color: var(--axis); }
+.tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+.tile .lbl { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.tile .val { font-size: 28px; font-weight: 700; line-height: 1.15; margin-top: 6px; letter-spacing: -.02em; }
+.tile .cap { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.sw.High { background: var(--high); } .sw.Medium { background: var(--med); } .sw.Low { background: var(--low); }
+
+/* ---------- toolbar ---------- */
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px; border-bottom: 1px solid var(--line); }
+.search { position: relative; flex: 1 1 220px; min-width: 180px; }
+.search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+
+.field, .toolbar select, .search input { height: 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); padding: 0 10px; }
+.toolbar select { padding-right: 6px; max-width: 190px; }
+.search input.field, .search input { width: 100%; padding-left: 34px; }
+.count { color: var(--muted); font-size: 12.5px; margin-left: auto; white-space: nowrap; padding: 0 4px; }
+
+/* ---------- table ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--surface-2); }
+td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--hover); }
+tbody tr:last-child td { border-bottom: 0; }
+td.rank { color: var(--muted); font-variant-numeric: tabular-nums; width: 36px; font-size: 12.5px; }
+.score-cell { display: flex; align-items: center; gap: 10px; min-width: 110px; }
+.score-num { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; width: 30px; text-align: right; }
+.meter { width: 56px; height: 6px; border-radius: 3px; background: var(--grid); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 3px; }
+.meter i.High { background: var(--high); } .meter i.Medium { background: var(--med); } .meter i.Low { background: var(--low); }
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.pill.High { background: var(--high-bg); color: var(--high-ink); }
+.pill.Medium { background: var(--med-bg); color: var(--med-ink); }
+.pill.Low { background: var(--low-bg); color: var(--low-ink); }
+.eid { font-weight: 700; }
+.sub { color: var(--muted); font-size: 12.5px; }
+.tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 3px; }
+.tag { font-size: 11.5px; padding: 0 7px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; }
+.tag.yes { color: var(--good-ink); border-color: color-mix(in srgb, var(--high) 35%, transparent); background: var(--high-bg); }
+.why { font-size: 13px; color: var(--ink-2); max-width: 300px; }
+.why .arrow { font-weight: 700; }
+.up { color: var(--pos); } .down { color: var(--neg); }
+.action { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; white-space: nowrap; }
+.action .ico { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; flex: none; }
+.a-call_today .ico { background: var(--high-bg); color: var(--high-ink); }
+.a-send_fee_details .ico { background: var(--accent-bg); color: var(--accent-ink); }
+.a-follow_up_in_3_days .ico { background: var(--med-bg); color: var(--med-ink); }
+.a-move_to_nurture .ico { background: var(--low-bg); color: var(--low-ink); }
+td.chev { color: var(--muted); width: 28px; }
+.empty { padding: 48px 16px; text-align: center; color: var(--muted); }
+.empty b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+.skel { height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--grid), var(--hover), var(--grid)); background-size: 200% 100%; animation: sh 1.2s infinite; }
+@keyframes sh { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } * { transition: none !important; } }
+
+/* ---------- drawer ---------- */
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
+.scrim.open { opacity: 1; pointer-events: auto; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); background: var(--surface); border-left: 1px solid var(--line); box-shadow: var(--shadow-lg); transform: translateX(100%); transition: transform .25s ease; z-index: 50; display: flex; flex-direction: column; }
+.drawer.open { transform: none; }
+.d-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.d-head h2 { font-size: 16px; margin: 0; }
+.d-score { display: flex; align-items: center; gap: 8px; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.d-score.show { opacity: 1; }
+.d-score b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.stale { font-size: 12px; color: var(--med-ink); background: var(--med-bg); padding: 6px 10px; border-radius: 8px; margin-bottom: 8px; display: flex; gap: 6px; align-items: center; }
+.d-body { overflow-y: auto; padding: 18px; flex: 1; }
+.d-sec { margin-bottom: 22px; }
+.d-sec h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+.d-sec h3 .r { margin-left: auto; text-transform: none; letter-spacing: 0; }
+.bigscore { display: flex; align-items: center; gap: 14px; }
+.bigscore .n { font-size: 52px; font-weight: 750; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.bigscore .meta { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+.delta { font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+.delta.pos { background: var(--accent-bg); color: var(--accent-ink); }
+.delta.neg { background: var(--bad-bg); color: var(--bad); }
+.gauge { position: relative; margin-top: 16px; height: 10px; border-radius: 5px; display: flex; overflow: hidden; }
+.gauge span { height: 100%; }
+.gauge-wrap { position: relative; }
+.gauge-mark { position: absolute; top: 10px; width: 3px; height: 18px; border-radius: 2px; background: var(--ink); transform: translateX(-50%); box-shadow: 0 0 0 2px var(--surface); transition: left .3s; }
+.gauge-scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 6px; position: relative; height: 14px; }
+.gauge-scale span { position: absolute; transform: translateX(-50%); }
+.next { display: flex; gap: 12px; padding: 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); }
+.next .ico { width: 36px; height: 36px; border-radius: 9px; }
+.next b { display: block; font-size: 15px; }
+.next p { margin: 2px 0 0; color: var(--ink-2); font-size: 13.5px; }
+.reason { display: grid; grid-template-columns: 1fr 120px 42px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
+.reason:last-child { border-bottom: 0; }
+.rbar { height: 8px; background: var(--grid); border-radius: 4px; position: relative; }
+.rbar i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+.rbar::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--axis); }
+.rpts { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.warnbox { padding: 10px 12px; border-radius: 8px; background: var(--med-bg); color: var(--ink); font-size: 13px; display: flex; gap: 8px; }
+.msg { padding: 12px 14px; border-radius: 12px 12px 12px 4px; background: var(--surface-2); border: 1px solid var(--line); font-size: 14px; white-space: pre-wrap; }
+.msg-meta { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.form .full { grid-column: 1 / -1; }
+.form .field { width: 100%; }
+.switch { display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); cursor: pointer; }
+.switch input { appearance: none; width: 34px; height: 20px; border-radius: 10px; background: var(--axis); position: relative; cursor: pointer; transition: background .15s; flex: none; margin: 0; }
+.switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.switch input:checked { background: var(--accent); }
+.switch input:checked::after { transform: translateX(14px); }
+.err { color: var(--bad); font-size: 13px; margin-top: 8px; }
+.is-stale { opacity: .45; }
+.field[aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad-bg); }
+
+/* ---------- insights ---------- */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.chart-card { padding: 18px; }
+.chart-card h2 { font-size: 15px; margin: 0 0 2px; }
+.chart-card > p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+.legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--ink-2); margin-bottom: 8px; flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lg-bar { width: 12px; height: 10px; border-radius: 3px 3px 0 0; }
+.lg-dot { width: 9px; height: 9px; border-radius: 50%; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { fill: var(--muted); font-size: 11px; }
+.chart .lab { fill: var(--ink-2); font-size: 12px; }
+.hero { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.hero .big { font-size: 40px; font-weight: 750; letter-spacing: -.03em; }
+.mini-table { width: 100%; font-size: 13px; }
+.mini-table td, .mini-table th { padding: 7px 8px; }
+.mini-table tbody tr { cursor: default; }
+.mini-table tbody tr:hover { background: none; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pass { color: var(--good-ink); font-weight: 700; }
+.fail { color: var(--bad); font-weight: 700; }
+details.more summary { cursor: pointer; font-size: 13px; color: var(--accent-ink); font-weight: 600; margin-top: 10px; }
+.note { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+.note b { color: var(--ink); }
+
+#tip { position: fixed; z-index: 60; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-lg); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; opacity: 0; transition: opacity .1s; max-width: 260px; }
+#tip b { display: block; margin-bottom: 2px; }
+#tip .row { display: flex; align-items: center; gap: 6px; color: var(--ink-2); }
+
+.toast-area { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 70; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.toast { background: var(--ink); color: var(--page); padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); animation: tin .2s ease; }
+.toast.bad { background: var(--bad); color: #fff; }
+@keyframes tin { from { opacity: 0; transform: translateY(6px); } }
+.dropzone { position: fixed; inset: 0; z-index: 80; background: color-mix(in srgb, var(--accent) 14%, transparent); border: 3px dashed var(--accent); display: none; place-items: center; font-size: 20px; font-weight: 700; color: var(--accent-ink); }
+.dropzone.on { display: grid; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid2 { grid-template-columns: 1fr; }
+  .chip.model { display: none; }
+}
+@media (max-width: 720px) {
+  .topbar-in { gap: 10px; }
+  .brand small { display: none; }
+  .t-long { display: none; } .t-short { display: inline; }
+  .brand > div { display: none; }
+  .tab { padding: 0 8px; }
+  .chip.model { display: none; }
+  .chip.ai { display: none; }
+  .page-head .actions { margin-left: 0; width: 100%; }
+  .page-head .actions .btn { flex: 1; justify-content: center; padding: 0 8px; }
+  .toolbar select { flex: 1 1 40%; max-width: none; }
+  .count { width: 100%; margin: 0; }
+  thead { display: none; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tbody tr { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 12px; border-bottom: 1px solid var(--line); }
+  td { border: 0; padding: 0; }
+  td.rank, td.chev, td.why-cell { display: none; }
+  td.score { grid-row: span 3; }
+  .score-cell { flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+  .score-num { text-align: left; }
+  .form { grid-template-columns: 1fr; }
+  .reason { grid-template-columns: 1fr 70px 38px; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 4 3 5-7"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M8 22l5-6 4 3 7-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>Lead Scoring<small>Coaching institute enquiries</small></div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" id="tab-list" aria-controls="view-list" aria-selected="true" data-view="list"><svg class="i"><use href="#i-list"/></svg><span>Call list</span></button>
+      <button class="tab" role="tab" id="tab-insights" aria-controls="view-insights" aria-selected="false" data-view="insights"><svg class="i"><use href="#i-chart"/></svg><span class="t-long">Model insights</span><span class="t-short">Insights</span></button>
+      <a class="tab" href="/docs" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg><span>API</span></a>
+    </nav>
+    <div class="top-right">
+      <span class="chip model" id="chip-model"><span class="dot"></span>Model …</span>
+      <span class="chip ai" id="chip-ai" title="Optional AI-written WhatsApp messages"><span class="dot"></span>AI messages</span>
+      <button class="icon-btn" id="theme-btn" aria-label="Theme"><svg class="i"><use href="#i-auto"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ======================= CALL LIST ======================= -->
+  <section id="view-list" role="tabpanel" aria-labelledby="tab-list">
+    <div class="page-head">
+      <div>
+        <h1>Who to call first</h1>
+        <p id="source-line">Loading enquiries…</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btn-upload"><svg class="i"><use href="#i-upload"/></svg>Upload CSV</button>
+        <button class="btn" id="btn-export"><svg class="i"><use href="#i-download"/></svg>Export</button>
+        <button class="btn primary" id="btn-new"><svg class="i"><use href="#i-plus"/></svg>New enquiry</button>
+        <input type="file" id="file" accept=".csv,text/csv" hidden>
+      </div>
+    </div>
+
+    <div id="banner"></div>
+
+    <div class="tiles" id="tiles"></div>
+
+    <div class="card">
+      <div class="toolbar">
+        <label class="search"><span class="sr-only">Search</span><svg class="i"><use href="#i-search"/></svg>
+          <input id="q" type="search" placeholder="Search ID, course, source, location…" autocomplete="off"></label>
+        <select id="f-course" aria-label="Filter by course"><option value="">All courses</option></select>
+        <select id="f-source" aria-label="Filter by source"><option value="">All sources</option></select>
+        <select id="f-action" aria-label="Filter by next action"><option value="">All actions</option></select>
+        <select id="sort" aria-label="Sort">
+          <option value="score-desc">Highest score first</option>
+          <option value="score-asc">Lowest score first</option>
+          <option value="date-desc">Newest enquiry first</option>
+          <option value="rt-asc">Fastest reply first</option>
+        </select>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>#</th><th>Score</th><th>Enquiry</th><th>Main reason</th><th>Next action</th><th></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= INSIGHTS ======================= -->
+  <section id="view-insights" role="tabpanel" aria-labelledby="tab-insights" hidden>
+    <div class="page-head">
+      <div>
+        <h1>How good is the model?</h1>
+        <p id="ins-sub">Measured on 400 enquiries the model never saw during training.</p>
+      </div>
+    </div>
+    <div class="tiles" id="ins-tiles"></div>
+    <div class="grid2">
+      <div class="col">
+      <div class="card chart-card">
+        <h2>Is the score honest?</h2>
+        <p>Test enquiries split into 10 equal groups by score. If the score is honest, a group scored ~45 should join ~45% of the time.</p>
+        <div class="legend"><span><i class="lg-bar" style="background:var(--s1)"></i>Actually joined</span><span><i class="lg-dot" style="background:var(--s2)"></i>Average score in group</span></div>
+        <div class="chart" id="chart-cal"></div>
+        <details class="more"><summary>View as table</summary><div id="tbl-cal"></div></details>
+      </div>
+      <div class="card chart-card">
+        <h2>Evaluation set</h2>
+        <p>Hand-written cases with the expected answer fixed before the model was run.</p>
+        <div id="eval-box"></div>
+      </div>
+      </div>
+      <div class="col">
+      <div class="card chart-card">
+        <h2>What drives the score</h2>
+        <p>Effect of each value on an average enquiry's score (points). Same weights the model uses for every reason it gives.</p>
+        <div class="legend"><span><i class="lg-bar" style="background:var(--pos);border-radius:3px"></i>Raises score</span><span><i class="lg-bar" style="background:var(--neg);border-radius:3px"></i>Lowers score</span></div>
+        <div class="chart" id="chart-drv"></div>
+      </div>
+      <div class="card chart-card">
+        <h2>Model choice &amp; cost</h2>
+        <p>Two models compared with 5-fold cross-validation on the training data.</p>
+        <div id="model-box"></div>
+      </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ======================= DRAWER ======================= -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
+  <div class="d-head">
+    <div style="flex:1;min-width:0">
+      <h2 id="d-title">Enquiry</h2>
+      <div class="sub" id="d-sub"></div>
+    </div>
+    <div id="d-score" class="d-score" aria-live="polite"></div>
+    <button class="icon-btn" id="d-close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="d-body" id="d-body"></div>
+</aside>
+
+<div id="tip" role="tooltip"></div>
+<div class="toast-area" id="toasts" aria-live="polite"></div>
+<div class="dropzone" id="dropzone">Drop your CSV to score it</div>
+
+<script>
+"use strict";
+/* ---------------------------------------------------------------- constants */
+const OPTIONS = {
+  course: ["JEE","NEET","Foundation (Class 8-10)","Board Exams (Class 11-12)","CA Foundation","UPSC","IELTS"],
+  source: ["Walk-in","Referral","Website Form","Google Ads","Instagram","Facebook","Education Fair","Phone Call"],
+  location: ["Local (<5 km)","Same city (5-20 km)","Outskirts (20-50 km)","Other city (>50 km)"],
+};
+const ACTIONS = {
+  call_today: { label: "Call today", icon: "i-phone" },
+  send_fee_details: { label: "Send fee details", icon: "i-file" },
+  follow_up_in_3_days: { label: "Follow up in 3 days", icon: "i-clock" },
+  move_to_nurture: { label: "Move to nurture list", icon: "i-mail" },
+};
+const BANDS = [
+  { key: "High", label: "Call today", cap: "Score 60 or more" },
+  { key: "Medium", label: "Warm leads", cap: "Score 30 to 59" },
+  { key: "Low", label: "Low priority", cap: "Score under 30" },
+];
+const FIELDS = ["enquiry_id","course","source","response_time_hours","num_follow_ups","location","attended_demo","asked_about_fees"];
+
+/* ---------------------------------------------------------------- helpers */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon = (id, cls = "i") => `<svg class="${cls}"><use href="#${id}"/></svg>`;
+const fmtH = h => h === 0 ? "in person" : h < 1 ? `${Math.round(h * 60)} min` : h < 48 ? `${+h.toFixed(1)} h` : `${+(h / 24).toFixed(1)} days`;
+const pct = x => `${Math.round(x * 100)}%`;
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+
+function toast(text, bad = false) {
+  const el = document.createElement("div");
+  el.className = "toast" + (bad ? " bad" : "");
+  el.textContent = text;
+  $("#toasts").appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, opts);
+  let body = null;
+  try { body = await res.json(); } catch {}
+  if (!res.ok) {
+    let msg = `Request failed (${res.status})`;
+    if (body?.detail) msg = typeof body.detail === "string" ? body.detail
+      : body.detail.map(d => `${(d.loc || []).slice(1).join(".") || "input"}: ${d.msg}`).join("; ");
+    const err = new Error(msg); err.status = res.status; throw err;
+  }
+  return body;
+}
+
+function actionHtml(code, withLabel = true) {
+  const a = ACTIONS[code];
+  return `<span class="action a-${code}"><span class="ico">${icon(a.icon)}</span>${withLabel ? esc(a.label) : ""}</span>`;
+}
+
+/* ---------------------------------------------------------------- theme */
+const THEMES = ["system", "light", "dark"];
+let theme = store.get("theme") || "system";
+function applyTheme() {
+  if (theme === "system") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", theme);
+  const ic = { system: "i-auto", light: "i-sun", dark: "i-moon" }[theme];
+  $("#theme-btn").innerHTML = icon(ic);
+  $("#theme-btn").setAttribute("aria-label", `Theme: ${theme}. Click to change.`);
+  $("#theme-btn").title = `Theme: ${theme}`;
+  if (insightsData) renderCharts();
+}
+$("#theme-btn").onclick = () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % 3]; store.set("theme", theme); applyTheme(); };
+
+/* ---------------------------------------------------------------- tabs */
+function showView(v) {
+  document.querySelectorAll(".tab[data-view]").forEach(t => t.setAttribute("aria-selected", t.dataset.view === v));
+  $("#view-list").hidden = v !== "list";
+  $("#view-insights").hidden = v !== "insights";
+  window.scrollTo(0, 0);
+  if (v === "insights") loadInsights();
+  history.replaceState(null, "", v === "list" ? "#" : "#insights");
+}
+document.querySelectorAll(".tab[data-view]").forEach(t => t.onclick = () => showView(t.dataset.view));
+
+/* ---------------------------------------------------------------- state */
+const state = { rows: [], source: "sample", fileName: "", errors: [], band: "", q: "", course: "", src: "", action: "", sort: "score-desc" };
+
+for (const [sel, vals] of [["#f-course", OPTIONS.course], ["#f-source", OPTIONS.source]])
+  $(sel).insertAdjacentHTML("beforeend", vals.map(v => `<option>${esc(v)}</option>`).join(""));
+$("#f-action").insertAdjacentHTML("beforeend", Object.entries(ACTIONS).map(([k, a]) => `<option value="${k}">${a.label}</option>`).join(""));
+
+$("#q").oninput = e => { state.q = e.target.value.trim().toLowerCase(); renderList(); };
+$("#f-course").onchange = e => { state.course = e.target.value; renderList(); };
+$("#f-source").onchange = e => { state.src = e.target.value; renderList(); };
+$("#f-action").onchange = e => { state.action = e.target.value; renderList(); };
+$("#sort").onchange = e => { state.sort = e.target.value; renderList(); };
+
+function filtered() {
+  const r = state.rows.filter(x =>
+    (!state.band || x.band === state.band) &&
+    (!state.course || x.course === state.course) &&
+    (!state.src || x.source === state.src) &&
+    (!state.action || x.next_action.code === state.action) &&
+    (!state.q || [x.enquiry_id, x.course, x.source, x.location, x.next_action.label].join(" ").toLowerCase().includes(state.q)));
+  const cmp = {
+    "score-desc": (a, b) => b.score - a.score,
+    "score-asc": (a, b) => a.score - b.score,
+    "date-desc": (a, b) => String(b.enquiry_date || "").localeCompare(String(a.enquiry_date || "")) || b.score - a.score,
+    "rt-asc": (a, b) => a.response_time_hours - b.response_time_hours || b.score - a.score,
+  }[state.sort];
+  return r.sort(cmp);
+}
+
+/* ---------------------------------------------------------------- render list */
+function renderTiles() {
+  const c = { High: 0, Medium: 0, Low: 0 };
+  state.rows.forEach(r => c[r.band]++);
+  const expected = state.rows.reduce((s, r) => s + r.score / 100, 0);
+  $("#tiles").innerHTML = BANDS.map(b => `
+    <button class="card tile" aria-pressed="${state.band === b.key}" data-band="${b.key}">
+      <div class="lbl"><span class="sw ${b.key}"></span>${b.label}</div>
+      <div class="val">${c[b.key]}</div>
+      <div class="cap">${b.cap}${state.band === b.key ? " · click to clear" : ""}</div>
+    </button>`).join("") + `
+    <div class="card tile">
+      <div class="lbl">Expected admissions</div>
+      <div class="val">≈ ${Math.round(expected)}</div>
+      <div class="cap">of ${state.rows.length} enquiries (sum of scores)</div>
+    </div>`;
+  document.querySelectorAll(".tile[data-band]").forEach(t => t.onclick = () => {
+    state.band = state.band === t.dataset.band ? "" : t.dataset.band; renderTiles(); renderList();
+  });
+}
+
+function renderList() {
+  const rows = filtered();
+  const active = state.band || state.q || state.course || state.src || state.action;
+  $("#count").innerHTML = `${rows.length} of ${state.rows.length}` +
+    (active ? ` · <a href="#" id="clear">clear filters</a>` : "");
+  if (active) $("#clear").onclick = e => { e.preventDefault(); clearFilters(); };
+
+  if (!rows.length) {
+    $("#rows").innerHTML = `<tr><td colspan="6"><div class="empty"><b>No enquiries match</b>Try a different search or <a href="#" id="clear2">clear the filters</a>.</div></td></tr>`;
+    const c2 = $("#clear2"); if (c2) c2.onclick = e => { e.preventDefault(); clearFilters(); };
+    return;
+  }
+  $("#rows").innerHTML = rows.map((r, i) => {
+    const top = r.reasons[0];
+    return `<tr tabindex="0" data-id="${esc(r.enquiry_id)}" aria-label="${esc(r.enquiry_id)}, score ${r.score}, ${esc(r.next_action.label)}">
+      <td class="rank">${i + 1}</td>
+      <td class="score"><div class="score-cell"><span class="score-num">${r.score}</span><span class="meter"><i class="${r.band}" style="width:${r.score}%"></i></span></div></td>
+      <td><div><span class="eid">${esc(r.enquiry_id)}</span> <span class="pill ${r.band}">${r.band}</span></div>
+        <div class="sub">${esc(r.course)} · ${esc(r.source)} · ${esc(r.location.replace(/ \(.*\)/, ""))}</div>
+        <div class="tags"><span class="tag">replied ${fmtH(r.response_time_hours)}</span><span class="tag">${r.num_follow_ups} follow-up${r.num_follow_ups === 1 ? "" : "s"}</span>${r.attended_demo ? `<span class="tag yes">✓ demo</span>` : ""}${r.asked_about_fees ? `<span class="tag yes">✓ asked fees</span>` : ""}</div></td>
+      <td class="why-cell"><div class="why"><span class="arrow ${top.direction === "raises" ? "up" : "down"}">${top.direction === "raises" ? "▲" : "▼"}</span> ${esc(top.text)}</div></td>
+      <td>${actionHtml(r.next_action.code)}</td>
+      <td class="chev">${icon("i-chev")}</td></tr>`;
+  }).join("");
+  document.querySelectorAll("#rows tr[data-id]").forEach(tr => {
+    const open = () => openDrawer(state.rows.find(r => String(r.enquiry_id) === tr.dataset.id), tr);
+    tr.onclick = open;
+    tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } };
+  });
+}
+
+function clearFilters() {
+  Object.assign(state, { band: "", q: "", course: "", src: "", action: "" });
+  $("#q").value = ""; $("#f-course").value = ""; $("#f-source").value = ""; $("#f-action").value = "";
+  renderTiles(); renderList();
+}
+
+function renderSourceLine() {
+  const n = state.rows.length;
+  if (state.source === "sample") {
+    $("#source-line").textContent = `${n} sample enquiries, scored and ranked. Upload your own CSV to score real leads.`;
+  } else {
+    $("#source-line").innerHTML = `${n} enquiries from <b>${esc(state.fileName)}</b> · <a href="#" id="back-sample">back to sample data</a>`;
+    $("#back-sample").onclick = e => { e.preventDefault(); loadSample(); };
+  }
+  const errs = state.errors;
+  $("#banner").innerHTML = errs.length ? `
+    <div class="banner warn" role="status">${icon("i-alert")}
+      <div class="grow"><b>${errs.length} row${errs.length === 1 ? "" : "s"} skipped because of invalid data. The rest were scored.</b>
+        <ul>${errs.slice(0, 50).map(e => `<li>Row ${e.row} (${esc(e.enquiry_id)}): ${e.errors.map(esc).join("; ")}</li>`).join("")}</ul></div>
+      <button class="icon-btn" aria-label="Dismiss" id="dismiss">${icon("i-x")}</button></div>` : "";
+  if (errs.length) $("#dismiss").onclick = () => { $("#banner").innerHTML = ""; };
+}
+
+function skeleton() {
+  $("#rows").innerHTML = Array.from({ length: 6 }, () => `<tr><td colspan="6"><div class="skel" style="width:${40 + Math.random() * 50}%"></div></td></tr>`).join("");
+}
+
+async function loadSample() {
+  skeleton();
+  try {
+    const d = await api("/api/enquiries");
+    Object.assign(state, { rows: d.rows, errors: d.errors, source: "sample", fileName: "" });
+    renderSourceLine(); clearFilters();
+  } catch (e) {
+    $("#rows").innerHTML = `<tr><td colspan="6"><div class="empty"><b>Could not load enquiries</b>${esc(e.message)}</div></td></tr>`;
+    $("#source-line").textContent = "The API is not reachable.";
+  }
+}
+
+/* ---------------------------------------------------------------- CSV upload / export */
+$("#btn-upload").onclick = () => $("#file").click();
+$("#file").onchange = e => { if (e.target.files[0]) uploadCsv(e.target.files[0]); e.target.value = ""; };
+
+async function uploadCsv(file) {
+  if (!/\.csv$/i.test(file.name) && file.type !== "text/csv") return toast("Please choose a .csv file", true);
+  if (file.size > 2_000_000) return toast("File is larger than 2 MB", true);
+  skeleton();
+  try {
+    const d = await api("/score/csv", { method: "POST", headers: { "Content-Type": "text/csv" }, body: await file.text() });
+    Object.assign(state, { rows: d.rows, errors: d.errors, source: "upload", fileName: file.name });
+    renderSourceLine(); clearFilters();
+    toast(`Scored ${d.scored} of ${d.total} rows`);
+  } catch (e) {
+    toast(e.message, true);
+    renderList();
+  }
+}
+
+let dragDepth = 0;
+window.addEventListener("dragenter", e => { if ([...e.dataTransfer.types].includes("Files")) { dragDepth++; $("#dropzone").classList.add("on"); } });
+window.addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth = 0; $("#dropzone").classList.remove("on"); } });
+window.addEventListener("dragover", e => e.preventDefault());
+window.addEventListener("drop", e => {
+  e.preventDefault(); dragDepth = 0; $("#dropzone").classList.remove("on");
+  const f = e.dataTransfer.files[0]; if (f) { showView("list"); uploadCsv(f); }
+});
+
+function csvCell(v) { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
+$("#btn-export").onclick = () => {
+  const rows = filtered();
+  if (!rows.length) return toast("Nothing to export", true);
+  const head = ["rank","enquiry_id","score","band","next_action","action_detail","reason_1","reason_2","reason_3", ...FIELDS.slice(1), "enquiry_date"];
+  const lines = [head.join(",")].concat(rows.map((r, i) => [
+    i + 1, r.enquiry_id, r.score, r.band, r.next_action.label, r.next_action.detail,
+    ...[0, 1, 2].map(k => r.reasons[k] ? `${r.reasons[k].impact_points > 0 ? "+" : ""}${r.reasons[k].impact_points} ${r.reasons[k].text}` : ""),
+    ...FIELDS.slice(1).map(f => r[f]), r.enquiry_date ?? "",
+  ].map(csvCell).join(",")));
+  const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: `call-list-${new Date().toISOString().slice(0, 10)}.csv` });
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  toast(`Exported ${rows.length} enquiries`);
+};
+
+/* ---------------------------------------------------------------- drawer */
+let drawer = null; // { input, original, current, returnFocus }
+$("#btn-new").onclick = () => openDrawer(null, $("#btn-new"));
+$("#d-close").onclick = closeDrawer;
+$("#scrim").onclick = closeDrawer;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && drawer) closeDrawer(); });
+
+async function openDrawer(row, returnFocus) {
+  const isNew = !row;
+  const input = isNew
+    ? { enquiry_id: "", course: "NEET", source: "Instagram", response_time_hours: 2, num_follow_ups: 1, location: "Same city (5-20 km)", attended_demo: false, asked_about_fees: false }
+    : Object.fromEntries(FIELDS.map(f => [f, row[f]]));
+  drawer = { isNew, input, original: null, current: null, message: null, returnFocus, date: row?.enquiry_date };
+  $("#d-title").textContent = isNew ? "Score a new enquiry" : row.enquiry_id;
+  $("#d-sub").textContent = isNew ? "Fill in the details; the score updates as you type." : (row.enquiry_date ? `Enquired on ${row.enquiry_date}` : "Uploaded enquiry");
+  $("#d-body").innerHTML = `<div class="skel" style="height:60px;margin-bottom:16px"></div><div class="skel" style="height:120px"></div>`;
+  $("#drawer").classList.add("open"); $("#scrim").classList.add("open");
+  $("#drawer").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => $("#d-close").focus(), 50);
+  await rescore(true);
+}
+
+function closeDrawer() {
+  $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open");
+  $("#drawer").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  const f = drawer?.returnFocus; drawer = null;
+  if (f && document.contains(f)) f.focus();
+}
+
+function payload() {
+  const p = { ...drawer.input };
+  if (!p.enquiry_id) delete p.enquiry_id;
+  p.response_time_hours = Number(p.response_time_hours);
+  p.num_follow_ups = Number(p.num_follow_ups);
+  return p;
+}
+
+let rescoreTimer = null, rescoreSeq = 0;
+// The message depends on these inputs only; if they change, the message is out of date.
+const msgKey = r => JSON.stringify([drawer.input.course, drawer.input.source, drawer.input.attended_demo, drawer.input.asked_about_fees, r.next_action.code]);
+async function rescore(withMessage = false) {
+  const seq = ++rescoreSeq;
+  try {
+    const r = await api(`/score${withMessage ? "?include_message=true" : ""}`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload()) });
+    if (!drawer || seq !== rescoreSeq) return;
+    if (!drawer.original) drawer.original = r;
+    if (r.message) { drawer.message = r.message; drawer.msgKey = msgKey(r); }
+    drawer.current = r; drawer.error = null;
+  } catch (e) {
+    if (!drawer || seq !== rescoreSeq) return;
+    drawer.error = e.message;
+  }
+  renderDrawer();
+}
+
+function gaugeHtml(score) {
+  return `<div class="gauge-wrap">
+    <div class="gauge" aria-hidden="true"><span style="width:30%;background:var(--low-bg)"></span><span style="width:30%;background:var(--med-bg)"></span><span style="width:40%;background:var(--high-bg)"></span></div>
+    <div class="gauge-mark" style="left:${score}%" aria-hidden="true"></div>
+    <div class="gauge-scale"><span style="left:0;transform:none">0</span><span style="left:30%">30</span><span style="left:60%">60</span><span style="left:100%;transform:translateX(-100%)">100</span></div></div>`;
+}
+
+function renderDrawer() {
+  if (!drawer) return;
+  const { current: r, original: o, input, error } = drawer;
+  const scrollTop = $("#d-body").scrollTop;
+  const active = document.activeElement?.name;
+  if (!r) { $("#d-body").innerHTML = `<div class="err">${esc(error)}</div>`; return; }
+
+  const diff = o && !drawer.isNew ? r.score - o.score : 0;
+  const maxPts = Math.max(...r.reasons.map(x => Math.abs(x.impact_points)), 1);
+  const msg = drawer.message;
+  const sections = {};
+  sections.score = `
+    <div class="d-sec ${error ? "is-stale" : ""}">
+      <div class="bigscore">
+        <div class="n" aria-label="Score ${r.score} out of 100">${r.score}</div>
+        <div class="meta">
+          <span class="pill ${r.band}">${r.band} priority</span>
+          <span class="sub">${r.likely_to_join ? "Likely to join" : "Unlikely to join"} · ${r.score}% estimated chance</span>
+          ${diff ? `<span class="delta ${diff > 0 ? "pos" : "neg"}">${diff > 0 ? "+" : ""}${diff} vs original (${o.score})</span>` : ""}
+        </div>
+      </div>
+      ${gaugeHtml(r.score)}
+    </div>`;
+  sections.rest = `
+    ${error ? `<div class="warnbox" style="background:var(--bad-bg)">${icon("i-alert")}<div><b>Not re-scored:</b> ${esc(error)}</div></div><br>` : ""}
+    ${r.warnings.length ? `<div class="d-sec"><div class="warnbox">${icon("i-alert")}<div><b>Low confidence.</b> ${r.warnings.map(esc).join(" ")}</div></div></div>` : ""}
+    <div class="d-sec">
+      <h3>Next action</h3>
+      <div class="next a-${r.next_action.code}"><span class="ico" style="display:grid;place-items:center">${icon(ACTIONS[r.next_action.code].icon)}</span>
+        <div><b>${esc(r.next_action.label)}</b><p>${esc(r.next_action.detail)}</p></div></div>
+    </div>
+    <div class="d-sec">
+      <h3>Why this score <span class="r sub">points vs an average enquiry</span></h3>
+      ${r.reasons.map(x => {
+        const w = Math.abs(x.impact_points) / maxPts * 50;
+        const pos = x.direction === "raises";
+        return `<div class="reason"><div>${esc(x.text)}</div>
+          <div class="rbar" aria-hidden="true"><i style="${pos ? `left:50%;width:${w}%` : `right:50%;width:${w}%`};background:var(${pos ? "--pos" : "--neg"})"></i></div>
+          <div class="rpts ${pos ? "up" : "down"}">${x.impact_points > 0 ? "+" : ""}${x.impact_points}</div></div>`;
+      }).join("")}
+    </div>
+    <div class="d-sec">
+      <h3>Suggested message
+        <span class="r"><button class="btn sm ghost" id="regen" title="Write the message again for the current details">${icon("i-refresh")}Refresh</button>
+        <button class="btn sm" id="copy" ${msg ? "" : "disabled"}>${icon("i-copy")}Copy</button></span></h3>
+      ${msg && drawer.msgKey !== msgKey(r) ? `<div class="stale">${icon("i-alert")}Details changed. Press Refresh to rewrite the message for the new next action.</div>` : ""}
+      ${msg ? `<div class="msg">${esc(msg.text)}</div>
+      <div class="msg-meta">${msg.source === "llm"
+        ? `<span class="chip"><span class="dot on"></span>Written by AI</span><span>${msg.tokens.input + msg.tokens.output} tokens · $${msg.cost_usd.toFixed(6)}</span>`
+        : `<span class="chip"><span class="dot"></span>Safe template</span><span>${esc(msg.rejected_reason || "")}</span>`}</div>` : `<div class="sub">No message yet.</div>`}
+    </div>`;
+  sections.form = `
+    <div class="d-sec">
+      <h3>${drawer.isNew ? "Enquiry details" : "What if? Change details to re-score"}
+        ${drawer.isNew ? "" : `<span class="r"><button class="btn sm ghost" id="reset">${icon("i-refresh")}Reset</button></span>`}</h3>
+      <form class="form" id="d-form" onsubmit="return false">
+        ${drawer.isNew ? `<label class="full">Enquiry ID (optional)<input class="field" name="enquiry_id" maxlength="40" value="${esc(input.enquiry_id)}" placeholder="e.g. ENQ-2041"></label>` : ""}
+        ${["course", "source", "location"].map(f => `<label ${f === "location" ? 'class="full"' : ""}>${f[0].toUpperCase() + f.slice(1)}
+          <select class="field" name="${f}">${OPTIONS[f].map(v => `<option ${v === input[f] ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>`).join("")}
+        <label>Hours until first reply<input class="field" name="response_time_hours" type="number" min="0" max="720" step="0.5" value="${esc(input.response_time_hours)}"></label>
+        <label>Follow-ups so far<input class="field" name="num_follow_ups" type="number" min="0" max="30" step="1" value="${esc(input.num_follow_ups)}"></label>
+        <label class="switch">Attended a demo class<input type="checkbox" name="attended_demo" ${input.attended_demo ? "checked" : ""}></label>
+        <label class="switch">Asked about fees<input type="checkbox" name="asked_about_fees" ${input.asked_about_fees ? "checked" : ""}></label>
+      </form>
+    </div>`;
+  const foot = `<p class="sub">Model v${esc(r.model_version)} · scored in ${r.latency_ms} ms</p>`;
+  $("#d-body").innerHTML = drawer.isNew
+    ? sections.form + sections.score + sections.rest + foot
+    : sections.score + sections.rest + sections.form + foot;
+  // highlight the field the API rejected, e.g. "num_follow_ups: Input should be ..."
+  if (error) error.split("; ").forEach(part => {
+    const el = $("#d-form")?.elements[part.split(":")[0].trim()];
+    if (el) { el.setAttribute("aria-invalid", "true"); el.title = part; }
+  });
+
+  $("#d-body").scrollTop = scrollTop;
+  $("#d-score").innerHTML = `<b>${r.score}</b><span class="pill ${r.band}">${r.band}</span>${diff ? `<span class="delta ${diff > 0 ? "pos" : "neg"}">${diff > 0 ? "+" : ""}${diff}</span>` : ""}`;
+  $("#d-body").onscroll = () => $("#d-score").classList.toggle("show", $("#d-body").scrollTop > 110);
+  $("#d-body").onscroll();
+  const form = $("#d-form");
+  form.oninput = e => {
+    const t = e.target;
+    drawer.input[t.name] = t.type === "checkbox" ? t.checked : t.value;
+    clearTimeout(rescoreTimer);
+    rescoreTimer = setTimeout(() => rescore(false), t.type === "checkbox" || t.tagName === "SELECT" ? 0 : 300);
+  };
+  if (active && form.elements[active]) {
+    const el = form.elements[active]; el.focus();
+    if (el.type === "number" || el.type === "text") { const v = el.value; el.value = ""; el.value = v; }
+  }
+  $("#copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(drawer.message.text); toast("Message copied"); }
+    catch { toast("Copy failed. Select the text instead.", true); }
+  };
+  $("#regen").onclick = () => rescore(true);
+  const reset = $("#reset");
+  if (reset) reset.onclick = () => {
+    const row = state.rows.find(x => String(x.enquiry_id) === String(drawer.original.enquiry_id));
+    if (row) FIELDS.forEach(f => drawer.input[f] = row[f]);
+    drawer.current = drawer.original; drawer.error = null; renderDrawer();
+  };
+}
+
+/* ---------------------------------------------------------------- tooltip */
+const tip = $("#tip");
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + w > innerWidth - 8) x = ev.clientX - w - pad;
+  if (y + h > innerHeight - 8) y = ev.clientY - h - pad;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => { tip.style.opacity = 0; };
+
+/* ---------------------------------------------------------------- insights */
+let insightsData = null;
+async function loadInsights() {
+  if (insightsData) return;
+  try {
+    insightsData = await api("/api/model");
+    renderInsights();
+  } catch (e) {
+    $("#ins-tiles").innerHTML = `<div class="card tile" style="grid-column:1/-1"><b>Could not load model metrics.</b> <span class="sub">${esc(e.message)}</span></div>`;
+  }
+}
+
+function renderInsights() {
+  const { metrics: m, evaluation: ev } = insightsData;
+  if (!m) { $("#ins-tiles").innerHTML = `<div class="card tile" style="grid-column:1/-1">Run <code>python -m src.train</code> to generate metrics.</div>`; return; }
+  const lr = m.test.logistic_regression, base = m.test.baseline_random_order_precision;
+  $("#ins-sub").textContent = `Measured on ${m.data.test_rows} enquiries the model never saw during training (${m.data.rows.toLocaleString()} synthetic enquiries, ${pct(m.data.join_rate)} joined).`;
+  $("#ins-tiles").innerHTML = `
+    <div class="card tile"><div class="lbl">Join rate in the top 10%</div>
+      <div class="val">${pct(lr.precision_top_10pct)}</div><div class="cap">vs ${pct(base)} calling in random order (${(lr.precision_top_10pct / base).toFixed(1)}× better)</div></div>
+    <div class="card tile"><div class="lbl">Precision</div><div class="val">${pct(lr.precision)}</div><div class="cap">of flagged leads (score ≥ ${Math.round(lr.threshold_score)}) joined</div></div>
+    <div class="card tile"><div class="lbl">Recall</div><div class="val">${pct(lr.recall)}</div><div class="cap">of all joiners were flagged</div></div>
+    <div class="card tile"><div class="lbl">Evaluation set</div><div class="val">${ev ? `${ev.passed}/${ev.total}` : "–"}</div><div class="cap">${ev ? `${pct(ev.accuracy)} of hand-written cases pass` : "run python -m eval.run_eval"}</div></div>`;
+
+  // calibration table
+  $("#tbl-cal").innerHTML = `<table class="mini-table"><thead><tr><th>Scores</th><th class="num">Enquiries</th><th class="num">Avg score</th><th class="num">Actually joined</th></tr></thead><tbody>${
+    m.calibration_deciles_test.map(d => `<tr><td>${d.score_min}–${d.score_max}</td><td class="num">${d.n}</td><td class="num">${Math.round(d.mean_predicted * 100)}</td><td class="num">${pct(d.actual_join_rate)}</td></tr>`).join("")}</tbody></table>`;
+
+  // evaluation
+  if (ev) {
+    const names = { scoring: "Correct band + next action", robustness: "Bad input rejected / flagged", llm_guardrail: "Unsafe AI messages blocked" };
+    $("#eval-box").innerHTML = `
+      <table class="mini-table"><tbody>${Object.entries(ev.by_type).map(([k, v]) => `<tr><td>${names[k] || k}</td><td class="num ${v.passed === v.total ? "pass" : ""}">${v.passed}/${v.total}</td></tr>`).join("")}</tbody></table>
+      ${ev.cases.filter(c => !c.passed).map(c => `<div class="warnbox" style="margin-top:10px">${icon("i-alert")}<div><b>${esc(c.id)} missed:</b> ${esc(c.description)}. Expected <b>${esc(c.expected)}</b>, got <b>${esc(c.got)}</b>.</div></div>`).join("")}
+      <details class="more"><summary>All ${ev.total} cases</summary>
+        <table class="mini-table"><tbody>${ev.cases.map(c => `<tr><td class="${c.passed ? "pass" : "fail"}">${c.passed ? "✓" : "✗"}</td><td><b>${esc(c.id)}</b> ${esc(c.description)}<div class="sub">${esc(c.got)}</div></td></tr>`).join("")}</tbody></table></details>`;
+  }
+
+  const cv = m.cross_validation_roc_auc, gb = m.test.gradient_boosting;
+  $("#model-box").innerHTML = `
+    <table class="mini-table"><thead><tr><th>Model</th><th class="num">CV ROC-AUC</th><th class="num">Test precision</th><th class="num">Test recall</th></tr></thead><tbody>
+      <tr><td><b>Logistic regression</b> <span class="pill High">chosen</span></td><td class="num">${cv.logistic_regression}</td><td class="num">${pct(lr.precision)}</td><td class="num">${pct(lr.recall)}</td></tr>
+      <tr><td>Gradient boosting</td><td class="num">${cv.gradient_boosting}</td><td class="num">${pct(gb.precision)}</td><td class="num">${pct(gb.recall)}</td></tr></tbody></table>
+    <p class="note" style="margin-top:12px">Logistic regression is <b>as accurate and fully explainable</b>: every reason shown to a counsellor is the model's own math, not an approximation.</p>
+    <p class="note"><b>Cost:</b> scoring runs locally, so it costs <b>$0 per 100 requests</b> (median ${ev ? ev.median_latency_ms : "~3"} ms each). The optional AI message costs <b>≈ $${ev ? ev.llm_cost_per_100_usd.toFixed(4) : "0.0015"} per 100</b>, and every response reports its exact cost.</p>`;
+
+  renderCharts();
+}
+
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+function renderCharts() {
+  if (!insightsData?.metrics || $("#view-insights").hidden) return;
+  drawCalibration(insightsData.metrics.calibration_deciles_test);
+  drawDrivers(insightsData.metrics.coefficients, insightsData.metrics.data.join_rate);
+}
+
+function drawCalibration(data) {
+  const el = $("#chart-cal"), W = Math.max(el.clientWidth, 280), H = 240;
+  const m = { t: 10, r: 8, b: 34, l: 36 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const bw = iw / data.length, barW = Math.min(bw * 0.62, 34), y = v => m.t + ih - v * ih;
+  const s1 = css("--s1"), s2 = css("--s2"), surf = css("--surface"), grid = css("--grid"), axis = css("--axis");
+  let g = "";
+  [0, .25, .5, .75, 1].forEach(t => {
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="${t === 0 ? axis : grid}" stroke-width="1"/>`;
+    g += `<text x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end">${t * 100}%</text>`;
+  });
+  data.forEach((d, i) => {
+    const cx = m.l + bw * i + bw / 2, x0 = cx - barW / 2, top = y(d.actual_join_rate), base = y(0), r = Math.min(4, (base - top) / 2);
+    g += `<path d="M${x0},${base} V${top + r} Q${x0},${top} ${x0 + r},${top} H${x0 + barW - r} Q${x0 + barW},${top} ${x0 + barW},${top + r} V${base} Z" fill="${s1}"/>`;
+    g += `<circle cx="${cx}" cy="${y(d.mean_predicted)}" r="5" fill="${s2}" stroke="${surf}" stroke-width="2"/>`;
+    if (bw >= 40 || i % 2 === 0) g += `<text x="${cx}" y="${H - m.b + 15}" text-anchor="middle">${d.score_min}–${d.score_max}</text>`;
+    g += `<rect class="hit" data-i="${i}" x="${m.l + bw * i}" y="${m.t}" width="${bw}" height="${ih}" fill="transparent"/>`;
+  });
+  g += `<text x="${m.l + iw / 2}" y="${H - 2}" text-anchor="middle">Score range of each group (40 enquiries each)</text>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Bar chart: actual join rate rises in step with the average score across ten score groups.">${g}</svg>`;
+  el.querySelectorAll(".hit").forEach(h => {
+    const d = data[+h.dataset.i];
+    h.onmousemove = e => showTip(`<b>Scores ${d.score_min}–${d.score_max}</b>
+      <div class="row"><i class="lg-bar" style="background:${s1}"></i>Actually joined: <b style="display:inline">${pct(d.actual_join_rate)}</b></div>
+      <div class="row"><i class="lg-dot" style="background:${s2}"></i>Average score: <b style="display:inline">${Math.round(d.mean_predicted * 100)}</b></div>
+      <div class="row">${d.n} enquiries</div>`, e);
+    h.onmouseleave = hideTip;
+  });
+}
+
+function drawDrivers(coefs, baseRate) {
+  const el = $("#chart-drv"), W = Math.max(el.clientWidth, 280);
+  const lo = Math.log(baseRate / (1 - baseRate)), sig = z => 1 / (1 + Math.exp(-z));
+  const rows = coefs.map(c => ({ ...c, pts: Math.round((sig(lo + c.weight) - baseRate) * 100) }))
+                    .filter(c => c.pts !== 0).sort((a, b) => b.pts - a.pts);
+  const rowH = 22, labelW = Math.min(215, W * 0.46), gap = 34, m = { t: 4, r: 34, b: 22 }, H = m.t + rows.length * rowH + m.b;
+  const hi = Math.max(...rows.map(r => r.pts), 1), lo2 = Math.max(...rows.map(r => -r.pts), 1);
+  const iw = W - labelW - gap - m.r, x0 = labelW + gap + iw * lo2 / (hi + lo2), sx = v => v * iw / (hi + lo2);
+  const pos = css("--pos"), neg = css("--neg"), axis = css("--axis");
+  let g = "";
+  rows.forEach((r, i) => {
+    const yc = m.t + i * rowH + rowH / 2, w = Math.abs(sx(r.pts)), h = 12, rr = Math.min(4, w / 2);
+    const label = `${r.field}: ${r.value}`;
+    g += `<text class="lab" x="${labelW}" y="${yc + 4}" text-anchor="end">${esc(label.length > 31 ? label.slice(0, 30) + "…" : label)}</text>`;
+    if (r.pts > 0) g += `<path d="M${x0},${yc - h / 2} H${x0 + w - rr} Q${x0 + w},${yc - h / 2} ${x0 + w},${yc - h / 2 + rr} V${yc + h / 2 - rr} Q${x0 + w},${yc + h / 2} ${x0 + w - rr},${yc + h / 2} H${x0} Z" fill="${pos}"/>`;
+    else g += `<path d="M${x0},${yc - h / 2} H${x0 - w + rr} Q${x0 - w},${yc - h / 2} ${x0 - w},${yc - h / 2 + rr} V${yc + h / 2 - rr} Q${x0 - w},${yc + h / 2} ${x0 - w + rr},${yc + h / 2} H${x0} Z" fill="${neg}"/>`;
+    g += `<text x="${r.pts > 0 ? x0 + w + 4 : x0 - w - 4}" y="${yc + 4}" text-anchor="${r.pts > 0 ? "start" : "end"}">${r.pts > 0 ? "+" : ""}${r.pts}</text>`;
+    g += `<rect class="hit" data-i="${i}" x="0" y="${yc - rowH / 2}" width="${W}" height="${rowH}" fill="transparent"/>`;
+  });
+  g += `<line x1="${x0}" x2="${x0}" y1="${m.t}" y2="${H - m.b}" stroke="${axis}"/>`;
+  g += `<text x="${x0}" y="${H - 6}" text-anchor="middle">0</text>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Diverging bar chart of how each value raises or lowers the score.">${g}</svg>`;
+  el.querySelectorAll(".hit").forEach(h => {
+    const r = rows[+h.dataset.i];
+    h.onmousemove = e => showTip(`<b>${esc(r.field)}: ${esc(r.value)}</b><div class="row">${r.pts > 0 ? "Raises" : "Lowers"} an average enquiry's score by <b style="display:inline">${Math.abs(r.pts)}</b> points</div><div class="row">Model weight ${r.weight > 0 ? "+" : ""}${r.weight}</div>`, e);
+    h.onmouseleave = hideTip;
+  });
+}
+
+let resizeT;
+window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(renderCharts, 150); });
+
+/* ---------------------------------------------------------------- boot */
+async function boot() {
+  applyTheme();
+  try {
+    const h = await api("/health");
+    $("#chip-model").innerHTML = `<span class="dot ${h.status === "ok" ? "on" : ""}"></span>Model v${esc(h.model_version ?? "–")}`;
+    $("#chip-model").title = h.trained_at ? `Trained ${h.trained_at}` : "Model not loaded";
+    $("#chip-ai").innerHTML = `<span class="dot ${h.llm_enabled ? "on" : ""}"></span>AI messages ${h.llm_enabled ? "on" : "off"}`;
+  } catch { $("#chip-model").textContent = "API offline"; }
+  if (location.hash === "#insights") showView("insights");
+  await loadSample();
+}
+boot();
+</script>
+</body>
+</html>

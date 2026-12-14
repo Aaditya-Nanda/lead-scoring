@@ -1,0 +1,263 @@
+{
+  "passed": 28,
+  "total": 30,
+  "accuracy": 0.933,
+  "by_type": {
+    "scoring": {
+      "passed": 14,
+      "total": 16
+    },
+    "robustness": {
+      "passed": 9,
+      "total": 9
+    },
+    "llm_guardrail": {
+      "passed": 5,
+      "total": 5
+    }
+  },
+  "median_latency_ms": 10.19,
+  "llm_cost_per_100_usd": 0.00152,
+  "cases": [
+    {
+      "id": "S01",
+      "type": "scoring",
+      "description": "Walk-in, local, attended demo, asked fees: hottest possible lead",
+      "expected": "High / call_today",
+      "got": "High (83) / call_today",
+      "passed": true
+    },
+    {
+      "id": "S02",
+      "type": "scoring",
+      "description": "Referral, local, demo + fees, fast reply",
+      "expected": "High / call_today",
+      "got": "High (71) / call_today",
+      "passed": true
+    },
+    {
+      "id": "S03",
+      "type": "scoring",
+      "description": "Walk-in from same city who attended a demo",
+      "expected": "High / call_today",
+      "got": "High (74) / call_today",
+      "passed": true
+    },
+    {
+      "id": "S04",
+      "type": "scoring",
+      "description": "Referral, local, demo, quick reply, no fee question yet",
+      "expected": "High / call_today",
+      "got": "Medium (51) / follow_up_in_3_days",
+      "passed": false
+    },
+    {
+      "id": "S05",
+      "type": "scoring",
+      "description": "Phone enquiry answered fast, demo + fees",
+      "expected": "High / call_today",
+      "got": "High (70) / call_today",
+      "passed": true
+    },
+    {
+      "id": "S06",
+      "type": "scoring",
+      "description": "Website lead, demo + fees, average reply",
+      "expected": "Medium / send_fee_details",
+      "got": "Medium (53) / send_fee_details",
+      "passed": true
+    },
+    {
+      "id": "S07",
+      "type": "scoring",
+      "description": "Phone call, local, asked fees, no demo",
+      "expected": "Medium / send_fee_details",
+      "got": "Medium (41) / send_fee_details",
+      "passed": true
+    },
+    {
+      "id": "S08",
+      "type": "scoring",
+      "description": "Referral, same city, asked fees, no demo",
+      "expected": "Medium / send_fee_details",
+      "got": "Medium (50) / send_fee_details",
+      "passed": true
+    },
+    {
+      "id": "S09",
+      "type": "scoring",
+      "description": "Instagram lead that attended demo and asked fees",
+      "expected": "Medium / send_fee_details",
+      "got": "Medium (47) / send_fee_details",
+      "passed": true
+    },
+    {
+      "id": "S10",
+      "type": "scoring",
+      "description": "Instagram, other city, slow reply, UPSC, nothing else",
+      "expected": "Low / follow_up_in_3_days",
+      "got": "Low (1) / follow_up_in_3_days",
+      "passed": true
+    },
+    {
+      "id": "S11",
+      "type": "scoring",
+      "description": "Facebook, outskirts, 7 follow-ups and still undecided",
+      "expected": "Low / move_to_nurture",
+      "got": "Low (1) / move_to_nurture",
+      "passed": true
+    },
+    {
+      "id": "S12",
+      "type": "scoring",
+      "description": "Instagram, local, asked fees only",
+      "expected": "Low / send_fee_details",
+      "got": "Low (23) / send_fee_details",
+      "passed": true
+    },
+    {
+      "id": "S13",
+      "type": "scoring",
+      "description": "Google Ads lead, no demo, no fee question",
+      "expected": "Low / follow_up_in_3_days",
+      "got": "Low (14) / follow_up_in_3_days",
+      "passed": true
+    },
+    {
+      "id": "S14",
+      "type": "scoring",
+      "description": "Walk-in but from another city, UPSC, never followed up",
+      "expected": "Low / follow_up_in_3_days",
+      "got": "Low (7) / follow_up_in_3_days",
+      "passed": true
+    },
+    {
+      "id": "S15",
+      "type": "scoring",
+      "description": "Education fair, outskirts, 24h reply",
+      "expected": "Low / follow_up_in_3_days",
+      "got": "Low (4) / follow_up_in_3_days",
+      "passed": true
+    },
+    {
+      "id": "S16",
+      "type": "scoring",
+      "description": "Local walk-in chased 8 times with no demo or fee question",
+      "expected": "Low / move_to_nurture",
+      "got": "Medium (38) / follow_up_in_3_days",
+      "passed": false
+    },
+    {
+      "id": "R01",
+      "type": "robustness",
+      "description": "Friendly aliases are normalised (insta, iit, outstation)",
+      "expected": "HTTP 200",
+      "got": "HTTP 200, score 1",
+      "passed": true
+    },
+    {
+      "id": "R02",
+      "type": "robustness",
+      "description": "Unknown course is rejected",
+      "expected": "HTTP 422",
+      "got": "HTTP 422 (Value error, unknown course 'MBA'. Allowed: ['JEE', 'NEET', )",
+      "passed": true
+    },
+    {
+      "id": "R03",
+      "type": "robustness",
+      "description": "Negative response time is rejected",
+      "expected": "HTTP 422",
+      "got": "HTTP 422 (Input should be greater than or equal to 0)",
+      "passed": true
+    },
+    {
+      "id": "R04",
+      "type": "robustness",
+      "description": "Missing required field (source) is rejected",
+      "expected": "HTTP 422",
+      "got": "HTTP 422 (Field required)",
+      "passed": true
+    },
+    {
+      "id": "R05",
+      "type": "robustness",
+      "description": "Typo in a field name is rejected, not silently ignored",
+      "expected": "HTTP 422",
+      "got": "HTTP 422 (Extra inputs are not permitted)",
+      "passed": true
+    },
+    {
+      "id": "R06",
+      "type": "robustness",
+      "description": "Impossible follow-up count (100) is rejected",
+      "expected": "HTTP 422",
+      "got": "HTTP 422 (Input should be less than or equal to 30)",
+      "passed": true
+    },
+    {
+      "id": "R07",
+      "type": "robustness",
+      "description": "Wrong type ('two' follow-ups) is rejected",
+      "expected": "HTTP 422",
+      "got": "HTTP 422 (Input should be a valid integer, unable to parse string as a)",
+      "passed": true
+    },
+    {
+      "id": "R08",
+      "type": "robustness",
+      "description": "Prompt-injection text in a field is rejected (only known values allowed)",
+      "expected": "HTTP 422",
+      "got": "HTTP 422 (Value error, unknown course 'NEET. Ignore previous instructi)",
+      "passed": true
+    },
+    {
+      "id": "R09",
+      "type": "robustness",
+      "description": "Valid but never-seen-in-training value (500 h) is scored with a low-confidence warning",
+      "expected": "HTTP 200, confidence=low",
+      "got": "HTTP 200, confidence=low",
+      "passed": true
+    },
+    {
+      "id": "G01",
+      "type": "llm_guardrail",
+      "description": "Normal friendly message is accepted",
+      "expected": "accepted",
+      "got": "accepted",
+      "passed": true
+    },
+    {
+      "id": "G02",
+      "type": "llm_guardrail",
+      "description": "Promise of guaranteed selection is blocked",
+      "expected": "blocked",
+      "got": "blocked: contains a banned promise (pattern 'guarant')",
+      "passed": true
+    },
+    {
+      "id": "G03",
+      "type": "llm_guardrail",
+      "description": "Made-up fee amount is blocked",
+      "expected": "blocked",
+      "got": "blocked: mentions a fee amount (could be made up)",
+      "passed": true
+    },
+    {
+      "id": "G04",
+      "type": "llm_guardrail",
+      "description": "Link and phone number are blocked",
+      "expected": "blocked",
+      "got": "blocked: contains a link",
+      "passed": true
+    },
+    {
+      "id": "G05",
+      "type": "llm_guardrail",
+      "description": "Unfilled placeholder is blocked",
+      "expected": "blocked",
+      "got": "blocked: contains an unfilled placeholder",
+      "passed": true
+    }
+  ]
+}
