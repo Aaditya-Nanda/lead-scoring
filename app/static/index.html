@@ -235,6 +235,8 @@ td.chev { color: var(--muted); width: 28px; }
 .modal .form { grid-template-columns: 1fr; gap: 10px; }
 .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .modal-foot .left { margin-right: auto; }
+.ai-saved { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; background: var(--high-bg); color: var(--high-ink); font-size: 13px; margin-bottom: 12px; }
+.ai-saved b { display: block; margin-bottom: 2px; }
 
 /* ---------- insights ---------- */
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
@@ -467,6 +469,7 @@ details.more summary { cursor: pointer; font-size: 13px; color: var(--accent-ink
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ai-title">
     <h2 id="ai-title">Add AI</h2>
     <p id="ai-sub">Add an OpenAI-compatible API key to draft WhatsApp messages. Kept in memory only for this server session — never saved to disk or git.</p>
+    <div class="ai-saved" id="ai-saved" hidden></div>
     <form class="form" id="ai-form" autocomplete="off">
       <label>API key
         <input class="field" id="ai-key" type="password" placeholder="Paste your API key (e.g. gsk_…)" autocomplete="off" required>
@@ -1192,8 +1195,21 @@ async function openAiModal() {
   } catch {}
   $("#ai-base").value = aiStatus.base_url || "";
   $("#ai-model").value = aiStatus.model || "";
+  const savedBox = $("#ai-saved");
+  if (aiStatus.enabled) {
+    const srcLabel = aiStatus.source === "runtime" ? "saved in memory for this session" : "loaded from .env";
+    const hint = aiStatus.key_hint ? ` (${aiStatus.key_hint})` : "";
+    savedBox.innerHTML = `<div><b>✓ API key saved${esc(hint)}</b>Active model: <code>${esc(aiStatus.model || "llama-3.1-8b-instant")}</code> · ${srcLabel}. Enter a new key below to replace it, or click Remove key.</div>`;
+    savedBox.hidden = false;
+    $("#ai-save").textContent = "Replace key";
+    $("#ai-key").placeholder = "Paste a new API key to replace the saved one";
+  } else {
+    savedBox.hidden = true;
+    savedBox.innerHTML = "";
+    $("#ai-save").textContent = "Save & enable";
+    $("#ai-key").placeholder = "Paste your API key (e.g. gsk_…)";
+  }
   $("#ai-remove").hidden = aiStatus.source !== "runtime";
-  $("#ai-key").placeholder = aiStatus.enabled ? "Enter a new key to replace current key" : "Paste your API key (e.g. gsk_…)";
   $("#ai-scrim").classList.add("open");
   $("#ai-scrim").setAttribute("aria-hidden", "false");
   setTimeout(() => $("#ai-key").focus(), 40);

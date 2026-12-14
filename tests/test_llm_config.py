@@ -38,10 +38,13 @@ def test_runtime_llm_config_lifecycle(client):
     assert body["source"] == "runtime"
     assert body["base_url"] == "https://example.com/v1"
     assert body["model"] == "test-model"
+    assert body["key_hint"] == "••••2345"
     assert fake_key not in str(body)  # never expose the key
 
     assert client.get("/health").json()["llm_enabled"] is True
-    assert fake_key not in str(client.get("/api/llm/status").json())
+    status_after = client.get("/api/llm/status").json()
+    assert status_after["key_hint"] == "••••2345"
+    assert fake_key not in str(status_after)
 
     d = client.delete("/api/llm/config")
     assert d.status_code == 200

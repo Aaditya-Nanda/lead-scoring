@@ -84,6 +84,14 @@ def llm_enabled() -> bool:
     return bool(api_key)
 
 
+def _mask_key(api_key: str | None) -> str | None:
+    if not api_key:
+        return None
+    if len(api_key) >= 8:
+        return f"••••{api_key[-4:]}"
+    return "••••"
+
+
 def get_llm_status() -> dict:
     api_key, base_url, model, source = _effective_config()
     return {
@@ -91,6 +99,7 @@ def get_llm_status() -> dict:
         "source": source,
         "base_url": base_url,
         "model": model,
+        "key_hint": _mask_key(api_key),
     }
 
 
