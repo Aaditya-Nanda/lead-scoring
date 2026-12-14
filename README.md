@@ -234,7 +234,7 @@ retraining from real CRM data, time-based validation (synthetic data has no real
 - Optional message drafting: any OpenAI-compatible model; default Groq `llama-3.1-8b-instant`
   (free tier). Ollama works too for fully local use.
 
-## Suggested 3–5 minute walkthrough video
+## Walkthrough outline (3-5 min demo)
 
 1. **Problem (20 s)**: counsellors can't call everyone; we rank enquiries so the likeliest joiners are called first.
 2. **Call list (60 s)**: tiles, top of the list, one row's main reason and action. Filter to "Call today".
