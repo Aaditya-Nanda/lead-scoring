@@ -230,13 +230,18 @@ td.chev { color: var(--muted); width: 28px; }
 .modal-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; display: grid; place-items: center; padding: 16px; }
 .modal-scrim.open { opacity: 1; pointer-events: auto; }
 .modal { width: min(440px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-lg); padding: 18px; }
-.modal h2 { margin: 0 0 4px; font-size: 16px; }
-.modal p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.modal-head h2 { margin: 0; font-size: 16px; }
+.modal p { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.45; }
 .modal .form { grid-template-columns: 1fr; gap: 10px; }
+.modal .hint { font-size: 11.5px; color: var(--muted); font-weight: 400; margin-top: 2px; }
 .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .modal-foot .left { margin-right: auto; }
 .ai-saved { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; background: var(--high-bg); color: var(--high-ink); font-size: 13px; margin-bottom: 12px; }
 .ai-saved b { display: block; margin-bottom: 2px; }
+.ai-saved code { font-size: 12px; padding: 1px 5px; border-radius: 4px; background: rgba(0,0,0,.15); }
+.key-wrap { display: flex; gap: 6px; }
+.key-wrap .field { flex: 1; }
 
 /* ---------- insights ---------- */
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
@@ -467,18 +472,34 @@ details.more summary { cursor: pointer; font-size: 13px; color: var(--accent-ink
 <!-- ======================= ADD AI MODAL ======================= -->
 <div class="modal-scrim" id="ai-scrim" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ai-title">
-    <h2 id="ai-title">Add AI</h2>
+    <div class="modal-head">
+      <h2 id="ai-title">Add AI</h2>
+      <button type="button" class="icon-btn" id="ai-x" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
     <p id="ai-sub">Add an OpenAI-compatible API key to draft WhatsApp messages. Kept in memory only for this server session — never saved to disk or git.</p>
     <div class="ai-saved" id="ai-saved" hidden></div>
     <form class="form" id="ai-form" autocomplete="off">
-      <label>API key
-        <input class="field" id="ai-key" type="password" placeholder="Paste your API key (e.g. gsk_…)" autocomplete="off" required>
+      <label>Provider
+        <select class="field" id="ai-provider">
+          <option value="groq">Groq (recommended · free tier)</option>
+          <option value="openai">OpenAI</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="custom">Custom / Local Ollama</option>
+        </select>
       </label>
-      <label>Base URL (optional)
+      <label>API key
+        <span class="key-wrap">
+          <input class="field" id="ai-key" type="password" placeholder="Paste your API key (e.g. gsk_…)" autocomplete="off" required>
+          <button type="button" class="btn sm" id="ai-toggle-key" aria-label="Show API key">Show</button>
+        </span>
+      </label>
+      <label>Base URL
         <input class="field" id="ai-base" type="url" placeholder="https://api.groq.com/openai/v1">
       </label>
-      <label>Model (optional)
+      <label>Model ID
         <input class="field" id="ai-model" type="text" placeholder="llama-3.1-8b-instant">
+        <span class="hint">Exact model ID from your provider (not a custom key label).</span>
       </label>
       <div class="err" id="ai-err" hidden></div>
       <div class="modal-foot">
@@ -1177,7 +1198,22 @@ let resizeT;
 window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(renderCharts, 150); });
 
 /* ---------------------------------------------------------------- Add AI modal */
-let aiStatus = { enabled: false, source: "none", base_url: "https://api.groq.com/openai/v1", model: "llama-3.1-8b-instant" };
+const AI_PRESETS = {
+  groq:       { base_url: "https://api.groq.com/openai/v1", model: "llama-3.1-8b-instant", hint: "gsk_…" },
+  openai:     { base_url: "https://api.openai.com/v1", model: "gpt-4o-mini", hint: "sk-…" },
+  gemini:     { base_url: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-2.0-flash", hint: "AIza…" },
+  openrouter: { base_url: "https://openrouter.ai/api/v1", model: "meta-llama/llama-3.1-8b-instruct", hint: "sk-or-…" },
+  custom:     { base_url: "http://localhost:11434/v1", model: "llama3.1", hint: "API key or 'ollama'" },
+};
+function detectProvider(baseUrl) {
+  const u = (baseUrl || "").toLowerCase();
+  if (u.includes("groq.com")) return "groq";
+  if (u.includes("openai.com")) return "openai";
+  if (u.includes("generativelanguage.googleapis.com")) return "gemini";
+  if (u.includes("openrouter.ai")) return "openrouter";
+  return "custom";
+}
+let aiStatus = { enabled: false, source: "none", base_url: AI_PRESETS.groq.base_url, model: AI_PRESETS.groq.model };
 function updateAiChip(status) {
   aiStatus = { ...aiStatus, ...(status || {}) };
   const on = Boolean(aiStatus.enabled);
@@ -1185,16 +1221,33 @@ function updateAiChip(status) {
   el.innerHTML = `<span class="dot ${on ? "on" : ""}"></span>${on ? "AI on" : "Add AI"}`;
   el.title = on ? `AI enabled (${aiStatus.model || "custom"} · ${aiStatus.source || "active"}). Click to manage.` : "Add your own AI API key";
 }
+$("#ai-provider").onchange = e => {
+  const p = AI_PRESETS[e.target.value];
+  if (!p) return;
+  $("#ai-base").value = p.base_url;
+  $("#ai-model").value = p.model;
+  $("#ai-key").placeholder = aiStatus.enabled ? "Paste a new API key to replace the saved one" : `Paste your API key (e.g. ${p.hint})`;
+};
+$("#ai-toggle-key").onclick = () => {
+  const k = $("#ai-key");
+  const show = k.type === "password";
+  k.type = show ? "text" : "password";
+  $("#ai-toggle-key").textContent = show ? "Hide" : "Show";
+  $("#ai-toggle-key").setAttribute("aria-label", show ? "Hide API key" : "Show API key");
+};
 async function openAiModal() {
   $("#ai-err").hidden = true;
   $("#ai-err").textContent = "";
   $("#ai-key").value = "";
+  $("#ai-key").type = "password";
+  $("#ai-toggle-key").textContent = "Show";
   try {
     const s = await api("/api/llm/status");
     updateAiChip(s);
   } catch {}
-  $("#ai-base").value = aiStatus.base_url || "";
-  $("#ai-model").value = aiStatus.model || "";
+  $("#ai-base").value = aiStatus.base_url || AI_PRESETS.groq.base_url;
+  $("#ai-model").value = aiStatus.model || AI_PRESETS.groq.model;
+  $("#ai-provider").value = detectProvider($("#ai-base").value);
   const savedBox = $("#ai-saved");
   if (aiStatus.enabled) {
     const srcLabel = aiStatus.source === "runtime" ? "saved in memory for this session" : "loaded from .env";
@@ -1207,7 +1260,7 @@ async function openAiModal() {
     savedBox.hidden = true;
     savedBox.innerHTML = "";
     $("#ai-save").textContent = "Save & enable";
-    $("#ai-key").placeholder = "Paste your API key (e.g. gsk_…)";
+    $("#ai-key").placeholder = `Paste your API key (e.g. ${AI_PRESETS[$("#ai-provider").value].hint})`;
   }
   $("#ai-remove").hidden = aiStatus.source !== "runtime";
   $("#ai-scrim").classList.add("open");
@@ -1218,9 +1271,11 @@ function closeAiModal() {
   $("#ai-scrim").classList.remove("open");
   $("#ai-scrim").setAttribute("aria-hidden", "true");
   $("#ai-key").value = "";
+  $("#ai-key").type = "password";
 }
 $("#chip-ai").onclick = openAiModal;
 $("#ai-cancel").onclick = closeAiModal;
+$("#ai-x").onclick = closeAiModal;
 $("#ai-scrim").onclick = e => { if (e.target === $("#ai-scrim")) closeAiModal(); };
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && $("#ai-scrim").classList.contains("open")) closeAiModal();
