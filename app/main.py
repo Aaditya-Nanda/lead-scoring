@@ -22,10 +22,19 @@ from pathlib import Path
 from typing import Literal
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
+from src.call_log import (
+    MAX_NOTE_LEN,
+    CallOutcome,
+    export_calls_csv,
+    get_calls_state,
+    record_call,
+    undo_latest_call,
+    validate_enquiry_id,
+)
 from src.llm import draft_message, llm_enabled
 from src.schema import ALIASES, COURSES, LOCATIONS, MAX_FOLLOW_UPS, MAX_RESPONSE_TIME_HOURS, SOURCES
 from src.scorer import LeadScorer, ScoringError
@@ -176,6 +185,7 @@ def _score_table(df: pd.DataFrame, id_prefix: str) -> dict:
     """Score every row of a table. Bad rows are reported, not fatal."""
     rows, errors = [], []
     df = df.rename(columns=lambda c: str(c).strip())
+    has_enquiry_id = "enquiry_id" in df.columns
     for i, rec in enumerate(df.to_dict(orient="records"), start=1):
         # empty cells -> "not given", so defaults / "field required" apply
         clean = {k: v for k, v in rec.items() if not (isinstance(v, float) and v != v) and v != ""}
@@ -192,7 +202,14 @@ def _score_table(df: pd.DataFrame, id_prefix: str) -> dict:
         rows.append({**enq.model_dump(), "enquiry_date": clean.get("enquiry_date"), **r.model_dump()})
     rows.sort(key=lambda r: -r["score"])
     log.info("scored table: %d ok, %d rejected", len(rows), len(errors))
-    return {"total": len(df), "scored": len(rows), "rejected": len(errors), "rows": rows, "errors": errors}
+    return {
+        "total": len(df),
+        "scored": len(rows),
+        "rejected": len(errors),
+        "has_enquiry_id": has_enquiry_id,
+        "rows": rows,
+        "errors": errors,
+    }
 
 
 @app.get("/health", tags=["Info"])
@@ -269,6 +286,60 @@ def model_info() -> dict:
         return json.loads(p.read_text()) if p.exists() else None
 
     return {"health": health(), "metrics": load("metrics.json"), "evaluation": load("evaluation_results.json")}
+
+
+class CallLogInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    enquiry_id: str = Field(min_length=1, max_length=40)
+    outcome: CallOutcome
+    note: str | None = Field(default=None, max_length=MAX_NOTE_LEN)
+
+    @field_validator("enquiry_id")
+    @classmethod
+    def _eid(cls, v: str) -> str:
+        return validate_enquiry_id(v)
+
+
+def _current_band_by_id() -> dict[str, str]:
+    if STATE["scorer"] is None:
+        return {}
+    path = ROOT / "data" / "new_enquiries.csv"
+    if not path.exists():
+        return {}
+    df = pd.read_csv(path, dtype=str, keep_default_na=False)
+    scored = _score_table(df, "NEW")
+    return {r["enquiry_id"]: r["band"] for r in scored["rows"] if r.get("enquiry_id")}
+
+
+@app.post("/api/calls", tags=["Calls"], summary="Log a call outcome for an enquiry")
+def post_call(payload: CallLogInput) -> dict:
+    entry = record_call(payload.enquiry_id, payload.outcome, payload.note)
+    return {"entry": entry, **get_calls_state(_current_band_by_id())}
+
+
+@app.get("/api/calls", tags=["Calls"], summary="Latest call outcomes and summary by outcome and band")
+def get_calls() -> dict:
+    return get_calls_state(_current_band_by_id())
+
+
+@app.get("/api/calls/export", tags=["Calls"], summary="Export call log as CSV")
+def export_calls() -> Response:
+    return Response(
+        content=export_calls_csv(),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=call_log.csv"},
+    )
+
+
+@app.delete("/api/calls/{enquiry_id}", tags=["Calls"], summary="Undo latest call outcome for an enquiry")
+def delete_call(enquiry_id: str) -> dict:
+    try:
+        eid = validate_enquiry_id(enquiry_id)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+    res = undo_latest_call(eid)
+    return {**res, **get_calls_state(_current_band_by_id())}
 
 
 @app.get("/", include_in_schema=False)

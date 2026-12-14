@@ -24,7 +24,7 @@ pip install -r requirements.txt
 python -m src.generate_data     # 1. creates data/enquiries.csv (2,000 rows)
 python -m src.train             # 2. trains the model -> models/, reports/metrics.json
 python -m eval.run_eval         # 3. runs 30 test cases -> reports/evaluation_report.md
-pytest -q                       # 4. 21 unit tests
+pytest -q                       # 4. 34 unit tests
 
 uvicorn app.main:app --reload   # 5. start the API
 ```
@@ -44,6 +44,7 @@ Then open:
 | **New enquiry** | Score a lead typed in by hand. Invalid values are highlighted with the API's error message |
 | **Upload CSV** | Score your own enquiry list (button or drag-and-drop). Bad rows are listed with the reason; good rows are still scored |
 | **Export** | Download the current (filtered) call list as CSV with scores, reasons and actions |
+| **Call outcome tracking** | Mark each enquiry as Joined / Not interested / Call back later / Not reached with an optional note, undo, filter by status, live join-rate strip, and CSV export. Outcomes are logged and shown, not used to retrain; retraining on logged outcomes would need the safeguards in REPORT.md (selection bias, label delay). |
 | **Model insights** | Precision, recall, a calibration chart ("is the score honest?"), what drives the score, evaluation results, model comparison and cost |
 | **Polish** | Light / dark / system theme, works on phones, keyboard accessible (Tab, Enter, Esc), loading and error states |
 
@@ -94,6 +95,10 @@ Add `?include_message=true` to also get a ready-to-send WhatsApp message.
 | POST | `/score/batch` | Score up to 500 enquiries (JSON), returned best first |
 | POST | `/score/csv` | Score a whole CSV file (body = raw CSV). Bad rows are listed in `errors`, the rest are scored |
 | GET | `/api/enquiries` | Scores `data/new_enquiries.csv` (60 sample leads), best first |
+| POST | `/api/calls` | Log a call outcome (`joined`, `not_interested`, `call_back_later`, `not_reached`) and optional note |
+| GET | `/api/calls` | Latest call status per `enquiry_id` plus summary counts and live join rate per band |
+| DELETE | `/api/calls/{enquiry_id}` | Undo the latest call log entry for an enquiry |
+| GET | `/api/calls/export` | Export the call log as CSV (`enquiry_id, outcome, note, timestamp`) |
 | GET | `/api/model` | Training metrics + evaluation results (used by the insights screen) |
 | GET | `/health` | Model version, whether the LLM is enabled |
 | GET | `/` | The web app |
@@ -122,11 +127,12 @@ src/generate_data.py  synthetic dataset generator
 src/features.py       raw fields → model features (same code for training and API)
 src/train.py          trains + compares models, writes metrics
 src/scorer.py         score, reasons, next action, warnings
+src/call_log.py       file-backed call outcome log + band summary
 src/llm.py            optional LLM message + safety checks + cost
 app/main.py           FastAPI endpoints
 app/static/index.html web app (one file, no build step, no external libraries)
 eval/test_cases.json  30 evaluation cases;  eval/run_eval.py runs them
-tests/test_api.py     21 unit tests
+tests/                34 unit tests (`test_api.py`, `test_call_log.py`)
 docs/screenshots/     screenshots used in this README
 REPORT.md             precision/recall, model choice, what changes with real data
 ```
@@ -200,11 +206,11 @@ Details: [`REPORT.md`](REPORT.md) (including majority-class baseline, scoring-on
 
 **Done:** synthetic dataset + generator, model training with comparison, 0–100 score, top-3 reasons,
 next action, `/score` + batch + CSV API, input validation and safety checks, optional LLM message with
-guardrails and per-request cost, 30-case evaluation set, 21 unit tests, precision/recall report,
+guardrails and per-request cost, 30-case evaluation set, 34 unit tests, precision/recall report,
 and the bonus screen: ranked call list with search/filters, enquiry details with live "what if",
-CSV upload/export, and a model insights page with charts.
+call outcome tracking, CSV upload/export, and a model insights page with charts.
 
-**Not done:** authentication, a database (uploaded lists live only in the browser tab), marking leads as called, Docker/hosting,
+**Not done:** authentication, a database (uploaded lists live only in the browser tab), Docker/hosting,
 retraining from real CRM data, time-based validation (synthetic data has no real seasonality).
 
 ## Known limitations

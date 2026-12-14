@@ -211,6 +211,20 @@ td.chev { color: var(--muted); width: 28px; }
 .err { color: var(--bad); font-size: 13px; margin-top: 8px; }
 .is-stale { opacity: .45; }
 .field[aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad-bg); }
+.c-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.c-none { color: var(--muted); font-size: 12px; }
+.c-joined { background: var(--high-bg); color: var(--high-ink); }
+.c-not_interested { background: var(--bad-bg); color: var(--bad); }
+.c-call_back_later { background: var(--med-bg); color: var(--med-ink); }
+.c-not_reached { background: var(--low-bg); color: var(--low-ink); }
+.call-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; color: var(--ink-2); }
+.call-strip b { color: var(--ink); }
+.call-strip .note-sm { margin-left: auto; font-size: 12px; color: var(--muted); }
+.outcome-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.outcome-btn { justify-content: flex-start; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); padding: 8px 10px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.outcome-btn:hover { background: var(--hover); }
+.outcome-btn[aria-pressed="true"] { outline: 2px solid var(--accent); border-color: var(--accent); background: var(--accent-bg); color: var(--accent-ink); }
+.call-actions { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
 
 /* ---------- insights ---------- */
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
@@ -334,6 +348,7 @@ details.more summary { cursor: pointer; font-size: 13px; color: var(--accent-ink
       <div class="actions">
         <button class="btn" id="btn-upload"><svg class="i"><use href="#i-upload"/></svg>Upload CSV</button>
         <button class="btn" id="btn-export"><svg class="i"><use href="#i-download"/></svg>Export</button>
+        <button class="btn" id="btn-export-calls"><svg class="i"><use href="#i-download"/></svg>Export calls</button>
         <button class="btn primary" id="btn-new"><svg class="i"><use href="#i-plus"/></svg>New enquiry</button>
         <input type="file" id="file" accept=".csv,text/csv" hidden>
       </div>
@@ -342,6 +357,7 @@ details.more summary { cursor: pointer; font-size: 13px; color: var(--accent-ink
     <div id="banner"></div>
 
     <div class="tiles" id="tiles"></div>
+    <div class="card call-strip" id="call-strip" aria-live="polite"></div>
 
     <div class="card">
       <div class="toolbar">
@@ -350,6 +366,14 @@ details.more summary { cursor: pointer; font-size: 13px; color: var(--accent-ink
         <select id="f-course" aria-label="Filter by course"><option value="">All courses</option></select>
         <select id="f-source" aria-label="Filter by source"><option value="">All sources</option></select>
         <select id="f-action" aria-label="Filter by next action"><option value="">All actions</option></select>
+        <select id="f-status" aria-label="Filter by call status">
+          <option value="">All statuses</option>
+          <option value="not_called">Not called</option>
+          <option value="joined">Joined</option>
+          <option value="not_interested">Not interested</option>
+          <option value="call_back_later">Call back later</option>
+          <option value="not_reached">Not reached</option>
+        </select>
         <select id="sort" aria-label="Sort">
           <option value="score-desc">Highest score first</option>
           <option value="score-asc">Lowest score first</option>
@@ -361,7 +385,7 @@ details.more summary { cursor: pointer; font-size: 13px; color: var(--accent-ink
       <div class="table-wrap">
         <table>
           <thead><tr>
-            <th>#</th><th>Score</th><th>Enquiry</th><th>Main reason</th><th>Next action</th><th></th>
+            <th>#</th><th>Score</th><th>Enquiry</th><th>Main reason</th><th>Next action</th><th>Status</th><th></th>
           </tr></thead>
           <tbody id="rows"></tbody>
         </table>
@@ -511,8 +535,21 @@ function showView(v) {
 }
 document.querySelectorAll(".tab[data-view]").forEach(t => t.onclick = () => showView(t.dataset.view));
 
+const OUTCOMES = [
+  { code: "joined", label: "✓ Joined" },
+  { code: "not_interested", label: "✗ Not interested" },
+  { code: "call_back_later", label: "↻ Call back later" },
+  { code: "not_reached", label: "✆ Not reached" },
+];
+const OUTCOME_MAP = Object.fromEntries(OUTCOMES.map(o => [o.code, o.label]));
+function statusChipHtml(eid) {
+  const entry = eid ? state.calls[eid] : null;
+  if (!entry) return `<span class="c-none">Not called</span>`;
+  return `<span class="c-chip c-${esc(entry.outcome)}" title="${entry.note ? esc(entry.note) : ""}">${esc(OUTCOME_MAP[entry.outcome] || entry.outcome)}</span>`;
+}
+
 /* ---------------------------------------------------------------- state */
-const state = { rows: [], source: "sample", fileName: "", errors: [], band: "", q: "", course: "", src: "", action: "", sort: "score-desc" };
+const state = { rows: [], source: "sample", fileName: "", hasEnquiryId: true, errors: [], calls: {}, band: "", q: "", course: "", src: "", action: "", status: "", sort: "score-desc" };
 
 for (const [sel, vals] of [["#f-course", OPTIONS.course], ["#f-source", OPTIONS.source]])
   $(sel).insertAdjacentHTML("beforeend", vals.map(v => `<option>${esc(v)}</option>`).join(""));
@@ -522,15 +559,19 @@ $("#q").oninput = e => { state.q = e.target.value.trim().toLowerCase(); renderLi
 $("#f-course").onchange = e => { state.course = e.target.value; renderList(); };
 $("#f-source").onchange = e => { state.src = e.target.value; renderList(); };
 $("#f-action").onchange = e => { state.action = e.target.value; renderList(); };
+$("#f-status").onchange = e => { state.status = e.target.value; renderList(); };
 $("#sort").onchange = e => { state.sort = e.target.value; renderList(); };
 
 function filtered() {
-  const r = state.rows.filter(x =>
-    (!state.band || x.band === state.band) &&
-    (!state.course || x.course === state.course) &&
-    (!state.src || x.source === state.src) &&
-    (!state.action || x.next_action.code === state.action) &&
-    (!state.q || [x.enquiry_id, x.course, x.source, x.location, x.next_action.label].join(" ").toLowerCase().includes(state.q)));
+  const r = state.rows.filter(x => {
+    const callOutcome = state.calls[x.enquiry_id]?.outcome || "not_called";
+    return (!state.band || x.band === state.band) &&
+      (!state.course || x.course === state.course) &&
+      (!state.src || x.source === state.src) &&
+      (!state.action || x.next_action.code === state.action) &&
+      (!state.status || callOutcome === state.status) &&
+      (!state.q || [x.enquiry_id, x.course, x.source, x.location, x.next_action.label].join(" ").toLowerCase().includes(state.q));
+  });
   const cmp = {
     "score-desc": (a, b) => b.score - a.score,
     "score-asc": (a, b) => a.score - b.score,
@@ -561,15 +602,41 @@ function renderTiles() {
   });
 }
 
+function renderCallStrip() {
+  const el = $("#call-strip");
+  if (!el) return;
+  let called = 0, joined = 0;
+  const bandStats = { High: { called: 0, joined: 0 }, Medium: { called: 0, joined: 0 }, Low: { called: 0, joined: 0 } };
+  if (state.hasEnquiryId) {
+    state.rows.forEach(r => {
+      const c = state.calls[r.enquiry_id];
+      if (!c) return;
+      called++;
+      if (c.outcome === "joined") joined++;
+      if (bandStats[r.band]) {
+        bandStats[r.band].called++;
+        if (c.outcome === "joined") bandStats[r.band].joined++;
+      }
+    });
+  }
+  const bandParts = ["High", "Medium", "Low"]
+    .filter(b => bandStats[b].called > 0)
+    .map(b => `${b}: <b>${Math.round(bandStats[b].joined / bandStats[b].called * 100)}%</b> (${bandStats[b].joined}/${bandStats[b].called})`);
+  el.innerHTML = `<span><b>Call results:</b> Called <b>${called}</b> of <b>${state.rows.length}</b> · Joined <b>${joined}</b></span>` +
+    (bandParts.length ? `<span>Live join rate — ${bandParts.join(" · ")}</span>` : "") +
+    `<span class="note-sm">Based on logged calls; small samples are noisy</span>`;
+}
+
 function renderList() {
+  renderCallStrip();
   const rows = filtered();
-  const active = state.band || state.q || state.course || state.src || state.action;
+  const active = state.band || state.q || state.course || state.src || state.action || state.status;
   $("#count").innerHTML = `${rows.length} of ${state.rows.length}` +
     (active ? ` · <a href="#" id="clear">clear filters</a>` : "");
   if (active) $("#clear").onclick = e => { e.preventDefault(); clearFilters(); };
 
   if (!rows.length) {
-    $("#rows").innerHTML = `<tr><td colspan="6"><div class="empty"><b>No enquiries match</b>Try a different search or <a href="#" id="clear2">clear the filters</a>.</div></td></tr>`;
+    $("#rows").innerHTML = `<tr><td colspan="7"><div class="empty"><b>No enquiries match</b>Try a different search or <a href="#" id="clear2">clear the filters</a>.</div></td></tr>`;
     const c2 = $("#clear2"); if (c2) c2.onclick = e => { e.preventDefault(); clearFilters(); };
     return;
   }
@@ -583,6 +650,7 @@ function renderList() {
         <div class="tags"><span class="tag">replied ${fmtH(r.response_time_hours)}</span><span class="tag">${r.num_follow_ups} follow-up${r.num_follow_ups === 1 ? "" : "s"}</span>${r.attended_demo ? `<span class="tag yes">✓ demo</span>` : ""}${r.asked_about_fees ? `<span class="tag yes">✓ asked fees</span>` : ""}</div></td>
       <td class="why-cell"><div class="why"><span class="arrow ${top.direction === "raises" ? "up" : "down"}">${top.direction === "raises" ? "▲" : "▼"}</span> ${esc(top.text)}</div></td>
       <td>${actionHtml(r.next_action.code)}</td>
+      <td>${state.hasEnquiryId ? statusChipHtml(r.enquiry_id) : `<span class="c-none">–</span>`}</td>
       <td class="chev">${icon("i-chev")}</td></tr>`;
   }).join("");
   document.querySelectorAll("#rows tr[data-id]").forEach(tr => {
@@ -593,8 +661,8 @@ function renderList() {
 }
 
 function clearFilters() {
-  Object.assign(state, { band: "", q: "", course: "", src: "", action: "" });
-  $("#q").value = ""; $("#f-course").value = ""; $("#f-source").value = ""; $("#f-action").value = "";
+  Object.assign(state, { band: "", q: "", course: "", src: "", action: "", status: "" });
+  $("#q").value = ""; $("#f-course").value = ""; $("#f-source").value = ""; $("#f-action").value = ""; $("#f-status").value = "";
   renderTiles(); renderList();
 }
 
@@ -616,17 +684,24 @@ function renderSourceLine() {
 }
 
 function skeleton() {
-  $("#rows").innerHTML = Array.from({ length: 6 }, () => `<tr><td colspan="6"><div class="skel" style="width:${40 + Math.random() * 50}%"></div></td></tr>`).join("");
+  $("#rows").innerHTML = Array.from({ length: 6 }, () => `<tr><td colspan="7"><div class="skel" style="width:${40 + Math.random() * 50}%"></div></td></tr>`).join("");
+}
+
+async function loadCalls() {
+  try {
+    const c = await api("/api/calls");
+    state.calls = c.latest || {};
+  } catch { state.calls = {}; }
 }
 
 async function loadSample() {
   skeleton();
   try {
-    const d = await api("/api/enquiries");
-    Object.assign(state, { rows: d.rows, errors: d.errors, source: "sample", fileName: "" });
+    const [d] = await Promise.all([api("/api/enquiries"), loadCalls()]);
+    Object.assign(state, { rows: d.rows, errors: d.errors, source: "sample", fileName: "", hasEnquiryId: d.has_enquiry_id ?? true });
     renderSourceLine(); clearFilters();
   } catch (e) {
-    $("#rows").innerHTML = `<tr><td colspan="6"><div class="empty"><b>Could not load enquiries</b>${esc(e.message)}</div></td></tr>`;
+    $("#rows").innerHTML = `<tr><td colspan="7"><div class="empty"><b>Could not load enquiries</b>${esc(e.message)}</div></td></tr>`;
     $("#source-line").textContent = "The API is not reachable.";
   }
 }
@@ -641,7 +716,8 @@ async function uploadCsv(file) {
   skeleton();
   try {
     const d = await api("/score/csv", { method: "POST", headers: { "Content-Type": "text/csv" }, body: await file.text() });
-    Object.assign(state, { rows: d.rows, errors: d.errors, source: "upload", fileName: file.name });
+    await loadCalls();
+    Object.assign(state, { rows: d.rows, errors: d.errors, source: "upload", fileName: file.name, hasEnquiryId: d.has_enquiry_id ?? true });
     renderSourceLine(); clearFilters();
     toast(`Scored ${d.scored} of ${d.total} rows`);
   } catch (e) {
@@ -673,6 +749,8 @@ $("#btn-export").onclick = () => {
   const a = Object.assign(document.createElement("a"), { href: url, download: `call-list-${new Date().toISOString().slice(0, 10)}.csv` });
   document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
   toast(`Exported ${rows.length} enquiries`);
+};
+$("#btn-export-calls").onclick = () => { window.location.href = "/api/calls/export"; };
 };
 
 /* ---------------------------------------------------------------- drawer */
@@ -805,10 +883,35 @@ function renderDrawer() {
         <label class="switch">Asked about fees<input type="checkbox" name="asked_about_fees" ${input.asked_about_fees ? "checked" : ""}></label>
       </form>
     </div>`;
+  const existingCall = !drawer.isNew && state.hasEnquiryId ? state.calls[o?.enquiry_id || input.enquiry_id] : null;
+  if (drawer.callDraft === undefined) {
+    drawer.callDraft = { outcome: existingCall?.outcome || "", note: existingCall?.note || "", error: "" };
+  }
+  const canLogCall = !drawer.isNew && state.hasEnquiryId;
+  sections.callOutcome = `
+    <div class="d-sec">
+      <h3>Call outcome ${existingCall ? `<span class="r">${statusChipHtml(o?.enquiry_id || input.enquiry_id)}</span>` : ""}</h3>
+      ${!drawer.isNew && !state.hasEnquiryId
+        ? `<p class="sub">Add an enquiry_id column to log call outcomes.</p>`
+        : drawer.isNew
+          ? `<p class="sub">Score and save from the call list to log call outcomes.</p>`
+          : `<div class="outcome-grid" role="group" aria-label="Call outcome">
+              ${OUTCOMES.map(oc => `<button type="button" class="outcome-btn" data-outcome="${oc.code}" aria-pressed="${drawer.callDraft.outcome === oc.code}">${esc(oc.label)}</button>`).join("")}
+            </div>
+            <label class="sub" style="display:block;margin-bottom:4px">Optional note (max 200 chars)
+              <input class="field" id="call-note" maxlength="200" value="${esc(drawer.callDraft.note)}" placeholder="e.g. Parent asked for weekend batch">
+            </label>
+            <div class="call-actions">
+              <button type="button" class="btn sm primary" id="call-save" ${drawer.callDraft.outcome ? "" : "disabled"}>Save</button>
+              <button type="button" class="btn sm" id="call-undo" ${existingCall ? "" : "disabled"}>Undo</button>
+            </div>
+            ${drawer.callDraft.error ? `<div class="err">${esc(drawer.callDraft.error)}</div>` : ""}`
+      }
+    </div>`;
   const foot = `<p class="sub">Model v${esc(r.model_version)} · scored in ${r.latency_ms} ms</p>`;
   $("#d-body").innerHTML = drawer.isNew
     ? sections.form + sections.score + sections.rest + foot
-    : sections.score + sections.rest + sections.form + foot;
+    : sections.score + sections.rest + sections.callOutcome + sections.form + foot;
   // highlight the field the API rejected, e.g. "num_follow_ups: Input should be ..."
   if (error) error.split("; ").forEach(part => {
     const el = $("#d-form")?.elements[part.split(":")[0].trim()];
@@ -841,6 +944,64 @@ function renderDrawer() {
     if (row) FIELDS.forEach(f => drawer.input[f] = row[f]);
     drawer.current = drawer.original; drawer.error = null; renderDrawer();
   };
+  if (canLogCall) {
+    const eid = o?.enquiry_id || input.enquiry_id;
+    document.querySelectorAll(".outcome-btn[data-outcome]").forEach(btn => {
+      btn.onclick = () => {
+        drawer.callDraft.outcome = btn.dataset.outcome;
+        drawer.callDraft.error = "";
+        renderDrawer();
+      };
+    });
+    const noteEl = $("#call-note");
+    if (noteEl) noteEl.oninput = e => { drawer.callDraft.note = e.target.value; };
+    const saveBtn = $("#call-save");
+    if (saveBtn) saveBtn.onclick = async () => {
+      const outcome = drawer.callDraft.outcome;
+      if (!outcome) return;
+      const note = (drawer.callDraft.note || "").trim() || null;
+      const prev = state.calls[eid];
+      state.calls = { ...state.calls, [eid]: { enquiry_id: eid, outcome, note, timestamp: new Date().toISOString() } };
+      drawer.callDraft.error = "";
+      renderList(); renderDrawer();
+      try {
+        const res = await api("/api/calls", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ enquiry_id: eid, outcome, note }),
+        });
+        state.calls = res.latest || state.calls;
+        renderList(); renderDrawer();
+        toast("Call outcome saved");
+      } catch (err) {
+        if (prev) state.calls = { ...state.calls, [eid]: prev };
+        else { const copy = { ...state.calls }; delete copy[eid]; state.calls = copy; }
+        drawer.callDraft.error = err.message;
+        renderList(); renderDrawer();
+        toast(err.message, true);
+      }
+    };
+    const undoBtn = $("#call-undo");
+    if (undoBtn) undoBtn.onclick = async () => {
+      const prev = state.calls[eid];
+      const copy = { ...state.calls }; delete copy[eid]; state.calls = copy;
+      drawer.callDraft.error = "";
+      renderList(); renderDrawer();
+      try {
+        const res = await api(`/api/calls/${encodeURIComponent(eid)}`, { method: "DELETE" });
+        state.calls = res.latest || {};
+        const cur = state.calls[eid];
+        drawer.callDraft = { outcome: cur?.outcome || "", note: cur?.note || "", error: "" };
+        renderList(); renderDrawer();
+        toast("Latest call outcome undone");
+      } catch (err) {
+        if (prev) state.calls = { ...state.calls, [eid]: prev };
+        drawer.callDraft.error = err.message;
+        renderList(); renderDrawer();
+        toast(err.message, true);
+      }
+    };
+  }
 }
 
 /* ---------------------------------------------------------------- tooltip */
