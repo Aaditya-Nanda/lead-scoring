@@ -215,7 +215,17 @@ def draft_message(enquiry: dict, action_code: str, client: httpx.Client | None =
                 client.close()
         text = data["choices"][0]["message"]["content"].strip().strip('"')
         usage = data.get("usage", {}) or {}
-    except Exception as exc:  # network error, timeout, bad JSON, rate limit...
+    except httpx.HTTPStatusError as exc:
+        code = exc.response.status_code
+        hint = {
+            401: "check API key / base URL",
+            403: "key not allowed for this model",
+            404: "check base URL / model name",
+            429: "rate limited",
+        }.get(code, "provider error")
+        fallback["rejected_reason"] = f"LLM call failed: HTTP {code} ({hint})"
+        return fallback
+    except Exception as exc:  # network error, timeout, bad JSON...
         fallback["rejected_reason"] = f"LLM call failed: {type(exc).__name__}"
         return fallback
 
