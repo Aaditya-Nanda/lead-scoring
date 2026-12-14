@@ -35,7 +35,7 @@ from src.call_log import (
     undo_latest_call,
     validate_enquiry_id,
 )
-from src.llm import draft_message, llm_enabled
+from src.llm import clear_runtime_config, draft_message, get_llm_status, llm_enabled, set_runtime_config
 from src.schema import ALIASES, COURSES, LOCATIONS, MAX_FOLLOW_UPS, MAX_RESPONSE_TIME_HOURS, SOURCES
 from src.scorer import LeadScorer, ScoringError
 
@@ -340,6 +340,32 @@ def delete_call(enquiry_id: str) -> dict:
         raise HTTPException(422, str(exc))
     res = undo_latest_call(eid)
     return {**res, **get_calls_state(_current_band_by_id())}
+
+
+class LLMConfigInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    api_key: str = Field(min_length=1, max_length=300)
+    base_url: str | None = Field(default=None, max_length=300)
+    model: str | None = Field(default=None, max_length=120)
+
+
+@app.get("/api/llm/status", tags=["AI"], summary="Current LLM status (never exposes API key)")
+def llm_status() -> dict:
+    return get_llm_status()
+
+
+@app.post("/api/llm/config", tags=["AI"], summary="Set an in-memory LLM API key for this server session")
+def llm_config(payload: LLMConfigInput) -> dict:
+    try:
+        return set_runtime_config(payload.api_key, payload.base_url, payload.model)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+
+
+@app.delete("/api/llm/config", tags=["AI"], summary="Clear the in-memory LLM API key")
+def llm_config_clear() -> dict:
+    return clear_runtime_config()
 
 
 @app.get("/", include_in_schema=False)

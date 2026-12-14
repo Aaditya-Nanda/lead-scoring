@@ -20,11 +20,17 @@ endpoint, or a local Ollama server).
 import json
 import os
 import re
+import threading
 
 import httpx
 from dotenv import load_dotenv
 
 load_dotenv()
+
+_RUNTIME_LOCK = threading.Lock()
+_RUNTIME_CONFIG: dict[str, str | None] = {"api_key": None, "base_url": None, "model": None}
+DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
+DEFAULT_MODEL = "llama-3.1-8b-instant"
 
 SYSTEM_PROMPT = """You write short WhatsApp messages that a counsellor at a coaching institute sends to a student who made an enquiry.
 Rules:
@@ -52,8 +58,63 @@ TEMPLATES = {
 }
 
 
+def _effective_config() -> tuple[str | None, str, str, str]:
+    """Return (api_key, base_url, model, source). Never expose api_key via HTTP."""
+    with _RUNTIME_LOCK:
+        rt_key = _RUNTIME_CONFIG["api_key"]
+        rt_base = _RUNTIME_CONFIG["base_url"]
+        rt_model = _RUNTIME_CONFIG["model"]
+    env_key = os.getenv("LLM_API_KEY") or None
+    if rt_key:
+        api_key = rt_key
+        source = "runtime"
+    elif env_key:
+        api_key = env_key
+        source = "env"
+    else:
+        api_key = None
+        source = "none"
+    base_url = (rt_base or os.getenv("LLM_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
+    model = rt_model or os.getenv("LLM_MODEL") or DEFAULT_MODEL
+    return api_key, base_url, model, source
+
+
 def llm_enabled() -> bool:
-    return bool(os.getenv("LLM_API_KEY"))
+    api_key, _, _, _ = _effective_config()
+    return bool(api_key)
+
+
+def get_llm_status() -> dict:
+    api_key, base_url, model, source = _effective_config()
+    return {
+        "enabled": bool(api_key),
+        "source": source,
+        "base_url": base_url,
+        "model": model,
+    }
+
+
+def set_runtime_config(api_key: str, base_url: str | None = None, model: str | None = None) -> dict:
+    clean_key = api_key.strip()
+    if not clean_key:
+        raise ValueError("API key cannot be empty")
+    clean_base = base_url.strip().rstrip("/") if base_url and base_url.strip() else None
+    if clean_base and not (clean_base.startswith("https://") or clean_base.startswith("http://")):
+        raise ValueError("Base URL must start with http:// or https://")
+    clean_model = model.strip() if model and model.strip() else None
+    with _RUNTIME_LOCK:
+        _RUNTIME_CONFIG["api_key"] = clean_key
+        _RUNTIME_CONFIG["base_url"] = clean_base
+        _RUNTIME_CONFIG["model"] = clean_model
+    return get_llm_status()
+
+
+def clear_runtime_config() -> dict:
+    with _RUNTIME_LOCK:
+        _RUNTIME_CONFIG["api_key"] = None
+        _RUNTIME_CONFIG["base_url"] = None
+        _RUNTIME_CONFIG["model"] = None
+    return get_llm_status()
 
 
 def _price(name: str, default: float) -> float:
@@ -108,7 +169,8 @@ def draft_message(enquiry: dict, action_code: str, client: httpx.Client | None =
         "cost_usd": 0.0,
         "tokens": {"input": 0, "output": 0},
     }
-    if not llm_enabled():
+    api_key, base, model, _ = _effective_config()
+    if not api_key:
         fallback["rejected_reason"] = "LLM disabled (no LLM_API_KEY)"
         return fallback
 
@@ -120,7 +182,7 @@ def draft_message(enquiry: dict, action_code: str, client: httpx.Client | None =
         "next_action": action_code,
     }
     body = {
-        "model": os.getenv("LLM_MODEL", "llama-3.1-8b-instant"),
+        "model": model,
         "temperature": 0.3,
         "max_tokens": 150,
         "messages": [
@@ -128,14 +190,13 @@ def draft_message(enquiry: dict, action_code: str, client: httpx.Client | None =
             {"role": "user", "content": json.dumps(facts)},
         ],
     }
-    base = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
     try:
         own_client = client is None
         client = client or httpx.Client(timeout=float(os.getenv("LLM_TIMEOUT_SECONDS", "8")))
         try:
             r = client.post(
                 f"{base}/chat/completions",
-                headers={"Authorization": f"Bearer {os.getenv('LLM_API_KEY')}"},
+                headers={"Authorization": f"Bearer {api_key}"},
                 json=body,
             )
             r.raise_for_status()

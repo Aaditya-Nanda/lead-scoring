@@ -225,6 +225,16 @@ td.chev { color: var(--muted); width: 28px; }
 .outcome-btn:hover { background: var(--hover); }
 .outcome-btn[aria-pressed="true"] { outline: 2px solid var(--accent); border-color: var(--accent); background: var(--accent-bg); color: var(--accent-ink); }
 .call-actions { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.chip-btn { cursor: pointer; font: inherit; font-size: 12px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); }
+.chip-btn:hover { background: var(--hover); border-color: var(--accent); }
+.modal-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; display: grid; place-items: center; padding: 16px; }
+.modal-scrim.open { opacity: 1; pointer-events: auto; }
+.modal { width: min(440px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-lg); padding: 18px; }
+.modal h2 { margin: 0 0 4px; font-size: 16px; }
+.modal p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+.modal .form { grid-template-columns: 1fr; gap: 10px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.modal-foot .left { margin-right: auto; }
 
 /* ---------- insights ---------- */
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
@@ -331,7 +341,7 @@ details.more summary { cursor: pointer; font-size: 13px; color: var(--accent-ink
     </nav>
     <div class="top-right">
       <span class="chip model" id="chip-model"><span class="dot"></span>Model …</span>
-      <span class="chip ai" id="chip-ai" title="Optional AI-written WhatsApp messages"><span class="dot"></span>AI messages</span>
+      <button type="button" class="chip chip-btn ai" id="chip-ai" title="Add your own AI API key"><span class="dot"></span>Add AI</button>
       <button class="icon-btn" id="theme-btn" aria-label="Theme"><svg class="i"><use href="#i-auto"/></svg></button>
     </div>
   </div>
@@ -451,6 +461,31 @@ details.more summary { cursor: pointer; font-size: 13px; color: var(--accent-ink
 <div id="tip" role="tooltip"></div>
 <div class="toast-area" id="toasts" aria-live="polite"></div>
 <div class="dropzone" id="dropzone">Drop your CSV to score it</div>
+
+<!-- ======================= ADD AI MODAL ======================= -->
+<div class="modal-scrim" id="ai-scrim" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ai-title">
+    <h2 id="ai-title">Add AI</h2>
+    <p id="ai-sub">Add an OpenAI-compatible API key to draft WhatsApp messages. Kept in memory only for this server session — never saved to disk or git.</p>
+    <form class="form" id="ai-form" autocomplete="off">
+      <label>API key
+        <input class="field" id="ai-key" type="password" placeholder="Paste your API key (e.g. gsk_…)" autocomplete="off" required>
+      </label>
+      <label>Base URL (optional)
+        <input class="field" id="ai-base" type="url" placeholder="https://api.groq.com/openai/v1">
+      </label>
+      <label>Model (optional)
+        <input class="field" id="ai-model" type="text" placeholder="llama-3.1-8b-instant">
+      </label>
+      <div class="err" id="ai-err" hidden></div>
+      <div class="modal-foot">
+        <button type="button" class="btn left" id="ai-remove" hidden>Remove key</button>
+        <button type="button" class="btn" id="ai-cancel">Cancel</button>
+        <button type="submit" class="btn primary" id="ai-save">Save &amp; enable</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -1138,6 +1173,84 @@ function drawDrivers(coefs, baseRate) {
 let resizeT;
 window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(renderCharts, 150); });
 
+/* ---------------------------------------------------------------- Add AI modal */
+let aiStatus = { enabled: false, source: "none", base_url: "https://api.groq.com/openai/v1", model: "llama-3.1-8b-instant" };
+function updateAiChip(status) {
+  aiStatus = { ...aiStatus, ...(status || {}) };
+  const on = Boolean(aiStatus.enabled);
+  const el = $("#chip-ai");
+  el.innerHTML = `<span class="dot ${on ? "on" : ""}"></span>${on ? "AI on" : "Add AI"}`;
+  el.title = on ? `AI enabled (${aiStatus.model || "custom"} · ${aiStatus.source || "active"}). Click to manage.` : "Add your own AI API key";
+}
+async function openAiModal() {
+  $("#ai-err").hidden = true;
+  $("#ai-err").textContent = "";
+  $("#ai-key").value = "";
+  try {
+    const s = await api("/api/llm/status");
+    updateAiChip(s);
+  } catch {}
+  $("#ai-base").value = aiStatus.base_url || "";
+  $("#ai-model").value = aiStatus.model || "";
+  $("#ai-remove").hidden = aiStatus.source !== "runtime";
+  $("#ai-key").placeholder = aiStatus.enabled ? "Enter a new key to replace current key" : "Paste your API key (e.g. gsk_…)";
+  $("#ai-scrim").classList.add("open");
+  $("#ai-scrim").setAttribute("aria-hidden", "false");
+  setTimeout(() => $("#ai-key").focus(), 40);
+}
+function closeAiModal() {
+  $("#ai-scrim").classList.remove("open");
+  $("#ai-scrim").setAttribute("aria-hidden", "true");
+  $("#ai-key").value = "";
+}
+$("#chip-ai").onclick = openAiModal;
+$("#ai-cancel").onclick = closeAiModal;
+$("#ai-scrim").onclick = e => { if (e.target === $("#ai-scrim")) closeAiModal(); };
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("#ai-scrim").classList.contains("open")) closeAiModal();
+});
+$("#ai-form").onsubmit = async e => {
+  e.preventDefault();
+  const api_key = $("#ai-key").value.trim();
+  const base_url = $("#ai-base").value.trim() || null;
+  const model = $("#ai-model").value.trim() || null;
+  if (!api_key) {
+    $("#ai-err").textContent = "Please enter an API key.";
+    $("#ai-err").hidden = false;
+    return;
+  }
+  $("#ai-err").hidden = true;
+  $("#ai-save").disabled = true;
+  try {
+    const s = await api("/api/llm/config", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ api_key, base_url, model }),
+    });
+    updateAiChip(s);
+    closeAiModal();
+    toast("AI enabled (in memory for this session)");
+    if (drawer) rescore(true);
+  } catch (err) {
+    $("#ai-err").textContent = err.message;
+    $("#ai-err").hidden = false;
+  } finally {
+    $("#ai-save").disabled = false;
+  }
+};
+$("#ai-remove").onclick = async () => {
+  try {
+    const s = await api("/api/llm/config", { method: "DELETE" });
+    updateAiChip(s);
+    closeAiModal();
+    toast("AI key removed");
+    if (drawer) rescore(true);
+  } catch (err) {
+    $("#ai-err").textContent = err.message;
+    $("#ai-err").hidden = false;
+  }
+};
+
 /* ---------------------------------------------------------------- boot */
 async function boot() {
   applyTheme();
@@ -1145,7 +1258,7 @@ async function boot() {
     const h = await api("/health");
     $("#chip-model").innerHTML = `<span class="dot ${h.status === "ok" ? "on" : ""}"></span>Model v${esc(h.model_version ?? "–")}`;
     $("#chip-model").title = h.trained_at ? `Trained ${h.trained_at}` : "Model not loaded";
-    $("#chip-ai").innerHTML = `<span class="dot ${h.llm_enabled ? "on" : ""}"></span>AI messages ${h.llm_enabled ? "on" : "off"}`;
+    updateAiChip({ enabled: h.llm_enabled });
   } catch { $("#chip-model").textContent = "API offline"; }
   if (location.hash === "#insights") showView("insights");
   await loadSample();
