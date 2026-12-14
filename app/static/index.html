@@ -624,6 +624,7 @@ function renderCallStrip() {
     .map(b => `${b}: <b>${Math.round(bandStats[b].joined / bandStats[b].called * 100)}%</b> (${bandStats[b].joined}/${bandStats[b].called})`);
   el.innerHTML = `<span><b>Call results:</b> Called <b>${called}</b> of <b>${state.rows.length}</b> · Joined <b>${joined}</b></span>` +
     (bandParts.length ? `<span>Live join rate — ${bandParts.join(" · ")}</span>` : "") +
+    (state.callsError ? `<span class="fail">(${esc(state.callsError)})</span>` : "") +
     `<span class="note-sm">Based on logged calls; small samples are noisy</span>`;
 }
 
@@ -691,7 +692,11 @@ async function loadCalls() {
   try {
     const c = await api("/api/calls");
     state.calls = c.latest || {};
-  } catch { state.calls = {}; }
+    state.callsError = "";
+  } catch (e) {
+    state.calls = {};
+    state.callsError = e.message || "Call log unavailable";
+  }
 }
 
 async function loadSample() {
@@ -751,7 +756,6 @@ $("#btn-export").onclick = () => {
   toast(`Exported ${rows.length} enquiries`);
 };
 $("#btn-export-calls").onclick = () => { window.location.href = "/api/calls/export"; };
-};
 
 /* ---------------------------------------------------------------- drawer */
 let drawer = null; // { input, original, current, returnFocus }
