@@ -241,13 +241,22 @@ def _call_chat(messages: list[dict], client: httpx.Client | None = None) -> tupl
         usage = data.get("usage", {}) or {}
     except httpx.HTTPStatusError as exc:
         code = exc.response.status_code
+        detail = ""
+        try:
+            err_json = exc.response.json()
+            if isinstance(err_json, dict):
+                err_obj = err_json.get("error")
+                if isinstance(err_obj, dict) and err_obj.get("message"):
+                    detail = f" — {str(err_obj['message'])[:120]}"
+        except Exception:
+            pass
         hint = {
             401: "check API key / base URL",
             403: "key not allowed for this model",
-            404: "check base URL / model name",
+            404: f"model '{model}' not found at {base}",
             429: "rate limited",
         }.get(code, "provider error")
-        return None, {"input": 0, "output": 0}, 0.0, f"LLM call failed: HTTP {code} ({hint})"
+        return None, {"input": 0, "output": 0}, 0.0, f"LLM call failed: HTTP {code} ({hint}){detail}"
     except Exception as exc:  # network error, timeout, bad JSON...
         return None, {"input": 0, "output": 0}, 0.0, f"LLM call failed: {type(exc).__name__}"
 
