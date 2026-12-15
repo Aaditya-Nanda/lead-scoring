@@ -38,6 +38,7 @@ from src.call_log import (
 from src.llm import (
     clear_runtime_config,
     draft_message,
+    fetch_provider_models,
     get_llm_status,
     llm_enabled,
     rewrite_message,
@@ -374,6 +375,23 @@ def llm_config(payload: LLMConfigInput) -> dict:
 @app.delete("/api/llm/config", tags=["AI"], summary="Clear the in-memory LLM API key")
 def llm_config_clear() -> dict:
     return clear_runtime_config()
+
+
+class LLMModelsInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    api_key: str | None = Field(default=None, max_length=300)
+    base_url: str | None = Field(default=None, max_length=300)
+
+
+@app.post("/api/llm/models", tags=["AI"], summary="List available models from the selected provider")
+def llm_models(payload: LLMModelsInput) -> dict:
+    try:
+        return {"models": fetch_provider_models(payload.api_key, payload.base_url)}
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+    except Exception as exc:
+        raise HTTPException(502, f"Could not load models: {type(exc).__name__}")
 
 
 class MessageDefaultInput(BaseModel):

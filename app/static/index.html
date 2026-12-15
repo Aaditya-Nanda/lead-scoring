@@ -493,27 +493,31 @@ details.more summary { cursor: pointer; font-size: 13px; color: var(--accent-ink
     <div class="modal-body">
     <div class="ai-saved" id="ai-saved" hidden></div>
     <form class="form" id="ai-form" autocomplete="off">
-      <label>Provider
+      <label>1. Provider
         <select class="field" id="ai-provider">
-          <option value="groq">Groq (recommended · free tier)</option>
-          <option value="openai">OpenAI</option>
-          <option value="gemini">Google Gemini</option>
-          <option value="openrouter">OpenRouter</option>
+          <option value="groq">Groq (free tier)</option>
+          <option value="openrouter">OpenRouter (free &amp; paid models)</option>
+          <option value="openai">OpenAI (paid)</option>
+          <option value="gemini">Google Gemini (free tier &amp; paid)</option>
           <option value="custom">Custom / Local Ollama</option>
         </select>
       </label>
-      <label>API key
+      <label>2. API key
         <span class="key-wrap">
           <input class="field" id="ai-key" type="password" placeholder="Paste your API key (e.g. gsk_…)" autocomplete="off">
           <button type="button" class="btn sm" id="ai-toggle-key" aria-label="Show API key">Show</button>
         </span>
       </label>
+      <label>3. Model
+        <span class="key-wrap">
+          <select class="field" id="ai-model-select"></select>
+          <button type="button" class="btn sm" id="ai-fetch-models" title="Load available models from your provider account">Load</button>
+        </span>
+        <input class="field" id="ai-model-custom" type="text" placeholder="Enter custom model ID" hidden style="margin-top:6px">
+        <span class="hint">Pick a Free or Paid model, or click Load after entering your key.</span>
+      </label>
       <label>Base URL
         <input class="field" id="ai-base" type="url" placeholder="https://api.groq.com/openai/v1">
-      </label>
-      <label>Model ID
-        <input class="field" id="ai-model" type="text" placeholder="llama-3.1-8b-instant">
-        <span class="hint">Exact model ID from your provider (not a custom key label).</span>
       </label>
       <div class="err" id="ai-err" hidden></div>
       <div class="modal-foot">
@@ -1285,34 +1289,134 @@ window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTi
 
 /* ---------------------------------------------------------------- Add AI modal */
 const AI_PRESETS = {
-  groq:       { base_url: "https://api.groq.com/openai/v1", model: "llama-3.1-8b-instant", hint: "gsk_…" },
-  openai:     { base_url: "https://api.openai.com/v1", model: "gpt-4o-mini", hint: "sk-…" },
-  gemini:     { base_url: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-2.5-flash", hint: "AIza…" },
-  openrouter: { base_url: "https://openrouter.ai/api/v1", model: "meta-llama/llama-3.1-8b-instruct", hint: "sk-or-…" },
-  custom:     { base_url: "http://localhost:11434/v1", model: "llama3.1", hint: "API key or 'ollama'" },
+  groq: {
+    base_url: "https://api.groq.com/openai/v1",
+    hint: "gsk_…",
+    models: [
+      { id: "llama-3.1-8b-instant", label: "Llama 3.1 8B Instant", tier: "free" },
+      { id: "llama-3.3-70b-versatile", label: "Llama 3.3 70B Versatile", tier: "free" },
+      { id: "gemma2-9b-it", label: "Gemma 2 9B", tier: "free" },
+    ],
+  },
+  openrouter: {
+    base_url: "https://openrouter.ai/api/v1",
+    hint: "sk-or-…",
+    models: [
+      { id: "meta-llama/llama-3.3-70b-instruct:free", label: "Llama 3.3 70B Instruct (:free)", tier: "free" },
+      { id: "google/gemma-3-27b-it:free", label: "Gemma 3 27B (:free)", tier: "free" },
+      { id: "qwen/qwen3-14b:free", label: "Qwen 3 14B (:free)", tier: "free" },
+      { id: "deepseek/deepseek-r1-0528:free", label: "DeepSeek R1 (:free)", tier: "free" },
+      { id: "openai/gpt-4o-mini", label: "OpenAI GPT-4o mini (paid)", tier: "paid" },
+      { id: "anthropic/claude-3.5-haiku", label: "Claude 3.5 Haiku (paid)", tier: "paid" },
+      { id: "google/gemini-2.5-flash", label: "Gemini 2.5 Flash (paid)", tier: "paid" },
+    ],
+  },
+  openai: {
+    base_url: "https://api.openai.com/v1",
+    hint: "sk-…",
+    models: [
+      { id: "gpt-4o-mini", label: "GPT-4o mini (paid)", tier: "paid" },
+      { id: "gpt-4.1-mini", label: "GPT-4.1 mini (paid)", tier: "paid" },
+      { id: "gpt-4o", label: "GPT-4o (paid)", tier: "paid" },
+    ],
+  },
+  gemini: {
+    base_url: "https://generativelanguage.googleapis.com/v1beta/openai",
+    hint: "AIza…",
+    models: [
+      { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash (free tier / paid)", tier: "free" },
+      { id: "gemini-2.5-pro", label: "Gemini 2.5 Pro (paid)", tier: "paid" },
+    ],
+  },
+  custom: {
+    base_url: "http://localhost:11434/v1",
+    hint: "API key or 'ollama'",
+    models: [
+      { id: "llama3.1", label: "Ollama Llama 3.1 (local free)", tier: "free" },
+    ],
+  },
 };
 function detectProvider(baseUrl) {
   const u = (baseUrl || "").toLowerCase();
   if (u.includes("groq.com")) return "groq";
+  if (u.includes("openrouter.ai")) return "openrouter";
   if (u.includes("openai.com")) return "openai";
   if (u.includes("generativelanguage.googleapis.com")) return "gemini";
-  if (u.includes("openrouter.ai")) return "openrouter";
   return "custom";
 }
-let aiStatus = { enabled: false, source: "none", base_url: AI_PRESETS.groq.base_url, model: AI_PRESETS.groq.model };
+function populateModels(models, selectedId) {
+  const sel = $("#ai-model-select");
+  const free = models.filter(m => m.tier === "free");
+  const paid = models.filter(m => m.tier !== "free");
+  let html = "";
+  if (free.length) {
+    html += `<optgroup label="Free models">${free.map(m => `<option value="${esc(m.id)}">${esc(m.label || m.id)}</option>`).join("")}</optgroup>`;
+  }
+  if (paid.length) {
+    html += `<optgroup label="Paid models">${paid.map(m => `<option value="${esc(m.id)}">${esc(m.label || m.id)}</option>`).join("")}</optgroup>`;
+  }
+  html += `<option value="__custom__">Custom model ID…</option>`;
+  sel.innerHTML = html;
+  const match = models.some(m => m.id === selectedId);
+  if (match) {
+    sel.value = selectedId;
+    $("#ai-model-custom").hidden = true;
+    $("#ai-model-custom").value = "";
+  } else if (selectedId) {
+    sel.value = "__custom__";
+    $("#ai-model-custom").hidden = false;
+    $("#ai-model-custom").value = selectedId;
+  } else if (models.length) {
+    sel.value = models[0].id;
+    $("#ai-model-custom").hidden = true;
+  }
+}
+function selectedModelId() {
+  const v = $("#ai-model-select").value;
+  return v === "__custom__" ? $("#ai-model-custom").value.trim() : v;
+}
+let aiStatus = { enabled: false, source: "none", base_url: AI_PRESETS.groq.base_url, model: AI_PRESETS.groq.models[0].id };
 function updateAiChip(status) {
   aiStatus = { ...aiStatus, ...(status || {}) };
   const on = Boolean(aiStatus.enabled);
   const el = $("#chip-ai");
   el.innerHTML = `<span class="dot ${on ? "on" : ""}"></span>${on ? "AI on" : "Add AI"}`;
-  el.title = on ? `AI enabled (${aiStatus.model || "custom"} · ${aiStatus.source || "active"}). Click to manage.` : "Add your own AI API key";
+  el.title = on ? `AI enabled (${aiStatus.model || "custom"}). Click to configure.` : "Add your AI API key";
 }
 $("#ai-provider").onchange = e => {
   const p = AI_PRESETS[e.target.value];
   if (!p) return;
   $("#ai-base").value = p.base_url;
-  $("#ai-model").value = p.model;
-  $("#ai-key").placeholder = aiStatus.enabled ? "Paste a new API key to replace the saved one" : `Paste your API key (e.g. ${p.hint})`;
+  populateModels(p.models, p.models[0]?.id || "");
+  $("#ai-key").placeholder = aiStatus.enabled ? "Leave blank to keep saved key" : `Paste your API key (e.g. ${p.hint})`;
+};
+$("#ai-model-select").onchange = e => {
+  const custom = e.target.value === "__custom__";
+  $("#ai-model-custom").hidden = !custom;
+  if (custom) $("#ai-model-custom").focus();
+};
+$("#ai-fetch-models").onclick = async () => {
+  const btn = $("#ai-fetch-models");
+  const api_key = $("#ai-key").value.trim() || null;
+  const base_url = $("#ai-base").value.trim() || null;
+  $("#ai-err").hidden = true;
+  btn.disabled = true; btn.textContent = "…";
+  try {
+    const res = await api("/api/llm/models", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ api_key, base_url }),
+    });
+    const list = (res.models || []).map(m => ({ id: m.id, label: m.tier === "free" ? `${m.id} (free)` : m.id, tier: m.tier }));
+    if (!list.length) { toast("No models returned; using preset list"); return; }
+    populateModels(list, selectedModelId() || list[0].id);
+    toast(`Loaded ${list.length} models`);
+  } catch (err) {
+    $("#ai-err").textContent = err.message;
+    $("#ai-err").hidden = false;
+  } finally {
+    btn.disabled = false; btn.textContent = "Load";
+  }
 };
 $("#ai-toggle-key").onclick = () => {
   const k = $("#ai-key");
@@ -1332,28 +1436,28 @@ async function openAiModal() {
     updateAiChip(s);
   } catch {}
   $("#ai-base").value = aiStatus.base_url || AI_PRESETS.groq.base_url;
-  $("#ai-model").value = aiStatus.model || AI_PRESETS.groq.model;
-  $("#ai-provider").value = detectProvider($("#ai-base").value);
+  const prov = detectProvider($("#ai-base").value);
+  $("#ai-provider").value = prov;
+  populateModels(AI_PRESETS[prov].models, aiStatus.model || AI_PRESETS[prov].models[0].id);
   const savedBox = $("#ai-saved");
   if (aiStatus.enabled) {
-    const srcLabel = aiStatus.source === "runtime" ? "saved in memory for this session" : "loaded from .env";
     const hint = aiStatus.key_hint ? ` (${aiStatus.key_hint})` : "";
-    savedBox.innerHTML = `<div><b>✓ API key saved${esc(hint)}</b>Active model: <code>${esc(aiStatus.model || "llama-3.1-8b-instant")}</code> · ${srcLabel}. Leave key blank to update provider/model, or paste a new key to replace it.</div>`;
+    savedBox.innerHTML = `<div><b>✓ API key connected${esc(hint)}</b>Model: <code>${esc(aiStatus.model || "llama-3.1-8b-instant")}</code>. You can switch model below or remove the key.</div>`;
     savedBox.hidden = false;
-    $("#ai-save").textContent = "Save changes";
+    $("#ai-save").textContent = "Save";
     $("#ai-key").required = false;
-    $("#ai-key").placeholder = "Leave blank to keep saved key, or paste a new one";
+    $("#ai-key").placeholder = "Leave blank to keep connected key";
   } else {
     savedBox.hidden = true;
     savedBox.innerHTML = "";
     $("#ai-save").textContent = "Save & enable";
     $("#ai-key").required = true;
-    $("#ai-key").placeholder = `Paste your API key (e.g. ${AI_PRESETS[$("#ai-provider").value].hint})`;
+    $("#ai-key").placeholder = `Paste your API key (e.g. ${AI_PRESETS[prov].hint})`;
   }
   $("#ai-remove").hidden = aiStatus.source !== "runtime";
   $("#ai-scrim").classList.add("open");
   $("#ai-scrim").setAttribute("aria-hidden", "false");
-  setTimeout(() => $("#ai-key").focus(), 40);
+  setTimeout(() => (aiStatus.enabled ? $("#ai-model-select") : $("#ai-key")).focus(), 40);
 }
 function closeAiModal() {
   $("#ai-scrim").classList.remove("open");
@@ -1372,9 +1476,14 @@ $("#ai-form").onsubmit = async e => {
   e.preventDefault();
   const api_key = $("#ai-key").value.trim() || null;
   const base_url = $("#ai-base").value.trim() || null;
-  const model = $("#ai-model").value.trim() || null;
+  const model = selectedModelId() || null;
   if (!api_key && aiStatus.source !== "runtime") {
     $("#ai-err").textContent = "Please enter an API key.";
+    $("#ai-err").hidden = false;
+    return;
+  }
+  if (!model) {
+    $("#ai-err").textContent = "Please select or enter a model ID.";
     $("#ai-err").hidden = false;
     return;
   }

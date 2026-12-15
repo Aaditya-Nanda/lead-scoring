@@ -113,3 +113,23 @@ def test_message_rewrite_with_mocked_llm(monkeypatch):
     assert res["source"] == "llm"
     assert res["text"] == mock_reply
     assert res["tokens"] == {"input": 120, "output": 20}
+
+
+def test_fetch_provider_models_tags_free_and_paid():
+    import httpx
+    from src.llm import fetch_provider_models
+
+    def handler(request):
+        return httpx.Response(200, json={
+            "data": [
+                {"id": "openai/gpt-4o-mini", "pricing": {"prompt": "0.00015", "completion": "0.0006"}},
+                {"id": "meta-llama/llama-3.3-70b-instruct:free", "pricing": {"prompt": "0", "completion": "0"}},
+            ]
+        })
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    models = fetch_provider_models("sk-or-test", "https://openrouter.ai/api/v1", client=client)
+    assert models[0]["id"] == "meta-llama/llama-3.3-70b-instruct:free"
+    assert models[0]["tier"] == "free"
+    assert models[1]["id"] == "openai/gpt-4o-mini"
+    assert models[1]["tier"] == "paid"

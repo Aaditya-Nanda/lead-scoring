@@ -127,6 +127,48 @@ def clear_runtime_config() -> dict:
     return get_llm_status()
 
 
+def fetch_provider_models(
+    api_key: str | None = None,
+    base_url: str | None = None,
+    client: httpx.Client | None = None,
+) -> list[dict]:
+    """Fetch available models from an OpenAI-compatible /models endpoint."""
+    eff_key, eff_base, _, _ = _effective_config()
+    key = (api_key or "").strip() or eff_key
+    base = (base_url or "").strip().rstrip("/") or eff_base
+    if not key:
+        raise ValueError("Enter an API key first to load models")
+    if not (base.startswith("https://") or base.startswith("http://")):
+        raise ValueError("Base URL must start with http:// or https://")
+
+    own_client = client is None
+    client = client or httpx.Client(timeout=6.0)
+    try:
+        r = client.get(f"{base}/models", headers={"Authorization": f"Bearer {key}"})
+        r.raise_for_status()
+        payload = r.json()
+    finally:
+        if own_client:
+            client.close()
+
+    items = payload.get("data") if isinstance(payload, dict) else None
+    if not isinstance(items, list):
+        return []
+
+    out: list[dict] = []
+    for m in items:
+        if not isinstance(m, dict) or not m.get("id"):
+            continue
+        mid = str(m["id"])
+        pricing = m.get("pricing") if isinstance(m.get("pricing"), dict) else {}
+        is_free = mid.endswith(":free") or (
+            str(pricing.get("prompt", "")) == "0" and str(pricing.get("completion", "")) == "0"
+        )
+        out.append({"id": mid, "name": str(m.get("name") or mid), "tier": "free" if is_free else "paid"})
+    out.sort(key=lambda x: (0 if x["tier"] == "free" else 1, x["id"].lower()))
+    return out[:150]
+
+
 def _price(name: str, default: float) -> float:
     try:
         return float(os.getenv(name, default))
