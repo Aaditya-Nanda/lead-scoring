@@ -254,6 +254,35 @@ td.chev { color: var(--muted); width: 28px; }
 .key-wrap .field { flex: 1; min-width: 0; }
 .key-wrap .btn { height: 36px; padding: 0 12px; }
 
+/* ---------- floating AI assistant orb & blurred popup ---------- */
+.ai-orb { position: fixed; right: 24px; bottom: 24px; width: 56px; height: 56px; border-radius: 50%; border: 0; background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent) 75%, #fff), var(--accent)); color: #fff; box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 45%, rgba(0,0,0,.35)); cursor: grab; z-index: 65; display: grid; place-items: center; touch-action: none; transition: transform .22s cubic-bezier(.2,.9,.3,1.2), box-shadow .2s; }
+.ai-orb[hidden] { display: none; }
+.ai-orb:hover { transform: scale(1.07); box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 60%, rgba(0,0,0,.4)); }
+.ai-orb.dragging { cursor: grabbing; transition: none; transform: scale(1.08); }
+.ai-orb.active { transform: scale(1.16); }
+.ai-orb svg { width: 24px; height: 24px; }
+.ast-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.38); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .22s ease; z-index: 64; display: grid; place-items: center; padding: 16px; }
+.ast-scrim.open { opacity: 1; pointer-events: auto; }
+.ast-pop { width: min(500px, 100%); max-height: 82vh; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; transform: translateY(18px) scale(.92); opacity: 0; transition: transform .24s cubic-bezier(.2,.9,.3,1.15), opacity .2s ease; }
+.ast-scrim.open .ast-pop { transform: none; opacity: 1; }
+.ast-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.ast-head h2 { margin: 0; font-size: 15px; }
+.ast-head .r { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.ast-notes { padding: 10px 16px; background: var(--accent-bg); border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); }
+.ast-notes b { color: var(--accent-ink); display: block; margin-bottom: 3px; font-size: 12px; }
+.ast-msgs { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-height: 200px; }
+.ast-msg { max-width: 88%; padding: 10px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.45; white-space: pre-wrap; }
+.ast-msg.bot { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.ast-msg.user { align-self: flex-end; background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 4px; }
+.ast-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ast-link { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-bg); color: var(--accent-ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.ast-link:hover { filter: brightness(1.06); }
+.ast-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ast-qbtn { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; font-size: 12px; cursor: pointer; }
+.ast-qbtn:hover { background: var(--hover); color: var(--ink); }
+.ast-foot { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); background: var(--surface); }
+.ast-foot .field { flex: 1; }
+
 /* ---------- insights ---------- */
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
@@ -527,6 +556,28 @@ details.more summary { cursor: pointer; font-size: 13px; color: var(--accent-ink
       </div>
     </form>
     </div>
+  </div>
+</div>
+
+<!-- ======================= FLOATING AI ASSISTANT ======================= -->
+<button type="button" class="ai-orb" id="ai-orb" hidden aria-label="Open AI Assistant" title="AI Assistant (drag to move, click to open)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
+</button>
+<div class="ast-scrim" id="ast-scrim" aria-hidden="true">
+  <div class="ast-pop" id="ast-pop" role="dialog" aria-modal="true" aria-labelledby="ast-title">
+    <div class="ast-head">
+      <h2 id="ast-title">AI Assistant</h2>
+      <div class="r">
+        <button type="button" class="btn sm" id="ast-end" title="Save key-point notes from this chat for next time">End session</button>
+        <button type="button" class="icon-btn" id="ast-close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+    <div class="ast-notes" id="ast-notes" hidden></div>
+    <div class="ast-msgs" id="ast-msgs"></div>
+    <form class="ast-foot" id="ast-form" autocomplete="off">
+      <input class="field" id="ast-input" maxlength="500" placeholder="Ask: left to call, joined today, whom to call first…">
+      <button type="submit" class="btn primary" id="ast-send">Send</button>
+    </form>
   </div>
 </div>
 
@@ -1382,6 +1433,9 @@ function updateAiChip(status) {
   const el = $("#chip-ai");
   el.innerHTML = `<span class="dot ${on ? "on" : ""}"></span>${on ? "AI on" : "Add AI"}`;
   el.title = on ? `AI enabled (${aiStatus.model || "custom"}). Click to configure.` : "Add your AI API key";
+  const orb = $("#ai-orb");
+  if (orb) orb.hidden = !on;
+  if (!on && typeof closeAssistant === "function") closeAssistant();
 }
 $("#ai-provider").onchange = e => {
   const p = AI_PRESETS[e.target.value];
@@ -1516,6 +1570,156 @@ $("#ai-remove").onclick = async () => {
   } catch (err) {
     $("#ai-err").textContent = err.message;
     $("#ai-err").hidden = false;
+  }
+};
+
+/* ---------------------------------------------------------------- floating AI assistant */
+let astState = { messages: [], notes: [] };
+let astBusy = false;
+
+(function initOrbDrag() {
+  const orb = $("#ai-orb");
+  const saved = (() => { try { return JSON.parse(store.get("orbPos") || "null"); } catch { return null; } })();
+  if (saved && typeof saved.left === "number" && typeof saved.top === "number") {
+    orb.style.left = Math.max(8, Math.min(window.innerWidth - 64, saved.left)) + "px";
+    orb.style.top = Math.max(8, Math.min(window.innerHeight - 64, saved.top)) + "px";
+    orb.style.right = "auto"; orb.style.bottom = "auto";
+  }
+  let sx = 0, sy = 0, ox = 0, oy = 0, moved = false, dragging = false;
+  orb.onpointerdown = e => {
+    dragging = true; moved = false;
+    sx = e.clientX; sy = e.clientY;
+    const rect = orb.getBoundingClientRect();
+    ox = rect.left; oy = rect.top;
+    orb.setPointerCapture(e.pointerId);
+  };
+  orb.onpointermove = e => {
+    if (!dragging) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.hypot(dx, dy) > 6) { moved = true; orb.classList.add("dragging"); }
+    if (!moved) return;
+    const nx = Math.max(8, Math.min(window.innerWidth - 64, ox + dx));
+    const ny = Math.max(8, Math.min(window.innerHeight - 64, oy + dy));
+    orb.style.left = nx + "px"; orb.style.top = ny + "px";
+    orb.style.right = "auto"; orb.style.bottom = "auto";
+  };
+  orb.onpointerup = e => {
+    if (!dragging) return;
+    dragging = false; orb.classList.remove("dragging");
+    if (moved) {
+      const rect = orb.getBoundingClientRect();
+      store.set("orbPos", JSON.stringify({ left: rect.left, top: rect.top }));
+    } else {
+      openAssistant();
+    }
+  };
+})();
+
+function navigateFromAssistant(target) {
+  closeAssistant();
+  if (target === "view:insights") { showView("insights"); return; }
+  showView("list");
+  if (target === "filter:not_called") {
+    clearFilters(); state.status = "not_called"; $("#f-status").value = "not_called"; renderList(); return;
+  }
+  if (target === "filter:joined") {
+    clearFilters(); state.status = "joined"; $("#f-status").value = "joined"; renderList(); return;
+  }
+  if (target === "filter:call_today") {
+    clearFilters(); state.action = "call_today"; $("#f-action").value = "call_today"; renderList(); return;
+  }
+  if (target.startsWith("enquiry:")) {
+    const eid = target.slice("enquiry:".length);
+    const row = state.rows.find(r => String(r.enquiry_id) === eid);
+    if (row) openDrawer(row, $("#ai-orb"));
+    else { state.q = eid.toLowerCase(); $("#q").value = eid; renderList(); }
+  }
+}
+
+function renderAssistant() {
+  const notesEl = $("#ast-notes");
+  const lastNote = astState.notes?.[astState.notes.length - 1];
+  if (lastNote) {
+    notesEl.innerHTML = `<b>Remembered from last session (${esc(lastNote.date || "")})</b>${esc(lastNote.summary)}`;
+    notesEl.hidden = false;
+  } else {
+    notesEl.hidden = true;
+    notesEl.innerHTML = "";
+  }
+  const box = $("#ast-msgs");
+  const greeting = `
+    <div class="ast-msg bot">Hi! I'm your Lead Scoring assistant. Ask me anything about today's enquiries, calls, or pages:
+      <div class="ast-quick">
+        <button type="button" class="ast-qbtn" data-q="How many people left to call?">How many left to call?</button>
+        <button type="button" class="ast-qbtn" data-q="How many people agreed to join today?">How many joined today?</button>
+        <button type="button" class="ast-qbtn" data-q="Whom should I call first?">Whom should I call first?</button>
+      </div>
+    </div>`;
+  const msgsHtml = (astState.messages || []).map(m => {
+    const isUser = m.role === "user";
+    const linksHtml = !isUser && m.links?.length
+      ? `<div class="ast-links">${m.links.map(l => `<button type="button" class="ast-link" data-target="${esc(l.target)}">${esc(l.label)} →</button>`).join("")}</div>`
+      : "";
+    return `<div class="ast-msg ${isUser ? "user" : "bot"}">${esc(m.text)}${linksHtml}</div>`;
+  }).join("");
+  box.innerHTML = greeting + msgsHtml + (astBusy ? `<div class="ast-msg bot">Thinking…</div>` : "");
+  box.scrollTop = box.scrollHeight;
+  box.querySelectorAll(".ast-qbtn").forEach(b => { b.onclick = () => sendAssistantQuery(b.dataset.q); });
+  box.querySelectorAll(".ast-link").forEach(b => { b.onclick = () => navigateFromAssistant(b.dataset.target); });
+}
+
+async function openAssistant() {
+  $("#ai-orb").classList.add("active");
+  $("#ast-scrim").classList.add("open");
+  $("#ast-scrim").setAttribute("aria-hidden", "false");
+  try { astState = await api("/api/assistant/state"); } catch {}
+  renderAssistant();
+  setTimeout(() => $("#ast-input").focus(), 60);
+}
+function closeAssistant() {
+  $("#ai-orb")?.classList.remove("active");
+  $("#ast-scrim")?.classList.remove("open");
+  $("#ast-scrim")?.setAttribute("aria-hidden", "true");
+}
+async function sendAssistantQuery(rawQ) {
+  const q = (rawQ ?? $("#ast-input").value).trim();
+  if (!q || astBusy) return;
+  $("#ast-input").value = "";
+  astState.messages = [...(astState.messages || []), { role: "user", text: q }];
+  astBusy = true;
+  renderAssistant();
+  try {
+    const res = await api("/api/assistant/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: q }),
+    });
+    astState = { messages: res.messages || [], notes: res.notes || [] };
+  } catch (err) {
+    astState.messages.push({ role: "assistant", text: err.message });
+  } finally {
+    astBusy = false;
+    renderAssistant();
+  }
+}
+$("#ast-close").onclick = closeAssistant;
+$("#ast-scrim").onclick = e => { if (e.target === $("#ast-scrim")) closeAssistant(); };
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("#ast-scrim").classList.contains("open")) closeAssistant();
+});
+$("#ast-form").onsubmit = e => { e.preventDefault(); sendAssistantQuery(); };
+$("#ast-end").onclick = async () => {
+  if (!astState.messages?.length) return toast("No active conversation to summarize");
+  $("#ast-end").disabled = true;
+  try {
+    const res = await api("/api/assistant/end-session", { method: "POST" });
+    astState = { messages: res.messages || [], notes: res.notes || [] };
+    renderAssistant();
+    toast("Session ended & key points saved for next time");
+  } catch (err) {
+    toast(err.message, true);
+  } finally {
+    $("#ast-end").disabled = false;
   }
 };
 

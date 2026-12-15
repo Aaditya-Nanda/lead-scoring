@@ -26,6 +26,7 @@ from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
+from src.assistant import chat_assistant, end_assistant_session, get_assistant_state
 from src.call_log import (
     MAX_NOTE_LEN,
     CallOutcome,
@@ -453,6 +454,78 @@ def message_rewrite(payload: MessageRewriteInput) -> dict:
         payload.current_text,
         payload.instruction,
     )
+
+
+class AssistantChatInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    query: str = Field(min_length=1, max_length=500)
+
+
+def _live_site_snapshot() -> dict:
+    calls = get_calls_state(_current_band_by_id())
+    latest = calls["latest"]
+    summary = calls["summary"]
+    rows = []
+    if STATE["scorer"] is not None:
+        path = ROOT / "data" / "new_enquiries.csv"
+        if path.exists():
+            df = pd.read_csv(path, dtype=str, keep_default_na=False)
+            rows = _score_table(df, "NEW")["rows"]
+
+    bands = {"High": 0, "Medium": 0, "Low": 0}
+    top_all, top_uncalled = [], []
+    for r in rows:
+        bands[r["band"]] = bands.get(r["band"], 0) + 1
+        item = {
+            "enquiry_id": r["enquiry_id"],
+            "score": r["score"],
+            "band": r["band"],
+            "course": r["course"],
+            "source": r["source"],
+            "next_action": r["next_action"]["code"],
+            "status": latest.get(r["enquiry_id"], {}).get("outcome", "not_called"),
+        }
+        if len(top_all) < 5:
+            top_all.append(item)
+        if item["status"] == "not_called" and len(top_uncalled) < 5:
+            top_uncalled.append(item)
+
+    total = len(rows)
+    called = summary["total_called"]
+    return {
+        "total_enquiries": total,
+        "called": called,
+        "left_to_call": max(0, total - called),
+        "joined": summary["counts"]["joined"],
+        "not_interested": summary["counts"]["not_interested"],
+        "call_back_later": summary["counts"]["call_back_later"],
+        "not_reached": summary["counts"]["not_reached"],
+        "bands": bands,
+        "by_band_calls": summary["by_band"],
+        "top_uncalled": top_uncalled,
+        "top_all": top_all,
+    }
+
+
+@app.get("/api/assistant/state", tags=["AI"], summary="Get stored assistant conversation and previous session notes")
+def assistant_state() -> dict:
+    return get_assistant_state()
+
+
+@app.post("/api/assistant/chat", tags=["AI"], summary="Ask the AI assistant a question about live website state")
+def assistant_chat(payload: AssistantChatInput) -> dict:
+    if not llm_enabled():
+        raise HTTPException(400, "Add an AI API key first to use the assistant.")
+    try:
+        return chat_assistant(payload.query, _live_site_snapshot())
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+
+
+@app.post("/api/assistant/end-session", tags=["AI"], summary="Summarize session into key-point notes and clear active chat")
+def assistant_end_session() -> dict:
+    return end_assistant_session()
 
 
 @app.get("/", include_in_schema=False)
