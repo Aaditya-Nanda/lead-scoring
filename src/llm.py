@@ -301,7 +301,7 @@ def _call_chat(messages: list[dict], client: httpx.Client | None = None) -> tupl
     body = {
         "model": model,
         "temperature": 0.3,
-        "max_tokens": 150,
+        "max_tokens": 400,
         "messages": messages,
     }
     try:
@@ -318,7 +318,10 @@ def _call_chat(messages: list[dict], client: httpx.Client | None = None) -> tupl
         finally:
             if own_client:
                 client.close()
-        text = data["choices"][0]["message"]["content"].strip().strip('"')
+        choices = data.get("choices") or []
+        msg = choices[0].get("message") if choices and isinstance(choices[0], dict) else None
+        raw_content = msg.get("content") if isinstance(msg, dict) else None
+        text = raw_content.strip().strip('"') if isinstance(raw_content, str) else ""
         usage = data.get("usage", {}) or {}
     except httpx.HTTPStatusError as exc:
         code = exc.response.status_code
@@ -344,7 +347,10 @@ def _call_chat(messages: list[dict], client: httpx.Client | None = None) -> tupl
     tin = int(usage.get("prompt_tokens", 0))
     tout = int(usage.get("completion_tokens", 0))
     cost = tin / 1e6 * _price("LLM_PRICE_INPUT_PER_M", 0.05) + tout / 1e6 * _price("LLM_PRICE_OUTPUT_PER_M", 0.08)
-    return text, {"input": tin, "output": tout}, round(cost, 8), None
+    tokens = {"input": tin, "output": tout}
+    if not text:
+        return None, tokens, round(cost, 8), "LLM returned an empty reply (try Refresh or another model)"
+    return text, tokens, round(cost, 8), None
 
 
 def draft_message(enquiry: dict, action_code: str, client: httpx.Client | None = None) -> dict:

@@ -1083,9 +1083,13 @@ function renderDrawer() {
   const msgEl = $("#msg-text");
   if (msgEl) msgEl.oninput = e => { drawer.editedText = e.target.value; };
   const modeAi = $("#msg-mode-ai");
-  if (modeAi) modeAi.onclick = () => {
+  if (modeAi) modeAi.onclick = async () => {
     if (!aiStatus.enabled) { openAiModal(); return; }
-    rescore(true);
+    modeAi.disabled = true;
+    await rescore(true);
+    if (drawer?.message?.source !== "llm" && drawer?.message?.rejected_reason) {
+      toast(drawer.message.rejected_reason, true);
+    }
   };
   const modeDef = $("#msg-mode-default");
   if (modeDef) modeDef.onclick = async () => {
