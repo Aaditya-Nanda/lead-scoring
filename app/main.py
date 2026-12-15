@@ -353,7 +353,7 @@ def delete_call(enquiry_id: str) -> dict:
 class LLMConfigInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    api_key: str = Field(min_length=1, max_length=300)
+    api_key: str | None = Field(default=None, max_length=300)
     base_url: str | None = Field(default=None, max_length=300)
     model: str | None = Field(default=None, max_length=120)
 

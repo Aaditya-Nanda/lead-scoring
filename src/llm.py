@@ -103,16 +103,17 @@ def get_llm_status() -> dict:
     }
 
 
-def set_runtime_config(api_key: str, base_url: str | None = None, model: str | None = None) -> dict:
-    clean_key = api_key.strip()
-    if not clean_key:
-        raise ValueError("API key cannot be empty")
+def set_runtime_config(api_key: str | None = None, base_url: str | None = None, model: str | None = None) -> dict:
+    clean_key = api_key.strip() if api_key else ""
     clean_base = base_url.strip().rstrip("/") if base_url and base_url.strip() else None
     if clean_base and not (clean_base.startswith("https://") or clean_base.startswith("http://")):
         raise ValueError("Base URL must start with http:// or https://")
     clean_model = model.strip() if model and model.strip() else None
     with _RUNTIME_LOCK:
-        _RUNTIME_CONFIG["api_key"] = clean_key
+        effective_key = clean_key or _RUNTIME_CONFIG["api_key"]
+        if not effective_key:
+            raise ValueError("API key cannot be empty")
+        _RUNTIME_CONFIG["api_key"] = effective_key
         _RUNTIME_CONFIG["base_url"] = clean_base
         _RUNTIME_CONFIG["model"] = clean_model
     return get_llm_status()

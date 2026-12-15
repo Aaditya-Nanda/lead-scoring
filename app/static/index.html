@@ -237,7 +237,7 @@ td.chev { color: var(--muted); width: 28px; }
 .chip-btn:hover { background: var(--hover); border-color: var(--accent); }
 .modal-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60; display: grid; place-items: center; padding: 16px; }
 .modal-scrim.open { opacity: 1; pointer-events: auto; }
-.modal { width: min(440px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-lg); padding: 18px; }
+.modal { width: min(440px, 100%); max-height: 90vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-lg); padding: 18px; }
 .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
 .modal-head h2 { margin: 0; font-size: 16px; }
 .modal p { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.45; }
@@ -498,7 +498,7 @@ details.more summary { cursor: pointer; font-size: 13px; color: var(--accent-ink
       </label>
       <label>API key
         <span class="key-wrap">
-          <input class="field" id="ai-key" type="password" placeholder="Paste your API key (e.g. gsk_…)" autocomplete="off" required>
+          <input class="field" id="ai-key" type="password" placeholder="Paste your API key (e.g. gsk_…)" autocomplete="off">
           <button type="button" class="btn sm" id="ai-toggle-key" aria-label="Show API key">Show</button>
         </span>
       </label>
@@ -1280,7 +1280,7 @@ window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTi
 const AI_PRESETS = {
   groq:       { base_url: "https://api.groq.com/openai/v1", model: "llama-3.1-8b-instant", hint: "gsk_…" },
   openai:     { base_url: "https://api.openai.com/v1", model: "gpt-4o-mini", hint: "sk-…" },
-  gemini:     { base_url: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-2.0-flash", hint: "AIza…" },
+  gemini:     { base_url: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-2.5-flash", hint: "AIza…" },
   openrouter: { base_url: "https://openrouter.ai/api/v1", model: "meta-llama/llama-3.1-8b-instruct", hint: "sk-or-…" },
   custom:     { base_url: "http://localhost:11434/v1", model: "llama3.1", hint: "API key or 'ollama'" },
 };
@@ -1331,14 +1331,16 @@ async function openAiModal() {
   if (aiStatus.enabled) {
     const srcLabel = aiStatus.source === "runtime" ? "saved in memory for this session" : "loaded from .env";
     const hint = aiStatus.key_hint ? ` (${aiStatus.key_hint})` : "";
-    savedBox.innerHTML = `<div><b>✓ API key saved${esc(hint)}</b>Active model: <code>${esc(aiStatus.model || "llama-3.1-8b-instant")}</code> · ${srcLabel}. Enter a new key below to replace it, or click Remove key.</div>`;
+    savedBox.innerHTML = `<div><b>✓ API key saved${esc(hint)}</b>Active model: <code>${esc(aiStatus.model || "llama-3.1-8b-instant")}</code> · ${srcLabel}. Leave key blank to update provider/model, or paste a new key to replace it.</div>`;
     savedBox.hidden = false;
-    $("#ai-save").textContent = "Replace key";
-    $("#ai-key").placeholder = "Paste a new API key to replace the saved one";
+    $("#ai-save").textContent = "Save changes";
+    $("#ai-key").required = false;
+    $("#ai-key").placeholder = "Leave blank to keep saved key, or paste a new one";
   } else {
     savedBox.hidden = true;
     savedBox.innerHTML = "";
     $("#ai-save").textContent = "Save & enable";
+    $("#ai-key").required = true;
     $("#ai-key").placeholder = `Paste your API key (e.g. ${AI_PRESETS[$("#ai-provider").value].hint})`;
   }
   $("#ai-remove").hidden = aiStatus.source !== "runtime";
@@ -1361,10 +1363,10 @@ document.addEventListener("keydown", e => {
 });
 $("#ai-form").onsubmit = async e => {
   e.preventDefault();
-  const api_key = $("#ai-key").value.trim();
+  const api_key = $("#ai-key").value.trim() || null;
   const base_url = $("#ai-base").value.trim() || null;
   const model = $("#ai-model").value.trim() || null;
-  if (!api_key) {
+  if (!api_key && aiStatus.source !== "runtime") {
     $("#ai-err").textContent = "Please enter an API key.";
     $("#ai-err").hidden = false;
     return;
