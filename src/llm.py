@@ -103,16 +103,97 @@ def get_llm_status() -> dict:
     }
 
 
-def set_runtime_config(api_key: str | None = None, base_url: str | None = None, model: str | None = None) -> dict:
+def _validate_key_format(api_key: str, base_url: str) -> None:
+    if any(ch.isspace() for ch in api_key):
+        raise ValueError("API key format is not right (remove spaces or line breaks)")
+    low_base = base_url.lower()
+    if "localhost" in low_base or "127.0.0.1" in low_base:
+        return
+    if len(api_key) < 16:
+        raise ValueError("API key format is not right (key is too short)")
+    if "groq.com" in low_base and not api_key.startswith("gsk_"):
+        raise ValueError("API key format is not right for Groq (expected key starting with 'gsk_')")
+    if "openrouter.ai" in low_base and not api_key.startswith("sk-or-"):
+        raise ValueError("API key format is not right for OpenRouter (expected key starting with 'sk-or-')")
+    if "api.openai.com" in low_base and (not api_key.startswith("sk-") or api_key.startswith("sk-or-")):
+        raise ValueError("API key format is not right for OpenAI (expected key starting with 'sk-')")
+    if "generativelanguage.googleapis.com" in low_base and not api_key.startswith("AIza"):
+        raise ValueError("API key format is not right for Google Gemini (expected key starting with 'AIza')")
+
+
+def verify_llm_connection(
+    api_key: str,
+    base_url: str,
+    model: str,
+    client: httpx.Client | None = None,
+) -> None:
+    """Verify the API key, base URL, and model actually work before saving."""
+    body = {
+        "model": model,
+        "max_tokens": 1,
+        "messages": [{"role": "user", "content": "hi"}],
+    }
+    own_client = client is None
+    client = client or httpx.Client(timeout=8.0)
+    try:
+        r = client.post(
+            f"{base_url}/chat/completions",
+            headers={"Authorization": f"Bearer {api_key}"},
+            json=body,
+        )
+        r.raise_for_status()
+    except httpx.HTTPStatusError as exc:
+        code = exc.response.status_code
+        detail = ""
+        try:
+            err_json = exc.response.json()
+            if isinstance(err_json, dict) and isinstance(err_json.get("error"), dict):
+                msg = err_json["error"].get("message")
+                if msg:
+                    detail = f": {str(msg)[:140]}"
+        except Exception:
+            pass
+        if code == 401:
+            raise ValueError(f"API key is invalid or unauthorized (HTTP 401){detail}")
+        if code == 403:
+            raise ValueError(f"API key is not allowed for model '{model}' (HTTP 403){detail}")
+        if code == 404:
+            raise ValueError(f"Model '{model}' or Base URL not found (HTTP 404){detail}")
+        if code == 429:
+            raise ValueError(f"Provider rate limit hit (HTTP 429){detail}")
+        raise ValueError(f"Provider rejected request (HTTP {code}){detail}")
+    except Exception as exc:
+        raise ValueError(f"Could not reach provider ({type(exc).__name__}: {exc})")
+    finally:
+        if own_client:
+            client.close()
+
+
+def set_runtime_config(
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model: str | None = None,
+    verify: bool = False,
+    client: httpx.Client | None = None,
+) -> dict:
     clean_key = api_key.strip() if api_key else ""
     clean_base = base_url.strip().rstrip("/") if base_url and base_url.strip() else None
     if clean_base and not (clean_base.startswith("https://") or clean_base.startswith("http://")):
         raise ValueError("Base URL must start with http:// or https://")
     clean_model = model.strip() if model and model.strip() else None
+
     with _RUNTIME_LOCK:
         effective_key = clean_key or _RUNTIME_CONFIG["api_key"]
-        if not effective_key:
-            raise ValueError("API key cannot be empty")
+        effective_base = clean_base or os.getenv("LLM_BASE_URL") or DEFAULT_BASE_URL
+        effective_model = clean_model or os.getenv("LLM_MODEL") or DEFAULT_MODEL
+
+    if not effective_key:
+        raise ValueError("API key cannot be empty")
+    _validate_key_format(effective_key, effective_base)
+    if verify:
+        verify_llm_connection(effective_key, effective_base.rstrip("/"), effective_model, client=client)
+
+    with _RUNTIME_LOCK:
         _RUNTIME_CONFIG["api_key"] = effective_key
         _RUNTIME_CONFIG["base_url"] = clean_base
         _RUNTIME_CONFIG["model"] = clean_model

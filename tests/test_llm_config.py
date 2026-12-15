@@ -31,6 +31,7 @@ def test_runtime_llm_config_lifecycle(client):
         "api_key": fake_key,
         "base_url": "https://example.com/v1",
         "model": "test-model",
+        "verify": False,
     })
     assert r.status_code == 200
     body = r.json()
@@ -55,11 +56,36 @@ def test_runtime_llm_config_lifecycle(client):
 @pytest.mark.parametrize("payload", [
     {"api_key": ""},
     {"api_key": "   "},
-    {"api_key": "abc", "base_url": "ftp://example.com"},
-    {"api_key": "abc", "extra_field": 1},
+    {"api_key": "short", "verify": False},
+    {"api_key": "gsk_has spaces_12345678", "verify": False},
+    {"api_key": "sk-wrong-prefix-12345678", "base_url": "https://api.groq.com/openai/v1", "verify": False},
+    {"api_key": "gsk_wrong_prefix_12345678", "base_url": "https://openrouter.ai/api/v1", "verify": False},
+    {"api_key": "abc123456789012345", "base_url": "ftp://example.com", "verify": False},
+    {"api_key": "abc123456789012345", "extra_field": 1},
 ])
 def test_runtime_llm_config_validation(client, payload):
-    assert client.post("/api/llm/config", json=payload).status_code == 422
+    r = client.post("/api/llm/config", json=payload)
+    assert r.status_code == 422
+
+
+def test_verify_llm_connection_rejects_bad_key_and_does_not_save():
+    import httpx
+    from src.llm import get_llm_status, set_runtime_config
+
+    def fail_401(request):
+        return httpx.Response(401, json={"error": {"message": "Invalid API Key"}})
+
+    client_401 = httpx.Client(transport=httpx.MockTransport(fail_401))
+    with pytest.raises(ValueError, match="HTTP 401.*Invalid API Key"):
+        set_runtime_config("gsk_invalid_123456789012", "https://api.groq.com/openai/v1", "llama-3.1-8b-instant", verify=True, client=client_401)
+    assert get_llm_status()["enabled"] is False
+
+    def ok_200(request):
+        return httpx.Response(200, json={"choices": [{"message": {"content": "hi"}}]})
+
+    client_200 = httpx.Client(transport=httpx.MockTransport(ok_200))
+    st = set_runtime_config("gsk_valid_12345678901234", "https://api.groq.com/openai/v1", "llama-3.1-8b-instant", verify=True, client=client_200)
+    assert st["enabled"] is True
 
 
 def test_message_default_and_rewrite_fallback(client):
@@ -93,7 +119,7 @@ def test_message_rewrite_with_mocked_llm(monkeypatch):
     import httpx
     from src.llm import rewrite_message, set_runtime_config
 
-    set_runtime_config("test-key-1234", "https://example.com/v1", "test-model")
+    set_runtime_config("test-key-1234-5678", "https://example.com/v1", "test-model")
     mock_reply = "Hi! Thanks for attending our NEET demo class. Would you like to join this week's batch?"
 
     def handler(request):

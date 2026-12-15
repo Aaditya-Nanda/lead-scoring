@@ -358,6 +358,7 @@ class LLMConfigInput(BaseModel):
     api_key: str | None = Field(default=None, max_length=300)
     base_url: str | None = Field(default=None, max_length=300)
     model: str | None = Field(default=None, max_length=120)
+    verify: bool = True
 
 
 @app.get("/api/llm/status", tags=["AI"], summary="Current LLM status (never exposes API key)")
@@ -365,10 +366,10 @@ def llm_status() -> dict:
     return get_llm_status()
 
 
-@app.post("/api/llm/config", tags=["AI"], summary="Set an in-memory LLM API key for this server session")
+@app.post("/api/llm/config", tags=["AI"], summary="Verify and set an in-memory LLM API key for this server session")
 def llm_config(payload: LLMConfigInput) -> dict:
     try:
-        return set_runtime_config(payload.api_key, payload.base_url, payload.model)
+        return set_runtime_config(payload.api_key, payload.base_url, payload.model, verify=payload.verify)
     except ValueError as exc:
         raise HTTPException(422, str(exc))
 

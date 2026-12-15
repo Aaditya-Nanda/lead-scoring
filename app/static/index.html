@@ -1543,7 +1543,9 @@ $("#ai-form").onsubmit = async e => {
     return;
   }
   $("#ai-err").hidden = true;
+  const prevBtnText = $("#ai-save").textContent;
   $("#ai-save").disabled = true;
+  $("#ai-save").textContent = "Verifying…";
   try {
     const s = await api("/api/llm/config", {
       method: "POST",
@@ -1552,13 +1554,14 @@ $("#ai-form").onsubmit = async e => {
     });
     updateAiChip(s);
     closeAiModal();
-    toast("AI enabled (in memory for this session)");
+    toast("API key verified & AI enabled");
     if (drawer) rescore(true);
   } catch (err) {
     $("#ai-err").textContent = err.message;
     $("#ai-err").hidden = false;
   } finally {
     $("#ai-save").disabled = false;
+    $("#ai-save").textContent = prevBtnText;
   }
 };
 $("#ai-remove").onclick = async () => {

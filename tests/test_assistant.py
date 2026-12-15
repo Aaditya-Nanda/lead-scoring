@@ -26,7 +26,7 @@ def test_assistant_requires_api_key():
 
 
 def test_assistant_chat_links_persistence_and_end_session():
-    set_runtime_config("test-key-9999", "https://example.com/v1", "test-model")
+    set_runtime_config("test-key-9999-1234", "https://example.com/v1", "test-model")
 
     def handler(request):
         return httpx.Response(200, json={
