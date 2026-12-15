@@ -60,3 +60,56 @@ def test_runtime_llm_config_lifecycle(client):
 ])
 def test_runtime_llm_config_validation(client, payload):
     assert client.post("/api/llm/config", json=payload).status_code == 422
+
+
+def test_message_default_and_rewrite_fallback(client):
+    r_def = client.post("/api/message/default", json={
+        "course": "NEET",
+        "attended_demo": False,
+        "next_action": "call_today",
+    })
+    assert r_def.status_code == 200
+    assert r_def.json()["source"] == "template"
+    assert "NEET" in r_def.json()["text"]
+
+    # Without an API key, rewrite keeps the user's current text and explains why
+    r_rew = client.post("/api/message/rewrite", json={
+        "course": "NEET",
+        "source": "Referral",
+        "attended_demo": True,
+        "asked_about_fees": False,
+        "next_action": "call_today",
+        "current_text": "Hi! Custom draft text here for our student.",
+        "instruction": "Make it shorter",
+    })
+    assert r_rew.status_code == 200
+    body = r_rew.json()
+    assert body["text"] == "Hi! Custom draft text here for our student."
+    assert body["source"] == "template"
+    assert "LLM disabled" in body["rejected_reason"]
+
+
+def test_message_rewrite_with_mocked_llm(monkeypatch):
+    import httpx
+    from src.llm import rewrite_message, set_runtime_config
+
+    set_runtime_config("test-key-1234", "https://example.com/v1", "test-model")
+    mock_reply = "Hi! Thanks for attending our NEET demo class. Would you like to join this week's batch?"
+
+    def handler(request):
+        return httpx.Response(200, json={
+            "choices": [{"message": {"content": mock_reply}}],
+            "usage": {"prompt_tokens": 120, "completion_tokens": 20},
+        })
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    res = rewrite_message(
+        {"course": "NEET", "source": "Referral", "attended_demo": True, "asked_about_fees": False},
+        "call_today",
+        "Original message",
+        "Mention this week's batch",
+        client=client,
+    )
+    assert res["source"] == "llm"
+    assert res["text"] == mock_reply
+    assert res["tokens"] == {"input": 120, "output": 20}

@@ -35,7 +35,15 @@ from src.call_log import (
     undo_latest_call,
     validate_enquiry_id,
 )
-from src.llm import clear_runtime_config, draft_message, get_llm_status, llm_enabled, set_runtime_config
+from src.llm import (
+    clear_runtime_config,
+    draft_message,
+    get_llm_status,
+    llm_enabled,
+    rewrite_message,
+    set_runtime_config,
+    template_message,
+)
 from src.schema import ALIASES, COURSES, LOCATIONS, MAX_FOLLOW_UPS, MAX_RESPONSE_TIME_HOURS, SOURCES
 from src.scorer import LeadScorer, ScoringError
 
@@ -366,6 +374,67 @@ def llm_config(payload: LLMConfigInput) -> dict:
 @app.delete("/api/llm/config", tags=["AI"], summary="Clear the in-memory LLM API key")
 def llm_config_clear() -> dict:
     return clear_runtime_config()
+
+
+class MessageDefaultInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    course: str
+    attended_demo: bool = False
+    next_action: Literal["call_today", "send_fee_details", "follow_up_in_3_days", "move_to_nurture"]
+
+    @field_validator("course")
+    @classmethod
+    def _course(cls, v: str) -> str:
+        return _normalise(v, "course", COURSES)
+
+
+class MessageRewriteInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    course: str
+    source: str
+    attended_demo: bool = False
+    asked_about_fees: bool = False
+    next_action: Literal["call_today", "send_fee_details", "follow_up_in_3_days", "move_to_nurture"]
+    current_text: str = Field(default="", max_length=1000)
+    instruction: str = Field(min_length=1, max_length=300)
+
+    @field_validator("course")
+    @classmethod
+    def _course(cls, v: str) -> str:
+        return _normalise(v, "course", COURSES)
+
+    @field_validator("source")
+    @classmethod
+    def _source(cls, v: str) -> str:
+        return _normalise(v, "source", SOURCES)
+
+
+@app.post("/api/message/default", response_model=Message, tags=["AI"], summary="Return the default safe template message")
+def message_default(payload: MessageDefaultInput) -> dict:
+    return {
+        "text": template_message({"course": payload.course, "attended_demo": payload.attended_demo}, payload.next_action),
+        "source": "template",
+        "rejected_reason": None,
+        "cost_usd": 0.0,
+        "tokens": {"input": 0, "output": 0},
+    }
+
+
+@app.post("/api/message/rewrite", response_model=Message, tags=["AI"], summary="Ask AI to revise the current message")
+def message_rewrite(payload: MessageRewriteInput) -> dict:
+    return rewrite_message(
+        {
+            "course": payload.course,
+            "source": payload.source,
+            "attended_demo": payload.attended_demo,
+            "asked_about_fees": payload.asked_about_fees,
+        },
+        payload.next_action,
+        payload.current_text,
+        payload.instruction,
+    )
 
 
 @app.get("/", include_in_schema=False)

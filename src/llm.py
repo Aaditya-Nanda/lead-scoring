@@ -169,35 +169,16 @@ def template_message(enquiry: dict, action_code: str) -> str:
     return TEMPLATES[action_code].format(course=enquiry["course"])
 
 
-def draft_message(enquiry: dict, action_code: str, client: httpx.Client | None = None) -> dict:
-    """Return {"text", "source": "llm"|"template", "rejected_reason", "cost_usd", "tokens"}."""
-    fallback = {
-        "text": template_message(enquiry, action_code),
-        "source": "template",
-        "rejected_reason": None,
-        "cost_usd": 0.0,
-        "tokens": {"input": 0, "output": 0},
-    }
+def _call_chat(messages: list[dict], client: httpx.Client | None = None) -> tuple[str | None, dict, float, str | None]:
+    """Call OpenAI-compatible chat completions. Returns (text, tokens, cost_usd, error)."""
     api_key, base, model, _ = _effective_config()
     if not api_key:
-        fallback["rejected_reason"] = "LLM disabled (no LLM_API_KEY)"
-        return fallback
-
-    facts = {
-        "course": enquiry["course"],
-        "source": enquiry["source"],
-        "attended_demo": enquiry["attended_demo"],
-        "asked_about_fees": enquiry["asked_about_fees"],
-        "next_action": action_code,
-    }
+        return None, {"input": 0, "output": 0}, 0.0, "LLM disabled (no LLM_API_KEY)"
     body = {
         "model": model,
         "temperature": 0.3,
         "max_tokens": 150,
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": json.dumps(facts)},
-        ],
+        "messages": messages,
     }
     try:
         own_client = client is None
@@ -223,25 +204,86 @@ def draft_message(enquiry: dict, action_code: str, client: httpx.Client | None =
             404: "check base URL / model name",
             429: "rate limited",
         }.get(code, "provider error")
-        fallback["rejected_reason"] = f"LLM call failed: HTTP {code} ({hint})"
-        return fallback
+        return None, {"input": 0, "output": 0}, 0.0, f"LLM call failed: HTTP {code} ({hint})"
     except Exception as exc:  # network error, timeout, bad JSON...
-        fallback["rejected_reason"] = f"LLM call failed: {type(exc).__name__}"
-        return fallback
+        return None, {"input": 0, "output": 0}, 0.0, f"LLM call failed: {type(exc).__name__}"
 
     tin = int(usage.get("prompt_tokens", 0))
     tout = int(usage.get("completion_tokens", 0))
     cost = tin / 1e6 * _price("LLM_PRICE_INPUT_PER_M", 0.05) + tout / 1e6 * _price("LLM_PRICE_OUTPUT_PER_M", 0.08)
+    return text, {"input": tin, "output": tout}, round(cost, 8), None
 
+
+def draft_message(enquiry: dict, action_code: str, client: httpx.Client | None = None) -> dict:
+    """Return {"text", "source": "llm"|"template", "rejected_reason", "cost_usd", "tokens"}."""
+    fallback = {
+        "text": template_message(enquiry, action_code),
+        "source": "template",
+        "rejected_reason": None,
+        "cost_usd": 0.0,
+        "tokens": {"input": 0, "output": 0},
+    }
+    facts = {
+        "course": enquiry["course"],
+        "source": enquiry["source"],
+        "attended_demo": enquiry["attended_demo"],
+        "asked_about_fees": enquiry["asked_about_fees"],
+        "next_action": action_code,
+    }
+    text, tokens, cost, err = _call_chat(
+        [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": json.dumps(facts)},
+        ],
+        client=client,
+    )
+    if err or text is None:
+        fallback["rejected_reason"] = err
+        return fallback
     reason = check_message(text)
     if reason:
-        fallback.update(rejected_reason=f"LLM reply rejected: {reason}", cost_usd=round(cost, 8),
-                        tokens={"input": tin, "output": tout})
+        fallback.update(rejected_reason=f"LLM reply rejected: {reason}", cost_usd=cost, tokens=tokens)
         return fallback
-    return {
-        "text": text,
-        "source": "llm",
-        "rejected_reason": None,
-        "cost_usd": round(cost, 8),
-        "tokens": {"input": tin, "output": tout},
-    }
+    return {"text": text, "source": "llm", "rejected_reason": None, "cost_usd": cost, "tokens": tokens}
+
+
+def rewrite_message(
+    enquiry: dict,
+    action_code: str,
+    current_text: str,
+    instruction: str,
+    client: httpx.Client | None = None,
+) -> dict:
+    """Rewrite current_text according to the counsellor's instruction, keeping all safety rules."""
+    base_text = current_text.strip() or template_message(enquiry, action_code)
+    user_content = json.dumps({
+        "course": enquiry["course"],
+        "source": enquiry["source"],
+        "attended_demo": enquiry.get("attended_demo", False),
+        "asked_about_fees": enquiry.get("asked_about_fees", False),
+        "next_action": action_code,
+        "current_message": base_text,
+        "requested_change": instruction.strip(),
+    })
+    text, tokens, cost, err = _call_chat(
+        [
+            {
+                "role": "system",
+                "content": SYSTEM_PROMPT + "\nRevise current_message to follow requested_change.",
+            },
+            {"role": "user", "content": user_content},
+        ],
+        client=client,
+    )
+    if err or text is None:
+        return {"text": base_text, "source": "template", "rejected_reason": err, "cost_usd": 0.0, "tokens": tokens}
+    reason = check_message(text)
+    if reason:
+        return {
+            "text": base_text,
+            "source": "template",
+            "rejected_reason": f"LLM reply rejected: {reason}",
+            "cost_usd": cost,
+            "tokens": tokens,
+        }
+    return {"text": text, "source": "llm", "rejected_reason": None, "cost_usd": cost, "tokens": tokens}

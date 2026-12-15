@@ -198,6 +198,14 @@ td.chev { color: var(--muted); width: 28px; }
 .rpts { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .warnbox { padding: 10px 12px; border-radius: 8px; background: var(--med-bg); color: var(--ink); font-size: 13px; display: flex; gap: 8px; }
 .msg { padding: 12px 14px; border-radius: 12px 12px 12px 4px; background: var(--surface-2); border: 1px solid var(--line); font-size: 14px; white-space: pre-wrap; }
+.msg-edit { width: 100%; min-height: 92px; padding: 11px 13px; border-radius: 12px 12px 12px 4px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 14px; line-height: 1.45; resize: vertical; }
+.msg-edit:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+.msg-modes { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+.msg-mode-btn { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.msg-mode-btn:hover { background: var(--hover); }
+.msg-mode-btn[aria-pressed="true"] { background: var(--accent-bg); border-color: var(--accent); color: var(--accent-ink); }
+.msg-ask { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+.msg-ask .field { flex: 1; }
 .msg-meta { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
 .form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
@@ -865,7 +873,7 @@ async function rescore(withMessage = false) {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload()) });
     if (!drawer || seq !== rescoreSeq) return;
     if (!drawer.original) drawer.original = r;
-    if (r.message) { drawer.message = r.message; drawer.msgKey = msgKey(r); }
+    if (r.message) { drawer.message = r.message; drawer.editedText = r.message.text; drawer.msgKey = msgKey(r); }
     drawer.current = r; drawer.error = null;
   } catch (e) {
     if (!drawer || seq !== rescoreSeq) return;
@@ -927,10 +935,18 @@ function renderDrawer() {
         <span class="r"><button class="btn sm ghost" id="regen" title="Write the message again for the current details">${icon("i-refresh")}Refresh</button>
         <button class="btn sm" id="copy" ${msg ? "" : "disabled"}>${icon("i-copy")}Copy</button></span></h3>
       ${msg && drawer.msgKey !== msgKey(r) ? `<div class="stale">${icon("i-alert")}Details changed. Press Refresh to rewrite the message for the new next action.</div>` : ""}
-      ${msg ? `<div class="msg">${esc(msg.text)}</div>
+      ${msg ? `<textarea class="msg-edit" id="msg-text" rows="4" aria-label="Suggested message (editable)">${esc(drawer.editedText ?? msg.text)}</textarea>
+      <div class="msg-modes" role="group" aria-label="Message source">
+        <button type="button" class="msg-mode-btn" id="msg-mode-ai" aria-pressed="${msg.source === "llm"}"><span class="dot ${msg.source === "llm" ? "on" : ""}"></span>Written by AI</button>
+        <button type="button" class="msg-mode-btn" id="msg-mode-default" aria-pressed="${msg.source !== "llm"}">Default text</button>
+      </div>
+      <div class="msg-ask">
+        <input class="field" id="msg-prompt" maxlength="300" value="${esc(drawer.askPrompt || "")}" placeholder="Ask AI to change this text (e.g. shorter, mention weekend batch)…">
+        <button type="button" class="btn sm primary" id="msg-ask">Ask AI</button>
+      </div>
       <div class="msg-meta">${msg.source === "llm"
         ? `<span class="chip"><span class="dot on"></span>Written by AI</span><span>${msg.tokens.input + msg.tokens.output} tokens · $${msg.cost_usd.toFixed(6)}</span>`
-        : `<span class="chip"><span class="dot"></span>Safe template</span><span>${esc(msg.rejected_reason || "")}</span>`}</div>` : `<div class="sub">No message yet.</div>`}
+        : `<span class="chip"><span class="dot"></span>Default text</span><span>${esc(msg.rejected_reason || "")}</span>`}</div>` : `<div class="sub">No message yet.</div>`}
     </div>`;
   sections.form = `
     <div class="d-sec">
@@ -997,10 +1013,73 @@ function renderDrawer() {
     if (el.type === "number" || el.type === "text") { const v = el.value; el.value = ""; el.value = v; }
   }
   $("#copy").onclick = async () => {
-    try { await navigator.clipboard.writeText(drawer.message.text); toast("Message copied"); }
+    const txt = $("#msg-text")?.value ?? drawer.editedText ?? drawer.message?.text ?? "";
+    try { await navigator.clipboard.writeText(txt); toast("Message copied"); }
     catch { toast("Copy failed. Select the text instead.", true); }
   };
   $("#regen").onclick = () => rescore(true);
+  const msgEl = $("#msg-text");
+  if (msgEl) msgEl.oninput = e => { drawer.editedText = e.target.value; };
+  const modeAi = $("#msg-mode-ai");
+  if (modeAi) modeAi.onclick = () => {
+    if (!aiStatus.enabled) { openAiModal(); return; }
+    rescore(true);
+  };
+  const modeDef = $("#msg-mode-default");
+  if (modeDef) modeDef.onclick = async () => {
+    try {
+      const m = await api("/api/message/default", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          course: drawer.input.course,
+          attended_demo: Boolean(drawer.input.attended_demo),
+          next_action: drawer.current.next_action.code,
+        }),
+      });
+      drawer.message = m; drawer.editedText = m.text; drawer.msgKey = msgKey(drawer.current);
+      renderDrawer();
+    } catch (err) { toast(err.message, true); }
+  };
+  const promptEl = $("#msg-prompt");
+  if (promptEl) {
+    promptEl.oninput = e => { drawer.askPrompt = e.target.value; };
+    promptEl.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); $("#msg-ask")?.click(); } };
+  }
+  const askBtn = $("#msg-ask");
+  if (askBtn) askBtn.onclick = async () => {
+    const instruction = (drawer.askPrompt || $("#msg-prompt")?.value || "").trim();
+    if (!instruction) return toast("Type what you want AI to change", true);
+    if (!aiStatus.enabled) { openAiModal(); return; }
+    askBtn.disabled = true; askBtn.textContent = "Updating…";
+    try {
+      const m = await api("/api/message/rewrite", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          course: drawer.input.course,
+          source: drawer.input.source,
+          attended_demo: Boolean(drawer.input.attended_demo),
+          asked_about_fees: Boolean(drawer.input.asked_about_fees),
+          next_action: drawer.current.next_action.code,
+          current_text: $("#msg-text")?.value ?? drawer.editedText ?? drawer.message?.text ?? "",
+          instruction,
+        }),
+      });
+      if (m.source === "llm") {
+        drawer.message = m; drawer.editedText = m.text; drawer.askPrompt = "";
+        toast("Message updated by AI");
+      } else {
+        drawer.message = { ...drawer.message, rejected_reason: m.rejected_reason };
+        toast(m.rejected_reason || "Could not rewrite message", true);
+      }
+      renderDrawer();
+    } catch (err) {
+      toast(err.message, true);
+    } finally {
+      askBtn.disabled = false; askBtn.textContent = "Ask AI";
+    }
+  };
   const reset = $("#reset");
   if (reset) reset.onclick = () => {
     const row = state.rows.find(x => String(x.enquiry_id) === String(drawer.original.enquiry_id));
