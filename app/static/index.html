@@ -610,10 +610,10 @@ function showView(v) {
 document.querySelectorAll(".tab[data-view]").forEach(t => t.onclick = () => showView(t.dataset.view));
 
 const OUTCOMES = [
-  { code: "joined", label: "✓ Joined" },
-  { code: "not_interested", label: "✗ Not interested" },
-  { code: "call_back_later", label: "↻ Call back later" },
-  { code: "not_reached", label: "✆ Not reached" },
+  { code: "joined", label: "Joined" },
+  { code: "not_interested", label: "Not interested" },
+  { code: "call_back_later", label: "Call back later" },
+  { code: "not_reached", label: "Not reached" },
 ];
 const OUTCOME_MAP = Object.fromEntries(OUTCOMES.map(o => [o.code, o.label]));
 function statusChipHtml(eid) {
