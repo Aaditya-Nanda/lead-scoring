@@ -55,6 +55,7 @@ body { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; 
 button, input, select { font: inherit; color: inherit; }
 a { color: var(--accent-ink); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 svg.i { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -241,10 +242,10 @@ td.chev { color: var(--muted); width: 28px; }
 .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
 .modal-head h2 { margin: 0; font-size: 16px; }
 .modal-head small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
-.modal-body { padding: 16px 18px 18px; }
-.modal .form { grid-template-columns: 1fr; gap: 12px; }
+.modal-body { padding: 14px 18px 16px; }
+.modal .form { grid-template-columns: 1fr; gap: 10px; }
 .modal .hint { font-size: 11.5px; color: var(--muted); font-weight: 400; margin-top: 2px; }
-.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); flex-wrap: wrap; }
 .modal-foot .left { margin-right: auto; color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
 .modal-foot .left:hover { background: var(--bad-bg); }
 .ai-saved { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 9px; background: var(--high-bg); border: 1px solid color-mix(in srgb, var(--high) 35%, transparent); color: var(--high-ink); font-size: 12.5px; line-height: 1.45; margin-bottom: 14px; }
