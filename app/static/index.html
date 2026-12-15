@@ -264,15 +264,15 @@ td.chev { color: var(--muted); width: 28px; }
 .ai-orb svg { width: 24px; height: 24px; }
 .ast-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.38); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .22s ease; z-index: 64; display: grid; place-items: center; padding: 16px; }
 .ast-scrim.open { opacity: 1; pointer-events: auto; }
-.ast-pop { width: min(500px, 100%); max-height: 82vh; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; transform: translateY(18px) scale(.92); opacity: 0; transition: transform .24s cubic-bezier(.2,.9,.3,1.15), opacity .2s ease; }
+.ast-pop { width: min(560px, 100%); max-height: 84vh; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; transform: translateY(18px) scale(.92); opacity: 0; transition: transform .24s cubic-bezier(.2,.9,.3,1.15), opacity .2s ease; }
 .ast-scrim.open .ast-pop { transform: none; opacity: 1; }
-.ast-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-.ast-head h2 { margin: 0; font-size: 15px; }
+.ast-head { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.ast-head h2 { margin: 0; font-size: 16px; letter-spacing: -.02em; }
 .ast-head .r { margin-left: auto; display: flex; gap: 6px; align-items: center; }
-.ast-notes { padding: 10px 16px; background: var(--accent-bg); border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); }
-.ast-notes b { color: var(--accent-ink); display: block; margin-bottom: 3px; font-size: 12px; }
-.ast-msgs { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-height: 200px; }
-.ast-msg { max-width: 88%; padding: 10px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.45; white-space: pre-wrap; }
+.ast-notes { padding: 11px 20px; background: color-mix(in srgb, var(--accent-bg) 55%, var(--surface)); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--ink-2); }
+.ast-notes b { color: var(--accent-ink); display: block; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.ast-msgs { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-height: 240px; scroll-behavior: smooth; }
+.ast-msg { max-width: 86%; padding: 12px 15px; border-radius: 16px; font-size: 14px; line-height: 1.55; white-space: pre-wrap; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
 .ast-msg.bot { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
 .ast-msg.user { align-self: flex-end; background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 4px; }
 .ast-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -281,8 +281,21 @@ td.chev { color: var(--muted); width: 28px; }
 .ast-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .ast-qbtn { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; font-size: 12px; cursor: pointer; }
 .ast-qbtn:hover { background: var(--hover); color: var(--ink); }
-.ast-foot { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); background: var(--surface); }
+.ast-foot { display: flex; gap: 10px; padding: 14px 16px; border-top: 1px solid var(--line); background: var(--surface); }
 .ast-foot .field { flex: 1; }
+.ast-foot .field { border-radius: 14px; min-height: 46px; }
+.ast-foot .btn { min-width: 84px; border-radius: 14px; }
+.ast-msg.bot { border-bottom-left-radius: 5px; }
+.ast-msg.user { border-bottom-right-radius: 5px; }
+.ast-quick { margin-top: 12px; gap: 7px; }
+.ast-qbtn { padding: 7px 11px; border-radius: 999px; }
+.ast-link { padding: 6px 11px; }
+@media (max-width: 560px) {
+  .ast-scrim { padding: 8px; }
+  .ast-pop { max-height: 90vh; border-radius: 16px; }
+  .ast-msgs { padding: 14px; }
+  .ast-msg { max-width: 94%; }
+}
 
 /* ---------- insights ---------- */
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
@@ -460,6 +473,11 @@ details.more summary { cursor: pointer; font-size: 13px; color: var(--accent-ink
       </div>
     </div>
     <div class="tiles" id="ins-tiles"></div>
+    <div class="card chart-card" id="live-insights-card" hidden>
+      <h2>Current working data</h2>
+      <p id="live-insights-sub">Scores and call outcomes for the current enquiry list or most recently uploaded CSV. Refreshes as you work.</p>
+      <div id="live-insights"></div>
+    </div>
     <div class="grid2">
       <div class="col">
       <div class="card chart-card">
@@ -523,7 +541,7 @@ details.more summary { cursor: pointer; font-size: 13px; color: var(--accent-ink
     <div class="modal-body">
     <div class="ai-saved" id="ai-saved" hidden></div>
     <form class="form" id="ai-form" autocomplete="off">
-      <label>1. Provider
+      <label>1. Provider (detected from your key; change if needed)
         <select class="field" id="ai-provider">
           <option value="groq">Groq (free tier)</option>
           <option value="openrouter">OpenRouter (free &amp; paid models)</option>
@@ -544,7 +562,7 @@ details.more summary { cursor: pointer; font-size: 13px; color: var(--accent-ink
           <button type="button" class="btn sm" id="ai-fetch-models" title="Load available models from your provider account">Load</button>
         </span>
         <input class="field" id="ai-model-custom" type="text" placeholder="Enter custom model ID" hidden style="margin-top:6px">
-        <span class="hint">Pick a Free or Paid model, or click Load after entering your key.</span>
+        <span class="hint">Available models load automatically when you enter a recognized key. Free or paid status is shown when the provider supplies pricing.</span>
       </label>
       <label>Base URL
         <input class="field" id="ai-base" type="url" placeholder="https://api.groq.com/openai/v1">
@@ -834,7 +852,7 @@ async function loadSample() {
   try {
     const [d] = await Promise.all([api("/api/enquiries"), loadCalls()]);
     Object.assign(state, { rows: d.rows, errors: d.errors, source: "sample", fileName: "", hasEnquiryId: d.has_enquiry_id ?? true });
-    renderSourceLine(); clearFilters();
+    renderSourceLine(); clearFilters(); renderLiveInsights();
   } catch (e) {
     $("#rows").innerHTML = `<tr><td colspan="7"><div class="empty"><b>Could not load enquiries</b>${esc(e.message)}</div></td></tr>`;
     $("#source-line").textContent = "The API is not reachable.";
@@ -853,7 +871,7 @@ async function uploadCsv(file) {
     const d = await api("/score/csv", { method: "POST", headers: { "Content-Type": "text/csv" }, body: await file.text() });
     await loadCalls();
     Object.assign(state, { rows: d.rows, errors: d.errors, source: "upload", fileName: file.name, hasEnquiryId: d.has_enquiry_id ?? true });
-    renderSourceLine(); clearFilters();
+    renderSourceLine(); clearFilters(); renderLiveInsights();
     toast(`Scored ${d.scored} of ${d.total} rows`);
   } catch (e) {
     toast(e.message, true);
@@ -1172,7 +1190,7 @@ function renderDrawer() {
       const prev = state.calls[eid];
       state.calls = { ...state.calls, [eid]: { enquiry_id: eid, outcome, note, timestamp: new Date().toISOString() } };
       drawer.callDraft.error = "";
-      renderList(); renderDrawer();
+      renderList(); renderDrawer(); renderLiveInsights();
       try {
         const res = await api("/api/calls", {
           method: "POST",
@@ -1180,13 +1198,13 @@ function renderDrawer() {
           body: JSON.stringify({ enquiry_id: eid, outcome, note }),
         });
         state.calls = res.latest || state.calls;
-        renderList(); renderDrawer();
+        renderList(); renderDrawer(); renderLiveInsights();
         toast("Call outcome saved");
       } catch (err) {
         if (prev) state.calls = { ...state.calls, [eid]: prev };
         else { const copy = { ...state.calls }; delete copy[eid]; state.calls = copy; }
         drawer.callDraft.error = err.message;
-        renderList(); renderDrawer();
+        renderList(); renderDrawer(); renderLiveInsights();
         toast(err.message, true);
       }
     };
@@ -1201,7 +1219,7 @@ function renderDrawer() {
         state.calls = res.latest || {};
         const cur = state.calls[eid];
         drawer.callDraft = { outcome: cur?.outcome || "", note: cur?.note || "", error: "" };
-        renderList(); renderDrawer();
+        renderList(); renderDrawer(); renderLiveInsights();
         toast("Latest call outcome undone");
       } catch (err) {
         if (prev) state.calls = { ...state.calls, [eid]: prev };
@@ -1228,13 +1246,43 @@ const hideTip = () => { tip.style.opacity = 0; };
 /* ---------------------------------------------------------------- insights */
 let insightsData = null;
 async function loadInsights() {
-  if (insightsData) return;
+  const tiles = $("#ins-tiles");
+  if (!insightsData) tiles.innerHTML = `<div class="card tile" style="grid-column:1/-1">Refreshing model insights…</div>`;
   try {
     insightsData = await api("/api/model");
     renderInsights();
+    renderLiveInsights();
   } catch (e) {
-    $("#ins-tiles").innerHTML = `<div class="card tile" style="grid-column:1/-1"><b>Could not load model metrics.</b> <span class="sub">${esc(e.message)}</span></div>`;
+    if (insightsData) renderInsights();
+    else tiles.innerHTML = `<div class="card tile" style="grid-column:1/-1"><b>Could not load model metrics.</b> <span class="sub">${esc(e.message)}</span></div>`;
   }
+}
+
+function renderLiveInsights() {
+  const card = $("#live-insights-card");
+  if (!card) return;
+  const rows = state.rows || [];
+  card.hidden = rows.length === 0;
+  if (!rows.length) return;
+  const counts = { High: 0, Medium: 0, Low: 0 };
+  const outcomes = { joined: 0, not_interested: 0, call_back_later: 0, not_reached: 0 };
+  let called = 0, expectedJoins = 0;
+  rows.forEach(r => {
+    counts[r.band] = (counts[r.band] || 0) + 1;
+    expectedJoins += Number(r.score || 0) / 100;
+    const outcome = state.calls?.[r.enquiry_id]?.outcome;
+    if (outcome && outcomes[outcome] !== undefined) { outcomes[outcome]++; called++; }
+  });
+  const joinRate = called ? outcomes.joined / called : null;
+  $("#live-insights-sub").textContent = `${state.source === "upload" ? `Latest CSV: ${state.fileName || "uploaded file"}` : "Current sample enquiry list"} · ${rows.length} scored enquiries${state.source === "upload" ? " · this data remains in this browser session" : ""}.`;
+  $("#live-insights").innerHTML = `
+    <div class="tiles">
+      <div class="card tile"><div class="lbl">Expected joins by score</div><div class="val">${expectedJoins.toFixed(1)}</div><div class="cap">Sum of predicted probabilities; not actual outcomes</div></div>
+      <div class="card tile"><div class="lbl">Call outcomes logged</div><div class="val">${called} / ${rows.length}</div><div class="cap">${joinRate === null ? "No calls logged for this data" : `${outcomes.joined} joined · ${pct(joinRate)} of called`}</div></div>
+      <div class="card tile"><div class="lbl">High priority</div><div class="val">${counts.High || 0}</div><div class="cap">${pct((counts.High || 0) / rows.length)} of current enquiries</div></div>
+      <div class="card tile"><div class="lbl">Medium / Low</div><div class="val">${counts.Medium || 0} / ${counts.Low || 0}</div><div class="cap">Score distribution for current data</div></div>
+    </div>
+    <p class="note">Call outcomes are actual logged results. Score totals are model predictions and do not change the model’s training or validation metrics.</p>`;
 }
 
 function renderInsights() {
@@ -1400,6 +1448,14 @@ function detectProvider(baseUrl) {
   if (u.includes("generativelanguage.googleapis.com")) return "gemini";
   return "custom";
 }
+function detectProviderFromKey(key) {
+  const k = (key || "").trim();
+  if (k.startsWith("gsk_")) return "groq";
+  if (k.startsWith("sk-or-")) return "openrouter";
+  if (k.startsWith("AIza")) return "gemini";
+  if (k.startsWith("sk-") && !k.startsWith("sk-or-")) return "openai";
+  return null;
+}
 function populateModels(models, selectedId) {
   const sel = $("#ai-model-select");
   const free = models.filter(m => m.tier === "free");
@@ -1442,6 +1498,49 @@ function updateAiChip(status) {
   if (orb) orb.hidden = !on;
   if (!on && typeof closeAssistant === "function") closeAssistant();
 }
+let modelLoadTimer = null;
+let lastAutoLoadedKey = "";
+async function loadModelsForCurrentKey(auto = false) {
+  const btn = $("#ai-fetch-models");
+  const api_key = $("#ai-key").value.trim() || null;
+  const base_url = $("#ai-base").value.trim() || null;
+  if (!api_key) return;
+  btn.disabled = true; btn.textContent = "…";
+  try {
+    const res = await api("/api/llm/models", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ api_key, base_url }),
+    });
+    const list = (res.models || []).map(m => {
+      const name = m.name || m.id;
+      const tier = m.tier === "unknown" ? "pricing unavailable" : m.tier;
+      return { id: m.id, label: `${name} (${tier})`, tier: m.tier };
+    });
+    if (!list.length) { if (!auto) toast("Provider returned no model list; choose a preset or custom model"); return; }
+    populateModels(list, aiStatus.model && list.some(m => m.id === aiStatus.model) ? aiStatus.model : list[0].id);
+    lastAutoLoadedKey = api_key;
+    if (!auto) toast(`Loaded ${list.length} models`);
+  } catch (err) {
+    if (!auto) { $("#ai-err").textContent = err.message; $("#ai-err").hidden = false; }
+    else if (/HTTP 429|rate limit/i.test(err.message)) toast("Provider rate limited model lookup. You can still choose a model and save.");
+  } finally { btn.disabled = false; btn.textContent = "Load"; }
+}
+function recognizeAndLoadKey() {
+  const key = $("#ai-key").value.trim();
+  const provider = detectProviderFromKey(key);
+  if (!provider) return;
+  if ($("#ai-provider").value !== provider) {
+    $("#ai-provider").value = provider;
+    const p = AI_PRESETS[provider];
+    $("#ai-base").value = p.base_url;
+    populateModels(p.models, p.models[0]?.id || "");
+  }
+  if (key.length >= 32 && key !== lastAutoLoadedKey) {
+    clearTimeout(modelLoadTimer);
+    modelLoadTimer = setTimeout(() => loadModelsForCurrentKey(true), 500);
+  }
+}
+$("#ai-key").addEventListener("input", recognizeAndLoadKey);
 $("#ai-provider").onchange = e => {
   const p = AI_PRESETS[e.target.value];
   if (!p) return;
@@ -1455,27 +1554,8 @@ $("#ai-model-select").onchange = e => {
   if (custom) $("#ai-model-custom").focus();
 };
 $("#ai-fetch-models").onclick = async () => {
-  const btn = $("#ai-fetch-models");
-  const api_key = $("#ai-key").value.trim() || null;
-  const base_url = $("#ai-base").value.trim() || null;
   $("#ai-err").hidden = true;
-  btn.disabled = true; btn.textContent = "…";
-  try {
-    const res = await api("/api/llm/models", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ api_key, base_url }),
-    });
-    const list = (res.models || []).map(m => ({ id: m.id, label: m.tier === "free" ? `${m.id} (free)` : m.id, tier: m.tier }));
-    if (!list.length) { toast("No models returned; using preset list"); return; }
-    populateModels(list, selectedModelId() || list[0].id);
-    toast(`Loaded ${list.length} models`);
-  } catch (err) {
-    $("#ai-err").textContent = err.message;
-    $("#ai-err").hidden = false;
-  } finally {
-    btn.disabled = false; btn.textContent = "Load";
-  }
+  await loadModelsForCurrentKey(false);
 };
 $("#ai-toggle-key").onclick = () => {
   const k = $("#ai-key");

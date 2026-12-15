@@ -45,15 +45,20 @@ Then open:
 | **Upload CSV** | Score your own enquiry list (button or drag-and-drop). Bad rows are listed with the reason; good rows are still scored |
 | **Export** | Download the current (filtered) call list as CSV with scores, reasons and actions |
 | **Call outcome tracking** | Mark each enquiry as Joined / Not interested / Call back later / Not reached with an optional note, undo, filter by status, live join-rate strip, and CSV export. Outcomes are logged and shown, not used to retrain; retraining on logged outcomes would need the safeguards in REPORT.md (selection bias, label delay). |
-| **Model insights** | Precision, recall, a calibration chart ("is the score honest?"), what drives the score, evaluation results, model comparison and cost |
+| **Model insights** | Training/test precision, recall and calibration, feature drivers, evaluation results, model comparison and cost. A separate **Current working data** panel summarizes score bands, expected joins and call outcomes for the sample list or most recently uploaded CSV; it refreshes when you open Insights and as call outcomes are saved or undone. Uploaded CSVs stay in the browser session and are not stored by the server. |
 | **Polish** | Light / dark / system theme, works on phones, keyboard accessible (Tab, Enter, Esc), loading and error states |
 
 | Enquiry details + what-if | Model insights |
 |---|---|
 | ![Enquiry details](docs/screenshots/enquiry-detail.jpg) | ![Model insights](docs/screenshots/model-insights.jpg) |
 
-Optional LLM: `cp .env.example .env` and put a free Groq key in `LLM_API_KEY`.
-Everything works without it.
+### Optional AI assistant and message drafting
+
+The app works without an AI provider. To enable AI, click **Add AI** in the app and paste a provider key. The UI recognizes common Groq, OpenRouter, OpenAI, and Google Gemini key prefixes, loads models from the provider, and lets you select a model. Model pricing is labeled when the provider supplies pricing metadata; otherwise it is shown as unavailable. Custom OpenAI-compatible endpoints and local Ollama can be configured with a base URL and model ID.
+
+Keys entered in **Add AI** are held in server memory for the current process only. They are not written to disk or git, and are cleared when the server restarts. Saving checks the provider's model catalog. AI is used for suggested message drafts, message rewrites, and the floating assistant; scoring itself remains local and works without an AI key. Provider rate limits, model availability, and account access can affect AI requests.
+
+For a manually configured environment instead, copy `.env.example` to `.env` and set `LLM_API_KEY`, `LLM_BASE_URL`, and `LLM_MODEL`. Keep `.env` private; it is ignored by git.
 
 ## Example
 

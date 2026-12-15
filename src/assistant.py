@@ -19,7 +19,7 @@ from pathlib import Path
 
 import httpx
 
-from src.llm import _call_chat
+from src.llm import _call_chat_with_retry
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_ASSISTANT_PATH = ROOT / "data" / "assistant_memory.json"
@@ -136,7 +136,8 @@ def chat_assistant(query: str, snapshot: dict, client: httpx.Client | None = Non
     recent_notes = [f"- ({n.get('date', '')}) {n.get('summary', '')}" for n in notes[-3:]]
     sys_prompt = (
         "You are the concise Lead Scoring web-app assistant for coaching-institute counsellors.\n"
-        "Answer in 1-3 short sentences using ONLY the live website stats and remembered notes below.\n"
+        "Answer directly in 1-2 short sentences using ONLY the live website stats and remembered notes below. "
+        "Do not show reasoning or analysis.\n"
         "Never invent numbers or names. Refer to leads by enquiry_id (e.g. NEW-00042).\n"
         f"Live website stats: {json.dumps(snapshot)}\n"
         + ("Remembered notes from previous sessions:\n" + "\n".join(recent_notes) if recent_notes else "")
@@ -148,14 +149,14 @@ def chat_assistant(query: str, snapshot: dict, client: httpx.Client | None = Non
         chat_msgs.append({"role": role, "content": m.get("text", "")})
     chat_msgs.append({"role": "user", "content": clean_q})
 
-    text, tokens, cost, err = _call_chat(chat_msgs, client=client)
+    text, tokens, cost, err = _call_chat_with_retry(chat_msgs, client=client, max_tokens=1400)
     if err or not text:
         # Helpful deterministic fallback using live stats if provider fails
         uncalled = snapshot.get("left_to_call", 0)
         joined = snapshot.get("joined", 0)
         top = (snapshot.get("top_uncalled") or [{}])[0]
         top_txt = f" Top uncalled lead: {top['enquiry_id']} (score {top['score']})." if top.get("enquiry_id") else ""
-        text = f"There are {uncalled} enquiries left to call and {joined} joined.{top_txt} (AI note: {err or 'unavailable'})"
+        text = f"There are {uncalled} enquiries left to call and {joined} joined.{top_txt}"
 
     links = _suggest_links(clean_q, text, snapshot)
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -182,7 +183,7 @@ def end_assistant_session(client: httpx.Client | None = None) -> dict:
         return {"note": None, **state}
 
     transcript = "\n".join(f"{m.get('role', 'user')}: {m.get('text', '')}" for m in msgs[-16:])
-    summary_text, _, _, err = _call_chat(
+    summary_text, _, _, err = _call_chat_with_retry(
         [
             {
                 "role": "system",

@@ -34,7 +34,7 @@ DEFAULT_MODEL = "llama-3.1-8b-instant"
 
 SYSTEM_PROMPT = """You write short WhatsApp messages that a counsellor at a coaching institute sends to a student who made an enquiry.
 Rules:
-- 25 to 60 words, polite, simple English. Start with "Hi".
+- 15 to 35 words, polite, simple English. Start with "Hi".
 - Use only the facts given. Do NOT invent fees, dates, batch timings, discounts or numbers.
 - Never promise results, ranks, selections, marks or job outcomes.
 - No links, phone numbers or email addresses.
@@ -191,7 +191,19 @@ def set_runtime_config(
         raise ValueError("API key cannot be empty")
     _validate_key_format(effective_key, effective_base)
     if verify:
-        verify_llm_connection(effective_key, effective_base.rstrip("/"), effective_model, client=client)
+        # Verify credentials through the read-only model catalog. A tiny chat
+        # completion can still be rate-limited (especially on free OpenRouter
+        # models), preventing a valid key from being configured.
+        try:
+            fetch_provider_models(effective_key, effective_base.rstrip("/"), client=client)
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code == 401:
+                raise ValueError("API key is invalid or unauthorized (HTTP 401)")
+            raise ValueError(f"Could not verify API key (HTTP {exc.response.status_code})")
+        except ValueError:
+            raise
+        except Exception as exc:
+            raise ValueError(f"Could not verify API key ({type(exc).__name__})")
 
     with _RUNTIME_LOCK:
         _RUNTIME_CONFIG["api_key"] = effective_key
@@ -228,6 +240,21 @@ def fetch_provider_models(
         r = client.get(f"{base}/models", headers={"Authorization": f"Bearer {key}"})
         r.raise_for_status()
         payload = r.json()
+    except httpx.HTTPStatusError as exc:
+        code = exc.response.status_code
+        if code == 401:
+            detail = ""
+            try:
+                payload = exc.response.json()
+                error = payload.get("error", {}) if isinstance(payload, dict) else {}
+                if isinstance(error, dict) and error.get("message"):
+                    detail = f": {str(error['message'])[:140]}"
+            except Exception:
+                pass
+            raise ValueError(f"API key is invalid or unauthorized (HTTP 401){detail}")
+        if code == 429:
+            raise ValueError("Provider rate limited model lookup (HTTP 429). Wait briefly and retry.")
+        raise ValueError(f"Provider rejected model lookup (HTTP {code})")
     finally:
         if own_client:
             client.close()
@@ -242,10 +269,18 @@ def fetch_provider_models(
             continue
         mid = str(m["id"])
         pricing = m.get("pricing") if isinstance(m.get("pricing"), dict) else {}
-        is_free = mid.endswith(":free") or (
-            str(pricing.get("prompt", "")) == "0" and str(pricing.get("completion", "")) == "0"
-        )
-        out.append({"id": mid, "name": str(m.get("name") or mid), "tier": "free" if is_free else "paid"})
+        # Providers such as OpenAI/Groq omit prices; do not mislabel those
+        # models as paid when the API has not actually supplied pricing.
+        prompt_price = pricing.get("prompt")
+        completion_price = pricing.get("completion")
+        if mid.endswith(":free") or (prompt_price is not None and completion_price is not None
+                                     and str(prompt_price) == "0" and str(completion_price) == "0"):
+            tier = "free"
+        elif prompt_price is not None or completion_price is not None:
+            tier = "paid"
+        else:
+            tier = "unknown"
+        out.append({"id": mid, "name": str(m.get("name") or mid), "tier": tier})
     out.sort(key=lambda x: (0 if x["tier"] == "free" else 1, x["id"].lower()))
     return out[:150]
 
@@ -255,6 +290,15 @@ def _price(name: str, default: float) -> float:
         return float(os.getenv(name, default))
     except ValueError:
         return default
+
+
+def _call_chat_with_retry(messages: list[dict], client: httpx.Client | None = None,
+                          max_tokens: int = 700) -> tuple[str | None, dict, float, str | None]:
+    """Retry once with a larger budget when a model spends its output on reasoning."""
+    result = _call_chat(messages, client=client, max_tokens=max_tokens)
+    if result[3] and "finish reason: length" in result[3]:
+        return _call_chat(messages, client=client, max_tokens=max(max_tokens * 2, 1400))
+    return result
 
 
 def check_message(text: str) -> str | None:
@@ -293,7 +337,7 @@ def template_message(enquiry: dict, action_code: str) -> str:
     return TEMPLATES[action_code].format(course=enquiry["course"])
 
 
-def _call_chat(messages: list[dict], client: httpx.Client | None = None) -> tuple[str | None, dict, float, str | None]:
+def _call_chat(messages: list[dict], client: httpx.Client | None = None, max_tokens: int = 256) -> tuple[str | None, dict, float, str | None]:
     """Call OpenAI-compatible chat completions. Returns (text, tokens, cost_usd, error)."""
     api_key, base, model, _ = _effective_config()
     if not api_key:
@@ -301,7 +345,9 @@ def _call_chat(messages: list[dict], client: httpx.Client | None = None) -> tupl
     body = {
         "model": model,
         "temperature": 0.3,
-        "max_tokens": 400,
+        # Keep provider output limits modest for free and reasoning models.
+        # Short WhatsApp drafts should not need a large completion budget.
+        "max_tokens": max_tokens,
         "messages": messages,
     }
     try:
@@ -321,7 +367,14 @@ def _call_chat(messages: list[dict], client: httpx.Client | None = None) -> tupl
         choices = data.get("choices") or []
         msg = choices[0].get("message") if choices and isinstance(choices[0], dict) else None
         raw_content = msg.get("content") if isinstance(msg, dict) else None
-        text = raw_content.strip().strip('"') if isinstance(raw_content, str) else ""
+        if isinstance(raw_content, str):
+            text = raw_content.strip().strip('"')
+        elif isinstance(raw_content, list):
+            # Some OpenRouter models return content as typed text blocks.
+            text = "\n".join(str(part.get("text", "")) for part in raw_content
+                              if isinstance(part, dict) and part.get("type") == "text").strip()
+        else:
+            text = ""
         usage = data.get("usage", {}) or {}
     except httpx.HTTPStatusError as exc:
         code = exc.response.status_code
@@ -349,7 +402,12 @@ def _call_chat(messages: list[dict], client: httpx.Client | None = None) -> tupl
     cost = tin / 1e6 * _price("LLM_PRICE_INPUT_PER_M", 0.05) + tout / 1e6 * _price("LLM_PRICE_OUTPUT_PER_M", 0.08)
     tokens = {"input": tin, "output": tout}
     if not text:
-        return None, tokens, round(cost, 8), "LLM returned an empty reply (try Refresh or another model)"
+        finish = choices[0].get("finish_reason") if choices and isinstance(choices[0], dict) else None
+        reason = msg.get("refusal") if isinstance(msg, dict) else None
+        detail = f" (finish reason: {finish})" if finish else ""
+        if reason:
+            detail += f" ({str(reason)[:100]})"
+        return None, tokens, round(cost, 8), f"LLM returned no text{detail}; try another model"
     return text, tokens, round(cost, 8), None
 
 
@@ -369,7 +427,7 @@ def draft_message(enquiry: dict, action_code: str, client: httpx.Client | None =
         "asked_about_fees": enquiry["asked_about_fees"],
         "next_action": action_code,
     }
-    text, tokens, cost, err = _call_chat(
+    text, tokens, cost, err = _call_chat_with_retry(
         [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": json.dumps(facts)},
@@ -404,7 +462,7 @@ def rewrite_message(
         "current_message": base_text,
         "requested_change": instruction.strip(),
     })
-    text, tokens, cost, err = _call_chat(
+    text, tokens, cost, err = _call_chat_with_retry(
         [
             {
                 "role": "system",
