@@ -6,6 +6,8 @@ move to nurture list), so counsellors call the most promising students first.
 
 ![Call list](docs/screenshots/call-list.jpg)
 
+Demo video: [3-5 minute walkthrough](https://drive.google.com/file/d/1l4CL9ggNvRiDJ3HvkN_gIF7YcOLKhJ_M/view?usp=sharing)
+
 ---
 
 ## One-command start
@@ -24,7 +26,7 @@ pip install -r requirements.txt
 python -m src.generate_data     # 1. creates data/enquiries.csv (2,000 rows)
 python -m src.train             # 2. trains the model -> models/, reports/metrics.json
 python -m eval.run_eval         # 3. runs 30 test cases -> reports/evaluation_report.md
-pytest -q                       # 4. 34 unit tests
+pytest -q                       # 4. 50 unit tests
 
 uvicorn app.main:app --reload   # 5. start the API
 ```
@@ -46,13 +48,14 @@ Then open:
 | **Export** | Download the current (filtered) call list as CSV with scores, reasons and actions |
 | **Call outcome tracking** | Mark each enquiry as Joined / Not interested / Call back later / Not reached with an optional note, undo, filter by status, live join-rate strip, and CSV export. Outcomes are logged and shown, not used to retrain; retraining on logged outcomes would need the safeguards in REPORT.md (selection bias, label delay). |
 | **Model insights** | Training/test precision, recall and calibration, feature drivers, evaluation results, model comparison and cost. A separate **Current working data** panel summarizes score bands, expected joins and call outcomes for the sample list or most recently uploaded CSV; it refreshes when you open Insights and as call outcomes are saved or undone. Uploaded CSVs stay in the browser session and are not stored by the server. |
+| **AI setup and assistant** | Configure Groq, OpenRouter, OpenAI, Gemini, a custom OpenAI-compatible endpoint, or local Ollama; use the floating assistant for questions about live app state |
 | **Polish** | Light / dark / system theme, works on phones, keyboard accessible (Tab, Enter, Esc), loading and error states |
 
 | Enquiry details + what-if | Model insights |
 |---|---|
 | ![Enquiry details](docs/screenshots/enquiry-detail.jpg) | ![Model insights](docs/screenshots/model-insights.jpg) |
 
-### Optional AI assistant and message drafting
+### Use your own AI key
 
 The app works without an AI provider. To enable AI, click **Add AI** in the app and paste a provider key. The UI recognizes common Groq, OpenRouter, OpenAI, and Google Gemini key prefixes, loads models from the provider, and lets you select a model. Model pricing is labeled when the provider supplies pricing metadata; otherwise it is shown as unavailable. Custom OpenAI-compatible endpoints and local Ollama can be configured with a base URL and model ID.
 
@@ -105,8 +108,20 @@ Add `?include_message=true` to also get a ready-to-send WhatsApp message.
 | DELETE | `/api/calls/{enquiry_id}` | Undo the latest call log entry for an enquiry |
 | GET | `/api/calls/export` | Export the call log as CSV (`enquiry_id, outcome, note, timestamp`) |
 | GET | `/api/model` | Training metrics + evaluation results (used by the insights screen) |
+| GET | `/api/llm/status` | Whether AI is enabled and which provider/model is configured; never returns the key |
+| POST | `/api/llm/config` | Verify and save an AI provider key in server memory for this session |
+| DELETE | `/api/llm/config` | Clear the in-memory AI key |
+| POST | `/api/llm/models` | List models available from a provider |
+| POST | `/api/message/default` | Return the safe default message draft |
+| POST | `/api/message/rewrite` | Rewrite a message with the configured AI provider |
+| GET | `/api/assistant/state` | Read the assistant conversation and saved session notes |
+| POST | `/api/assistant/chat` | Ask the assistant about live app state |
+| POST | `/api/assistant/end-session` | Summarize the assistant session into notes and clear the chat |
 | GET | `/health` | Model version, whether the LLM is enabled |
 | GET | `/` | The web app |
+| GET | `/docs` | Interactive API documentation |
+| GET | `/openapi.json` | OpenAPI schema |
+| GET | `/redoc` | ReDoc API documentation |
 
 CSV columns: `course, source, response_time_hours, num_follow_ups, location` (required) and
 `enquiry_id, enquiry_date, attended_demo, asked_about_fees` (optional; yes/no/true/false). Other columns are ignored.
@@ -137,7 +152,7 @@ src/llm.py            optional LLM message + safety checks + cost
 app/main.py           FastAPI endpoints
 app/static/index.html web app (one file, no build step, no external libraries)
 eval/test_cases.json  30 evaluation cases;  eval/run_eval.py runs them
-tests/                34 unit tests (`test_api.py`, `test_call_log.py`)
+tests/                50 unit tests (`test_api.py`, `test_assistant.py`, `test_call_log.py`, `test_llm_config.py`)
 docs/screenshots/     screenshots used in this README
 REPORT.md             precision/recall, model choice, what changes with real data
 ```
@@ -203,7 +218,7 @@ Fixed seed (42), so anyone gets the identical file. Because we know the true eff
 | Precision in top 10% | **0.675** vs 0.228 if called in random order |
 | ROC-AUC (CV / test) | **0.793 / 0.776** (Brier score 0.142) |
 | Cost per 100 requests | **$0** scoring · **≈ $0.0015** with the optional LLM message |
-| Latency | **10.1 ms** median per request (112.5 ms max, in-process laptop CPU; varies by run) |
+| Latency | **10.2 ms** median per request (117.3 ms max, in-process laptop CPU; varies by run) |
 
 Details: [`REPORT.md`](REPORT.md) (including majority-class baseline, scoring-only eval breakdown, top-10% confidence interval, and correlated-feature shrinkage) and [`reports/evaluation_report.md`](reports/evaluation_report.md).
 
@@ -211,7 +226,7 @@ Details: [`REPORT.md`](REPORT.md) (including majority-class baseline, scoring-on
 
 **Done:** synthetic dataset + generator, model training with comparison, 0–100 score, top-3 reasons,
 next action, `/score` + batch + CSV API, input validation and safety checks, optional LLM message with
-guardrails and per-request cost, 30-case evaluation set, 34 unit tests, precision/recall report,
+guardrails and per-request cost, 30-case evaluation set, 50 unit tests, precision/recall report,
 and the bonus screen: ranked call list with search/filters, enquiry details with live "what if",
 call outcome tracking, CSV upload/export, and a model insights page with charts.
 
@@ -255,4 +270,8 @@ retraining from real CRM data, time-based validation (synthetic data has no real
 5. **Model insights (60 s)**: top-10% join rate 68% vs 23% random; the calibration chart; what drives the score;
    the two honest misses (S04, S16) and why they happen.
 6. **Safety and cost (30 s)**: `/docs`, a 422 for an unknown course, LLM guardrails, $0 per 100 requests.
+
+## Demo video
+
+[3-5 minute walkthrough](https://drive.google.com/file/d/1l4CL9ggNvRiDJ3HvkN_gIF7YcOLKhJ_M/view?usp=sharing)
 
